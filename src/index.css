@@ -1,8 +1,27 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@theme {
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 :root {
-  /* Zollinger / Sabiston Clinical Anatomy Palette — High-Contrast Light Mode */
+  /* Clinical Paper — Light Default */
+  --bg-canvas: #FAFAFA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F4F5;
+  --border-hairline: #E4E4E7;
+  --text-primary: #18181B;
+  --text-secondary: #52525B;
+  --accent: #0F766E;
+
+  /* Semantic Accents */
+  --sem-danger: #DC2626;
+  --sem-success: #059669;
+  --sem-warning: #D97706;
+
+  /* Zollinger / Sabiston Clinical Anatomy Palette — Light */
   --anat-artery: #C83E3B;
   --anat-vein: #3B6FA0;
   --anat-duct: #8C7A2B;
@@ -10,20 +29,34 @@
   --anat-organ: #C98276;
   --anat-fascia: #71717A;
 
-  /* Publication Schematic Frame Surface Tokens — Light */
-  --anat-frame-bg: #FAF9F6;
-  --anat-canvas-bg: #F4F2EC;
-  --anat-grid-dot: #0F172A;
-  --anat-ink: #0F172A;
+  /* Schematic Plate Surfaces — Clinical Paper */
+  --anat-frame-bg: #FFFFFF;
+  --anat-canvas-bg: #FAFAFA;
+  --anat-grid-dot: #18181B;
+  --anat-ink: #18181B;
   --anat-muted: #52525B;
-  --anat-leader: #64748B;
-  --anat-active: #0284C7;
-  --anat-border: #D4D4D8;
-  --anat-badge-bg: #EFECE6;
+  --anat-leader: #71717A;
+  --anat-active: #0F766E;
+  --anat-border: #E4E4E7;
+  --anat-badge-bg: #F4F4F5;
 }
 
 html.dark {
-  /* Zollinger / Sabiston Clinical Anatomy Palette — Dark Mode */
+  /* Neutral Zinc — Dark Mode */
+  --bg-canvas: #09090B;
+  --bg-surface: #111113;
+  --bg-subtle: #18181B;
+  --border-hairline: #27272A;
+  --text-primary: #F4F4F5;
+  --text-secondary: #A1A1AA;
+  --accent: #14B8A6;
+
+  /* Semantic Accents */
+  --sem-danger: #EF4444;
+  --sem-success: #10B981;
+  --sem-warning: #F59E0B;
+
+  /* Zollinger / Sabiston Clinical Anatomy Palette — Dark */
   --anat-artery: #E05A57;
   --anat-vein: #5B92C7;
   --anat-duct: #C2AD4E;
@@ -31,22 +64,22 @@ html.dark {
   --anat-organ: #A86459;
   --anat-fascia: #A1A1AA;
 
-  /* Publication Schematic Frame Surface Tokens — Dark */
-  --anat-frame-bg: #0B111E;
-  --anat-canvas-bg: #0F172A;
-  --anat-grid-dot: #E2E8F0;
-  --anat-ink: #F1F5F9;
-  --anat-muted: #94A3B8;
-  --anat-leader: #64748B;
-  --anat-active: #38BDF8;
-  --anat-border: #1E293B;
-  --anat-badge-bg: #162033;
+  /* Schematic Plate Surfaces — Neutral Zinc */
+  --anat-frame-bg: #111113;
+  --anat-canvas-bg: #09090B;
+  --anat-grid-dot: #E4E4E7;
+  --anat-ink: #F4F4F5;
+  --anat-muted: #A1A1AA;
+  --anat-leader: #71717A;
+  --anat-active: #14B8A6;
+  --anat-border: #27272A;
+  --anat-badge-bg: #18181B;
 }
 
 @layer base {
   html {
     color-scheme: light;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: var(--font-sans);
   }
 
   html.dark {
@@ -55,59 +88,62 @@ html.dark {
 
   body {
     margin: 0;
-    background-color: #f8fafc;
-    color: #0f172a;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
     overflow-x: hidden;
-  }
-
-  html.dark body {
-    background-color: #090d16;
-    color: #f1f5f9;
   }
 }
 
-@keyframes slideUpSheet {
+/* Restraint transitions only */
+@keyframes sheetSlideUp {
   from {
     transform: translateY(100%);
-    opacity: 0.7;
   }
   to {
     transform: translateY(0);
-    opacity: 1;
   }
 }
 
-.animate-slide-up-sheet {
-  animation: slideUpSheet 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+@keyframes sheetSlideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
-/* Custom subtle scrollbars */
+.animate-sheet-up {
+  animation: sheetSlideUp 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-sheet-left {
+  animation: sheetSlideInLeft 150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Restrained monochrome scrollbars */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #e2e8f0;
-}
-
-html.dark ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: transparent;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #94a3b8;
-  border-radius: 4px;
+  background: #D4D4D8;
+  border-radius: 3px;
 }
 
 html.dark ::-webkit-scrollbar-thumb {
-  background: #334155;
+  background: #27272A;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #64748b;
+  background: #A1A1AA;
 }
 
 html.dark ::-webkit-scrollbar-thumb:hover {
-  background: #475569;
+  background: #3F3F46;
 }

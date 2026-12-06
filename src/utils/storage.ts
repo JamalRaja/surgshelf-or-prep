@@ -1,10 +1,17 @@
 import { STORAGE_KEY } from '../config';
-import { ERROR_TAGS, type ErrorTag, type MissedNodeRecord, type PersistedState } from '../types/clinical';
+import {
+  ERROR_TAGS,
+  type AnsweredNodeRecord,
+  type ErrorTag,
+  type MissedNodeRecord,
+  type PersistedState,
+} from '../types/clinical';
 
 export function getDefaultState(): PersistedState {
   return {
     version: 1,
     missedNodes: {},
+    answeredNodes: {},
     completedCaseIds: [],
     flaggedCaseIds: [],
     flaggedPreScrubIds: [],
@@ -12,7 +19,7 @@ export function getDefaultState(): PersistedState {
     includeOrPimpingInAnki: true,
     includeFlaggedPreScrubInAnki: true,
     clearQueueAfterExport: false,
-    theme: 'dark',
+    theme: 'light',
   };
 }
 
@@ -48,6 +55,28 @@ function sanitizeMissedNodes(value: unknown): Record<string, MissedNodeRecord> {
   return result;
 }
 
+function sanitizeAnsweredNodes(value: unknown): Record<string, AnsweredNodeRecord> {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return {};
+  const result: Record<string, AnsweredNodeRecord> = {};
+  for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
+    if (!entry || typeof entry !== 'object') continue;
+    const rec = entry as Record<string, unknown>;
+    if (
+      typeof rec.caseId === 'string' &&
+      typeof rec.nodeId === 'string' &&
+      typeof rec.isCorrect === 'boolean'
+    ) {
+      result[key] = {
+        caseId: rec.caseId,
+        nodeId: rec.nodeId,
+        isCorrect: rec.isCorrect,
+        timestamp: typeof rec.timestamp === 'number' ? rec.timestamp : Date.now(),
+      };
+    }
+  }
+  return result;
+}
+
 export function loadPersistedState(): PersistedState {
   const defaults = getDefaultState();
   try {
@@ -67,9 +96,25 @@ export function loadPersistedState(): PersistedState {
       return defaults;
     }
 
+    const missedNodes = sanitizeMissedNodes(obj.missedNodes);
+    const answeredNodes = sanitizeAnsweredNodes(obj.answeredNodes);
+
+    // Backfill answeredNodes from any existing missedNodes if migrating
+    for (const [k, m] of Object.entries(missedNodes)) {
+      if (!answeredNodes[k]) {
+        answeredNodes[k] = {
+          caseId: m.caseId,
+          nodeId: m.nodeId,
+          isCorrect: false,
+          timestamp: m.timestamp,
+        };
+      }
+    }
+
     return {
       version: 1,
-      missedNodes: sanitizeMissedNodes(obj.missedNodes),
+      missedNodes,
+      answeredNodes,
       completedCaseIds: sanitizeStringArray(obj.completedCaseIds),
       flaggedCaseIds: sanitizeStringArray(obj.flaggedCaseIds),
       flaggedPreScrubIds: sanitizeStringArray(obj.flaggedPreScrubIds),

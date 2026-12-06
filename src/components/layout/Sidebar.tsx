@@ -1,0 +1,276 @@
+import {
+  BarChart3,
+  BookOpen,
+  Cloud,
+  CloudOff,
+  Download,
+  ExternalLink,
+  Moon,
+  Scissors,
+  Sun,
+  X,
+} from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { toast } from 'sonner';
+import { SUGGEST_EDIT_URL } from '../../config';
+import type { ThemeMode } from '../../types/clinical';
+import { cn } from '../../lib/cn';
+import { Sheet } from '../ui/sheet';
+
+interface SidebarProps {
+  dueCount: number;
+  ankiQueueCount: number;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  onOpenAnkiModal: () => void;
+  isOffline: boolean;
+  mobileOpen: boolean;
+  onMobileOpenChange: (open: boolean) => void;
+}
+
+function SidebarContent({
+  dueCount,
+  ankiQueueCount,
+  theme,
+  onToggleTheme,
+  onOpenAnkiModal,
+  isOffline,
+  onNavigateItem,
+  showCloseButton,
+}: Omit<SidebarProps, 'mobileOpen' | 'onMobileOpenChange'> & {
+  onNavigateItem?: () => void;
+  showCloseButton?: boolean;
+}) {
+  const location = useLocation();
+  const isOr = location.pathname.startsWith('/or');
+  const isAnalytics = location.pathname.startsWith('/analytics');
+  const isShelf = !isOr && !isAnalytics;
+
+  const navItems = [
+    {
+      to: '/',
+      label: 'Shelf Algorithms',
+      icon: BookOpen,
+      active: isShelf,
+      badge: null as number | null,
+    },
+    {
+      to: '/or',
+      label: 'Pre-Scrub OR',
+      icon: Scissors,
+      active: isOr,
+      badge: null as number | null,
+    },
+    {
+      to: '/analytics',
+      label: 'NBME Analytics',
+      icon: BarChart3,
+      active: isAnalytics,
+      badge: dueCount > 0 ? dueCount : null,
+    },
+  ];
+
+  const handleSyncClick = () => {
+    if (isOffline) {
+      toast('Offline mode active', {
+        description: 'All progress is stored locally in surgshelf_state_v1 and ready offline.',
+      });
+    } else {
+      toast('Local workspace synced', {
+        description: 'Progress, error tags, and Anki queue are persisted automatically on this device.',
+      });
+    }
+  };
+
+  return (
+    <div className="flex h-full flex-col justify-between bg-[#FFFFFF] dark:bg-[#111113]">
+      {/* Top Wordmark + Primary Navigation */}
+      <div>
+        <div className="flex h-14 items-center justify-between border-b border-[#E4E4E7] px-4 dark:border-[#27272A]">
+          <Link
+            to="/"
+            onClick={onNavigateItem}
+            className="flex items-baseline gap-2 focus:outline-none"
+          >
+            <span className="text-[15px] font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+              SurgShelf
+            </span>
+            <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-[#52525B] dark:text-[#A1A1AA]">
+              OR PREP
+            </span>
+          </Link>
+          {showCloseButton && (
+            <button
+              type="button"
+              onClick={onNavigateItem}
+              aria-label="Close navigation menu"
+              className="rounded-md p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#F4F4F5]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        <nav aria-label="Primary Navigation" className="space-y-0.5 p-2.5">
+          <div className="px-2.5 pb-1.5 pt-2 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+            Workspace
+          </div>
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onNavigateItem}
+                className={cn(
+                  'flex items-center justify-between rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
+                  item.active
+                    ? 'bg-[#F4F4F5] text-[#18181B] dark:bg-[#18181B] dark:text-[#F4F4F5]'
+                    : 'text-[#52525B] hover:bg-[#FAFAFA] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]/60 dark:hover:text-[#F4F4F5]'
+                )}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon
+                    className={cn(
+                      'h-4 w-4',
+                      item.active
+                        ? 'text-[#0F766E] dark:text-[#14B8A6]'
+                        : 'text-[#52525B] dark:text-[#A1A1AA]'
+                    )}
+                  />
+                  <span>{item.label}</span>
+                </span>
+                {item.badge !== null && (
+                  <span
+                    title="Due for review"
+                    className="rounded border border-[#E4E4E7] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#D97706] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F59E0B]"
+                  >
+                    {item.badge}
+                  </span>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Anki Export Action */}
+        <div className="border-t border-[#E4E4E7] p-2.5 dark:border-[#27272A]">
+          <div className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+            Spaced Repetition
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onNavigateItem?.();
+              onOpenAnkiModal();
+            }}
+            className="flex w-full items-center justify-between rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-2 text-[13px] font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:bg-[#18181B]"
+          >
+            <span className="flex items-center gap-2">
+              <Download className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
+              <span>Export to Anki</span>
+            </span>
+            <span
+              data-testid="anki-queue-badge"
+              className="rounded bg-[#E4E4E7]/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#18181B] dark:bg-[#27272A] dark:text-[#F4F4F5]"
+            >
+              {ankiQueueCount}
+            </span>
+          </button>
+        </div>
+      </div>
+
+      {/* Bottom Footer: Theme Toggle + Sync Pill + Discreet Disclaimer */}
+      <div className="space-y-2.5 border-t border-[#E4E4E7] p-3 dark:border-[#27272A]">
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-150 hover:bg-[#F4F4F5] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:bg-[#18181B]"
+          >
+            {theme === 'dark' ? (
+              <>
+                <Sun className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                <span>Light</span>
+              </>
+            ) : (
+              <>
+                <Moon className="h-3.5 w-3.5 text-[#52525B]" />
+                <span>Dark</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSyncClick}
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
+          >
+            {isOffline ? (
+              <>
+                <CloudOff className="h-3 w-3 text-[#D97706] dark:text-[#F59E0B]" />
+                <span>Offline</span>
+              </>
+            ) : (
+              <>
+                <Cloud className="h-3 w-3 text-[#059669] dark:text-[#10B981]" />
+                <span>Synced</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        <div className="space-y-1.5 pt-1 text-[11px] leading-snug text-[#52525B] dark:text-[#A1A1AA]">
+          <p>Study &amp; board prep only. Not for clinical decision-making.</p>
+          <a
+            href={SUGGEST_EDIT_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 font-medium text-[#52525B] underline-offset-2 transition-colors duration-150 hover:text-[#0F766E] hover:underline dark:text-[#A1A1AA] dark:hover:text-[#14B8A6]"
+          >
+            <span>Suggest Edit / Report Issue</span>
+            <ExternalLink className="h-3 w-3" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function Sidebar(props: SidebarProps) {
+  return (
+    <>
+      {/* Desktop Persistent Left Sidebar (240px) */}
+      <aside className="hidden w-[240px] shrink-0 border-r border-[#E4E4E7] dark:border-[#27272A] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:flex-col">
+        <SidebarContent
+          dueCount={props.dueCount}
+          ankiQueueCount={props.ankiQueueCount}
+          theme={props.theme}
+          onToggleTheme={props.onToggleTheme}
+          onOpenAnkiModal={props.onOpenAnkiModal}
+          isOffline={props.isOffline}
+        />
+      </aside>
+
+      {/* Mobile Slide-Over Sheet */}
+      <Sheet
+        open={props.mobileOpen}
+        onOpenChange={props.onMobileOpenChange}
+        side="left"
+        ariaLabel="Mobile Navigation"
+      >
+        <SidebarContent
+          dueCount={props.dueCount}
+          ankiQueueCount={props.ankiQueueCount}
+          theme={props.theme}
+          onToggleTheme={props.onToggleTheme}
+          onOpenAnkiModal={props.onOpenAnkiModal}
+          isOffline={props.isOffline}
+          showCloseButton
+          onNavigateItem={() => props.onMobileOpenChange(false)}
+        />
+      </Sheet>
+    </>
+  );
+}

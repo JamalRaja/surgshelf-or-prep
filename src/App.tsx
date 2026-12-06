@@ -1,5 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Toaster, toast } from 'sonner';
+import { DEFAULT_ANKI_DECK } from './config';
 import { ALL_CASES, ORGAN_SYSTEMS } from './data/cases';
 import { ALL_PROCEDURES } from './data/or';
 import type { ErrorTag, PersistedState } from './types/clinical';
@@ -8,21 +10,28 @@ import {
   makeMissedNodeKey,
   savePersistedState,
 } from './utils/storage';
-import { generateAnkiCards } from './utils/anki';
-import { Header, type AppMode } from './components/layout/Header';
-import { Footer } from './components/layout/Footer';
+import {
+  generateAnkiCards,
+  getAnkiModelNames,
+  pingAnkiConnect,
+  pushCardsToAnkiConnect,
+} from './utils/anki';
+import { findCaseByParam, findProcedureByParam } from './utils/routes';
+import { Sidebar } from './components/layout/Sidebar';
+import { TopHeader, type BreadcrumbCrumb } from './components/layout/TopHeader';
 import { AnkiExportModal } from './components/anki/AnkiExportModal';
 import { QuickSearchModal } from './components/search/QuickSearchModal';
 
 const ShelfMode = lazy(() => import('./components/shelf/ShelfMode'));
 const OrPrepMode = lazy(() => import('./components/or/OrPrepMode'));
+const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
 
 function ModeLoadingFallback() {
   return (
-    <div className="flex min-h-[45vh] items-center justify-center rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900/50">
-      <div className="flex items-center gap-3 text-sm font-medium text-slate-600 dark:text-slate-400">
-        <span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan-600 border-t-transparent dark:border-cyan-400" />
-        <span>Loading surgical module...</span>
+    <div className="mx-auto flex min-h-[40vh] max-w-3xl items-center justify-center">
+      <div className="flex items-center gap-2.5 font-mono text-xs text-[#52525B] dark:text-[#A1A1AA]">
+        <span className="h-3.5 w-3.5 animate-spin rounded-full border-2 border-[#0F766E] border-t-transparent dark:border-[#14B8A6]" />
+        <span>LOADING MODULE...</span>
       </div>
     </div>
   );
@@ -35,18 +44,18 @@ export default function App() {
   const [state, setState] = useState<PersistedState>(() => loadPersistedState());
   const [isAnkiModalOpen, setIsAnkiModalOpen] = useState(false);
   const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
+  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
+  const [timerSeconds, setTimerSeconds] = useState<number>(90);
   const [isOffline, setIsOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
-
-  const activeMode: AppMode = location.pathname.startsWith('/or') ? 'or' : 'shelf';
 
   // Persist every state update to surgshelf_state_v1
   useEffect(() => {
     savePersistedState(state);
   }, [state]);
 
-  // Sync light/dark theme class to <html> and mobile status-bar theme-color
+  // Sync Clinical Paper (light) / Neutral Zinc (dark) theme to <html> and mobile status bar
   useEffect(() => {
     const root = document.documentElement;
     if (state.theme === 'dark') {
@@ -58,11 +67,11 @@ export default function App() {
     }
     const metaTheme = document.querySelector('meta[name="theme-color"]');
     if (metaTheme) {
-      metaTheme.setAttribute('content', state.theme === 'dark' ? '#0f172a' : '#ffffff');
+      metaTheme.setAttribute('content', state.theme === 'dark' ? '#09090B' : '#FAFAFA');
     }
   }, [state.theme]);
 
-  // Global Cmd+K / Ctrl+K shortcut for Quick-Search Palette
+  // Global Cmd+K / Ctrl+K shortcut
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -74,7 +83,7 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Listen for browser online/offline transitions
+  // Online/offline detection
   useEffect(() => {
     const goOffline = () => setIsOffline(true);
     const goOnline = () => setIsOffline(false);
@@ -91,21 +100,75 @@ export default function App() {
     [state]
   );
 
-  const handleRecordMissedNode = useCallback(
-    (caseId: string, nodeId: string, selectedOptionId: string) => {
+  const dueCount = Object.keys(state.missedNodes).length;
+
+  // Compute clean TopHeader breadcrumbs from current route
+  const breadcrumbs = useMemo<BreadcrumbCrumb[]>(() => {
+    const path = location.pathname;
+    if (path.startsWith('/analytics')) {
+      return [{ label: 'NBME Analytics' }];
+    }
+    if (path.startsWith('/or/')) {
+      const slug = path.slice(4);
+      const proc = findProcedureByParam(ALL_PROCEDURES, slug);
+      return [
+        { label: 'Pre-Scrub OR', to: '/or' },
+        { label: proc ? proc.shortName : slug },
+      ];
+    }
+    if (path === '/or') {
+      return [{ label: 'Pre-Scrub OR' }];
+    }
+    if (path.startsWith('/case/')) {
+      const slug = path.slice(6);
+      const shelfCase = findCaseByParam(ALL_CASES, slug);
+      if (shelfCase) {
+        return [
+          { label: 'Shelf', to: '/' },
+          {
+            label: shelfCase.organSystem,
+            to: `/?system=${encodeURIComponent(shelfCase.organSystem)}`,
+          },
+          { label: shelfCase.title },
+        ];
+      }
+      return [{ label: 'Shelf', to: '/' }, { label: slug }];
+    }
+    return [{ label: 'Shelf' }, { label: 'Algorithms' }];
+  }, [location.pathname]);
+
+  const isShelfRoute =
+    !location.pathname.startsWith('/or') && !location.pathname.startsWith('/analytics');
+
+  const directPath = `${location.pathname}${location.search}`;
+
+  const handleRecordNodeAnswer = useCallback(
+    (caseId: string, nodeId: string, selectedOptionId: string, isCorrect: boolean) => {
       const key = makeMissedNodeKey(caseId, nodeId);
+      const now = Date.now();
       setState((prev) => ({
         ...prev,
-        missedNodes: {
-          ...prev.missedNodes,
+        answeredNodes: {
+          ...prev.answeredNodes,
           [key]: {
             caseId,
             nodeId,
-            selectedOptionId,
-            errorTag: prev.missedNodes[key]?.errorTag,
-            timestamp: Date.now(),
+            isCorrect,
+            timestamp: now,
           },
         },
+        missedNodes: isCorrect
+          ? prev.missedNodes
+          : {
+              ...prev.missedNodes,
+              [key]: {
+                caseId,
+                nodeId,
+                selectedOptionId,
+                errorTag: prev.missedNodes[key]?.errorTag,
+                timestamp: now,
+              },
+            },
       }));
     },
     []
@@ -167,7 +230,11 @@ export default function App() {
   }, []);
 
   const handleToggleTimer = useCallback(() => {
-    setState((prev) => ({ ...prev, timerEnabled: !prev.timerEnabled }));
+    setState((prev) => {
+      const next = !prev.timerEnabled;
+      toast(next ? '90-second Shelf pace timer enabled' : '90-second pace timer paused');
+      return { ...prev, timerEnabled: next };
+    });
   }, []);
 
   const handleToggleTheme = useCallback(() => {
@@ -189,16 +256,47 @@ export default function App() {
     }));
   }, []);
 
+  const handleQuickPushAnki = useCallback(async () => {
+    if (ankiCards.length === 0) {
+      toast('No cards queued yet', {
+        description: 'Miss a node, complete a case, or flag a Pre-Scrub question first.',
+      });
+      return;
+    }
+    try {
+      await pingAnkiConnect();
+      const models = await getAnkiModelNames();
+      const clozeModel =
+        models.find((m) => m.toLowerCase() === 'cloze') ??
+        models.find((m) => m.toLowerCase().includes('cloze')) ??
+        models[0] ??
+        'Cloze';
+      const result = await pushCardsToAnkiConnect(DEFAULT_ANKI_DECK, clozeModel, ankiCards);
+      toast.success(`Pushed to ${DEFAULT_ANKI_DECK}`, {
+        description: `${result.added} added, ${result.skipped} skipped (duplicates).`,
+      });
+      if (state.clearQueueAfterExport) {
+        handleClearExportQueue();
+      }
+    } catch {
+      toast('Anki Desktop not detected — opened Export panel', {
+        description: 'Copy the AnkiConnect snippet or download the RFC-4180 CSV fallback.',
+      });
+      setIsAnkiModalOpen(true);
+    }
+  }, [ankiCards, state.clearQueueAfterExport, handleClearExportQueue]);
+
   const shelfElement = (
     <ShelfMode
       cases={ALL_CASES}
       organSystems={ORGAN_SYSTEMS}
       state={state}
-      onRecordMissedNode={handleRecordMissedNode}
+      onRecordNodeAnswer={handleRecordNodeAnswer}
       onSetNodeErrorTag={handleSetNodeErrorTag}
       onMarkCaseCompleted={handleMarkCaseCompleted}
       onToggleFlagCase={handleToggleFlagCase}
-      onToggleTimer={handleToggleTimer}
+      onQuickPushAnki={handleQuickPushAnki}
+      onTimerSecondsChange={setTimerSeconds}
     />
   );
 
@@ -210,31 +308,46 @@ export default function App() {
     />
   );
 
+  const analyticsElement = <AnalyticsMode cases={ALL_CASES} state={state} />;
+
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
-      <Header
-        activeMode={activeMode}
+    <div className="min-h-screen bg-[#FAFAFA] text-[#18181B] transition-colors duration-150 dark:bg-[#09090B] dark:text-[#F4F4F5]">
+      <Sidebar
+        dueCount={dueCount}
         ankiQueueCount={ankiCards.length}
-        onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
-        onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
         theme={state.theme}
         onToggleTheme={handleToggleTheme}
+        onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
         isOffline={isOffline}
+        mobileOpen={isMobileSidebarOpen}
+        onMobileOpenChange={setIsMobileSidebarOpen}
       />
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-3 py-5 sm:px-4 sm:py-6">
-        <Suspense fallback={<ModeLoadingFallback />}>
-          <Routes>
-            <Route path="/" element={shelfElement} />
-            <Route path="/case/:caseId" element={shelfElement} />
-            <Route path="/or" element={orElement} />
-            <Route path="/or/:procedureId" element={orElement} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-      </main>
+      <div className="flex min-h-screen flex-col lg:pl-[240px]">
+        <TopHeader
+          breadcrumbs={breadcrumbs}
+          directPath={directPath}
+          showTimerToggle={isShelfRoute}
+          timerEnabled={state.timerEnabled}
+          timerSeconds={timerSeconds}
+          onToggleTimer={handleToggleTimer}
+          onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
+          onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
+        />
 
-      <Footer />
+        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+          <Suspense fallback={<ModeLoadingFallback />}>
+            <Routes>
+              <Route path="/" element={shelfElement} />
+              <Route path="/case/:caseId" element={shelfElement} />
+              <Route path="/or" element={orElement} />
+              <Route path="/or/:procedureId" element={orElement} />
+              <Route path="/analytics" element={analyticsElement} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </Suspense>
+        </main>
+      </div>
 
       <QuickSearchModal
         isOpen={isQuickSearchOpen}
@@ -251,6 +364,18 @@ export default function App() {
         state={state}
         onUpdateState={handleUpdateState}
         onClearExportQueue={handleClearExportQueue}
+      />
+
+      <Toaster
+        theme={state.theme}
+        position="bottom-right"
+        toastOptions={{
+          classNames: {
+            toast:
+              'rounded-md border border-[#E4E4E7] bg-[#FFFFFF] text-[#18181B] shadow-none dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5]',
+            description: 'text-[#52525B] dark:text-[#A1A1AA]',
+          },
+        }}
       />
     </div>
   );

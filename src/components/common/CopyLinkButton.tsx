@@ -1,13 +1,22 @@
 import { useState } from 'react';
 import { Check, Link2 } from 'lucide-react';
+import { toast } from 'sonner';
 import { buildAbsoluteUrl } from '../../utils/routes';
+import { cn } from '../../lib/cn';
 
 interface CopyLinkButtonProps {
   path: string;
   label?: string;
+  iconOnly?: boolean;
+  className?: string;
 }
 
-export function CopyLinkButton({ path, label = 'Copy Direct Link' }: CopyLinkButtonProps) {
+export function CopyLinkButton({
+  path,
+  label = 'Copy Direct Link',
+  iconOnly = false,
+  className,
+}: CopyLinkButtonProps) {
   const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
@@ -15,9 +24,9 @@ export function CopyLinkButton({ path, label = 'Copy Direct Link' }: CopyLinkBut
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      toast.success('Direct link copied', { description: url });
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      // Fallback for older browsers / non-secure contexts
       const textarea = document.createElement('textarea');
       textarea.value = url;
       textarea.style.position = 'fixed';
@@ -27,7 +36,8 @@ export function CopyLinkButton({ path, label = 'Copy Direct Link' }: CopyLinkBut
       try {
         document.execCommand('copy');
         setCopied(true);
-        window.setTimeout(() => setCopied(false), 2000);
+        toast.success('Direct link copied', { description: url });
+        window.setTimeout(() => setCopied(false), 1800);
       } finally {
         document.body.removeChild(textarea);
       }
@@ -38,23 +48,19 @@ export function CopyLinkButton({ path, label = 'Copy Direct Link' }: CopyLinkBut
     <button
       type="button"
       onClick={() => void handleCopy()}
-      className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ring-1 ${
+      aria-label={label}
+      title={label}
+      className={cn(
+        'inline-flex h-8 items-center justify-center gap-1.5 rounded-md border text-xs font-medium transition-colors duration-150',
+        iconOnly ? 'w-8 px-0' : 'px-2.5',
         copied
-          ? 'bg-emerald-500/15 text-emerald-700 ring-emerald-500/50 dark:text-emerald-300'
-          : 'bg-white text-slate-700 ring-slate-300 hover:border-cyan-500 hover:text-cyan-700 dark:bg-slate-950 dark:text-slate-300 dark:ring-slate-700 dark:hover:text-cyan-200'
-      }`}
-    >
-      {copied ? (
-        <>
-          <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-          <span>Link Copied</span>
-        </>
-      ) : (
-        <>
-          <Link2 className="h-3.5 w-3.5" />
-          <span>{label}</span>
-        </>
+          ? 'border-[#059669] bg-[#059669]/10 text-[#059669] dark:border-[#10B981] dark:text-[#10B981]'
+          : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]',
+        className
       )}
+    >
+      {copied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
+      {!iconOnly && <span>{copied ? 'Copied' : label}</span>}
     </button>
   );
 }

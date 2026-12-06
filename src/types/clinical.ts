@@ -140,12 +140,21 @@ export interface MissedNodeRecord {
   timestamp: number;
 }
 
+export interface AnsweredNodeRecord {
+  caseId: string;
+  nodeId: string;
+  isCorrect: boolean;
+  timestamp: number;
+}
+
 export type ThemeMode = 'dark' | 'light';
 
 export interface PersistedState {
   version: 1;
   /** Keyed by `${caseId}::${nodeId}` */
   missedNodes: Record<string, MissedNodeRecord>;
+  /** Keyed by `${caseId}::${nodeId}` for NBME ROI accuracy tracking */
+  answeredNodes: Record<string, AnsweredNodeRecord>;
   completedCaseIds: string[];
   flaggedCaseIds: string[];
   /** Pimping question IDs flagged from Pre-Scrub OR Prep */
