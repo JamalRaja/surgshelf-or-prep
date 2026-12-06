@@ -1,0 +1,180 @@
+{
+  "id": "or-av-fistula",
+  "name": "AV Fistula Creation (Radiocephalic / Brachiocephalic)",
+  "shortName": "AV Fistula",
+  "approach": "Open Upper-Extremity End-to-Side Autogenous AVF",
+  "category": "Vascular Surgery / Dialysis Access",
+  "durationEstimate": "60–90 min",
+  "svgType": "avFistula",
+  "svgTitle": "Upper-Extremity Dialysis Access Anatomy & Nerve Danger Zones",
+  "svgSubtitle": "Tap any artery, vein, nerve, or anastomosis landmark to review the 'Fistula First' hierarchy and pimp points.",
+  "ankiProcedureTag": "AV_Fistula_Creation",
+  "hotspots": [
+    {
+      "id": "radial-artery",
+      "label": "Radial Artery (Wrist — Brescia-Cimino Inflow)",
+      "shortLabel": "Radial Artery",
+      "category": "vessel",
+      "borders": "Courses along the lateral volar forearm just medial to the brachioradialis tendon; palpated at the wrist (always verify ulnar collateral flow via Allen's test!).",
+      "functionDesc": "First-line arterial inflow for a distal Radiocephalic (Brescia-Cimino) AVF in the non-dominant arm. Preserves all proximal upper-arm vessels for future access and carries the lowest risk of steal syndrome.",
+      "pimpReason": "Attendings ALWAYS ask the 'Fistula First' hierarchy: #1 Radiocephalic (wrist) → #2 Brachiocephalic (antecubital) → #3 Brachiobasilic transposition → #4 Prosthetic AV Graft (PTFE)!",
+      "injuryDeficit": "Hand ischemia if ulnar artery collateral flow is incomplete (always perform Allen's test pre-op)."
+    },
+    {
+      "id": "cephalic-vein-wrist",
+      "label": "Distal Cephalic Vein (Forearm)",
+      "shortLabel": "Distal Cephalic V.",
+      "category": "vessel",
+      "borders": "Superficial lateral forearm vein running just radial/dorsal to the radial artery at the wrist; must be ≥2.5 mm on pre-op duplex vein mapping.",
+      "functionDesc": "Mobilized, divided distally, spatulated (cobra-head), and sewn END-TO-SIDE onto the radial artery. Arterialization thickens and dilates the vein over 6–8 weeks so it can tolerate 15-gauge dialysis needles.",
+      "pimpReason": "Know minimum vessel diameters on pre-op duplex mapping: Vein ≥2.5 mm (for AVF), Artery ≥2.0 mm—and NEVER let anyone place PICC lines or draw blood in the non-dominant arm of a CKD Stage 4–5 patient!",
+      "injuryDeficit": "Kinking or twisting the mobilized vein during tunneling/anastomosis causes immediate fistula thrombosis."
+    },
+    {
+      "id": "anastomosis-thrill",
+      "label": "End-to-Side AV Anastomosis (Thrill & Bruit)",
+      "shortLabel": "AV Anastomosis",
+      "category": "triangle",
+      "borders": "Spatulated vein end sewn to a 5–7 mm longitudinal arteriotomy using running 6-0 or 7-0 Prolene suture.",
+      "functionDesc": "Low-resistance arteriovenous shunt producing a continuous, soft palpable THRILL and audible machinery BRUIT. End-to-side prevents venous hypertension of the hand (unlike side-to-side).",
+      "pimpReason": "Classic OR pimp: 'If you feel a strong, bounding, water-hammer PULSE instead of a soft continuous THRILL, what does that mean?' High-resistance OUTFLOW VENOUS STENOSIS (the blood can get in, but can't drain out smoothly)!",
+      "injuryDeficit": "Technical narrowing at heel/toe of anastomosis → early thrombosis or failure to mature."
+    },
+    {
+      "id": "sbrn",
+      "label": "Superficial Branch of Radial Nerve (SBRN)",
+      "shortLabel": "Sup. Radial N.",
+      "category": "nerve",
+      "borders": "Emerges beneath the brachioradialis tendon ~8–9 cm proximal to the radial styloid and runs directly alongside the distal cephalic vein.",
+      "functionDesc": "Purely sensory nerve supplying the dorsolateral hand and dorsal first web space.",
+      "pimpReason": "Most commonly injured nerve during a wrist Radiocephalic (Brescia-Cimino) AVF! Always gently sweep it away from the cephalic vein before ligating side branches.",
+      "injuryDeficit": "Numbness, paresthesia, or painful neuroma over the dorsal thumb and first web space."
+    },
+    {
+      "id": "brachial-artery",
+      "label": "Brachial Artery (Antecubital Inflow)",
+      "shortLabel": "Brachial Artery",
+      "category": "vessel",
+      "borders": "Courses medially in the upper arm, passes deep to the bicipital aponeurosis (lacertus fibrosus) in the antecubital fossa, and bifurcates into radial and ulnar arteries.",
+      "functionDesc": "Arterial inflow for Brachiocephalic or Brachiobasilic AVFs when wrist vessels are too small (<2 mm) or previously failed. Higher flow and faster maturation, but higher risk of Dialysis Access Steal Syndrome (DASS).",
+      "pimpReason": "Attendings ask: 'Why does a brachial-based fistula have a higher risk of Steal Syndrome than a radiocephalic fistula?' Because it shunts high-volume flow directly off the single main artery supplying the forearm and hand!",
+      "injuryDeficit": "Dialysis Access Steal Syndrome (cold, pale, painful, numb hand during dialysis) → treated with DRIL (Distal Revascularization and Interval Ligation), banding, or ligation."
+    },
+    {
+      "id": "cephalic-vein-arm",
+      "label": "Upper-Arm Cephalic Vein (Brachiocephalic AVF)",
+      "shortLabel": "Upper Cephalic V.",
+      "category": "vessel",
+      "borders": "Ascends superficially along the lateral biceps in the deltopectoral groove to empty into the axillary vein (cephalic arch).",
+      "functionDesc": "2nd-line autogenous access (Brachiocephalic AVF): already superficial so it needs NO transposition, has high maturation rates, and long cannulation length.",
+      "pimpReason": "What is the most common site of late venous stenosis in a Brachiocephalic AVF? The CEPHALIC ARCH (where the cephalic vein makes a sharp bend through the clavipectoral fascia into the axillary vein)!",
+      "injuryDeficit": "Cephalic arch stenosis → elevated venous pressures on dialysis, prolonged bleeding after decannulation, or thrombosis."
+    },
+    {
+      "id": "basilic-vein",
+      "label": "Basilic Vein (Brachiobasilic Transposition)",
+      "shortLabel": "Basilic Vein",
+      "category": "vessel",
+      "borders": "Runs MEDIALLY and DEEP beneath the brachial fascia alongside the brachial artery, median nerve, and medial antebrachial cutaneous nerve.",
+      "functionDesc": "3rd-line autogenous access: because it lies deep and right next to vital neurovascular structures, it MUST be transposed superficially into an anterior subcutaneous tunnel (1-stage or 2-stage) so dialysis techs can cannulate it safely.",
+      "pimpReason": "Attendings ask: 'Why can't you just connect the basilic vein to the brachial artery and leave it where it is?' Because it is too deep and sits directly on top of the brachial artery and median nerve—needle cannulation there would cause catastrophic pseudoaneurysm or nerve injury!",
+      "injuryDeficit": "Medial antebrachial cutaneous nerve injury during transposition → medial forearm numbness."
+    },
+    {
+      "id": "median-nerve",
+      "label": "Median Nerve (Antecubital / Medial Arm)",
+      "shortLabel": "Median Nerve",
+      "category": "nerve",
+      "borders": "Lies immediately MEDIAL to the brachial artery in the antecubital fossa beneath the bicipital aponeurosis.",
+      "functionDesc": "Motor innervation to forearm flexors and thenar eminence (thumb opposition); sensory to palmar thumb, index, middle, and radial ring fingers.",
+      "pimpReason": "Always identify the brachial artery pulse and dissect carefully right on the arterial wall—staying lateral/anterior to the median nerve during antecubital exposure.",
+      "injuryDeficit": "Loss of thumb opposition ('ape hand'), weak wrist/finger flexion, and palmar numbness of lateral 3.5 digits."
+    }
+  ],
+  "blueprint": {
+    "positioning": "Supine with the NON-DOMINANT upper extremity abducted ≤90° on a padded arm table, prepped circumferentially from fingertips to axilla so distal hand perfusion (capillary refill / radial pulse) can be checked intraoperatively.",
+    "antibiotics": "Cefazolin 2g IV within 60 minutes of incision (especially if prosthetic graft is a backup option).",
+    "incisionOrPorts": "Radiocephalic (wrist): 3–4 cm longitudinal or lazy-S incision between the radial artery and cephalic vein 2–3 cm proximal to the wrist crease. Brachiocephalic: 3–4 cm transverse incision in the antecubital skin crease.",
+    "keySteps": [
+      {
+        "step": "1. Pre-Op Vein Mapping & Non-Dominant Arm Selection",
+        "detail": "Confirm Allen's test (patent palmar arch) and duplex ultrasound vessel diameters (vein ≥2.5 mm, artery ≥2.0 mm, no central venous stenosis from prior subclavian lines)."
+      },
+      {
+        "step": "2. Mobilize Vein & Protect Adjacent Nerves",
+        "detail": "Gently dissect cephalic vein (protecting superficial radial nerve at wrist), ligate side branches cleanly without narrowing the trunk, and flush lumen with heparinized saline to confirm smooth outflow."
+      },
+      {
+        "step": "3. Expose Artery & Systemic Heparinization",
+        "detail": "Isolate radial or brachial artery with vessel loops (protecting median nerve medially at elbow), administer systemic IV heparin (typically 3,000–5,000 U), and make a 5–7 mm longitudinal arteriotomy."
+      },
+      {
+        "step": "4. End-to-Side Anastomosis",
+        "detail": "Spatulate the divided end of the vein ('cobra head') and sew end-to-side to the artery using fine running 6-0 or 7-0 polypropylene (Prolene) suture—avoiding back-walling or kinking."
+      },
+      {
+        "step": "5. Release Clamps & Verify Soft Thrill + Hand Perfusion",
+        "detail": "Release venous clamp first then arterial clamp; confirm a continuous soft palpable THRILL and audible machinery BRUIT, check warm pink fingers with brisk capillary refill, and close skin loosely so edema does not compress the fistula."
+      }
+    ],
+    "structuresAtRisk": [
+      {
+        "structure": "Superficial Branch of Radial Nerve (Wrist)",
+        "deficit": "Runs directly next to distal cephalic vein → dorsal first web space numbness or painful neuroma."
+      },
+      {
+        "structure": "Median Nerve (Antecubital Fossa)",
+        "deficit": "Immediately medial to brachial artery → loss of thumb opposition ('ape hand') & lateral 3.5-digit palmar numbness."
+      },
+      {
+        "structure": "Medial Antebrachial Cutaneous Nerve (Basilic Transposition)",
+        "deficit": "Crosses over basilic vein in medial upper arm → numbness along the medial forearm."
+      },
+      {
+        "structure": "Dialysis Access Steal Syndrome (DASS)",
+        "deficit": "Excessive arterial shunting starves the distal hand → cold, pale, painful, numb/weak hand (especially in diabetics with brachial-based AVFs). Severe ischemia requires DRIL procedure, banding, or ligation."
+      }
+    ]
+  },
+  "pimpingDeck": [
+    {
+      "id": "or-avf-1",
+      "question": "Recite the KDOQI 'Rule of 6s' that defines a mature AV fistula ready for hemodialysis cannulation.",
+      "answer": "By ~6 weeks post-op: Flow ≥ 600 mL/min, Diameter ≥ 6 mm, Depth ≤ 6 mm below the skin surface (and ideally ≥ 6 cm straight cannulation segment).",
+      "topicTag": "AVF_Rule_of_6s",
+      "highYieldRule": "6 weeks · ≥600 mL/min · ≥6 mm wide · ≤6 mm deep."
+    },
+    {
+      "id": "or-avf-2",
+      "question": "What is the preferred anatomical order ('Fistula First' hierarchy) for permanent hemodialysis access in the non-dominant arm?",
+      "answer": "1) Radiocephalic AVF (wrist — Brescia-Cimino), 2) Brachiocephalic AVF (antecubital), 3) Brachiobasilic AVF with superficial transposition, 4) Prosthetic AV Graft (PTFE — higher infection/thrombosis rate, but ready in 2–3 weeks). Always start distal and work proximal!",
+      "topicTag": "Fistula_First_Hierarchy"
+    },
+    {
+      "id": "or-avf-3",
+      "question": "On exam of an AV fistula, what is the clinical difference between a soft continuous THRILL vs. a pounding, hyperpulsatile 'water-hammer' PULSE?",
+      "answer": "A soft, continuous THRILL (diastolic + systolic) indicates healthy, low-resistance laminar outflow. A strong, bounding PULSE with loss of thrill signals OUTFLOW VENOUS STENOSIS (e.g., cephalic arch or central subclavian stenosis) causing high downstream resistance—needs fistulogram & angioplasty before it clots!",
+      "topicTag": "Thrill_vs_Pulse_Stenosis",
+      "highYieldRule": "Thrill = good low-resistance outflow; Pulsatile/water-hammer = outflow stenosis!"
+    },
+    {
+      "id": "or-avf-4",
+      "question": "A diabetic patient 2 weeks after a Brachiocephalic AVF develops a cold, pale, painful hand with tingling fingers that worsens during dialysis. What is the diagnosis and gold-standard surgical fix that preserves the fistula?",
+      "answer": "Dialysis Access Steal Syndrome (DASS) caused by retrograde blood flow stealing perfusion from the distal hand. Gold-standard limb- AND fistula-saving operation: DRIL (Distal Revascularization and Interval Ligation — bypass from proximal brachial artery to distal artery + ligate brachial artery just distal to the AVF).",
+      "topicTag": "Steal_Syndrome_DRIL"
+    },
+    {
+      "id": "or-avf-5",
+      "question": "Why should you NEVER place a subclavian central venous catheter in a patient with advanced CKD or ESRD?",
+      "answer": "Subclavian catheters cause a ~40–50% rate of CENTRAL VENOUS STENOSIS/OCCLUSION, permanently ruining the entire ipsilateral upper extremity for any future AV fistula or graft! Always use the Right Internal Jugular (RIJ) vein for temporary tunneled dialysis catheters.",
+      "topicTag": "Subclavian_Central_Stenosis",
+      "highYieldRule": "ESRD/CKD temporary line = Right Internal Jugular (NEVER subclavian!)."
+    },
+    {
+      "id": "or-avf-6",
+      "question": "Why is an END-to-side (vein end to artery side) anastomosis preferred over a side-to-side anastomosis?",
+      "answer": "End-to-side directs all arterialized blood proximally up the vein toward the heart and avoids retrograde venous engorgement / severe venous hypertension of the hand (swollen, cyanotic 'sore thumb' syndrome).",
+      "topicTag": "End_to_Side_Anastomosis"
+    }
+  ]
+}

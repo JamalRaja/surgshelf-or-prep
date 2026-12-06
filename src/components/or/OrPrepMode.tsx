@@ -16,6 +16,8 @@ import { LapCholeSvg } from './LapCholeSvg';
 import { InguinalHerniaSvg } from './InguinalHerniaSvg';
 import { ThyroidectomySvg } from './ThyroidectomySvg';
 import { BreastSlnbSvg } from './BreastSlnbSvg';
+import { CarotidEndarterectomySvg } from './CarotidEndarterectomySvg';
+import { AvFistulaSvg } from './AvFistulaSvg';
 
 interface OrPrepModeProps {
   procedures: OrProcedure[];
@@ -221,8 +223,22 @@ export default function OrPrepMode({
                       onSelect={setSelectedHotspotId}
                       quizMode={quizLabels}
                     />
-                  ) : (
+                  ) : activeProc.svgType === 'breastSlnb' ? (
                     <BreastSlnbSvg
+                      hotspots={activeProc.hotspots}
+                      selectedId={activeHotspot?.id ?? null}
+                      onSelect={setSelectedHotspotId}
+                      quizMode={quizLabels}
+                    />
+                  ) : activeProc.svgType === 'carotidEndarterectomy' ? (
+                    <CarotidEndarterectomySvg
+                      hotspots={activeProc.hotspots}
+                      selectedId={activeHotspot?.id ?? null}
+                      onSelect={setSelectedHotspotId}
+                      quizMode={quizLabels}
+                    />
+                  ) : (
+                    <AvFistulaSvg
                       hotspots={activeProc.hotspots}
                       selectedId={activeHotspot?.id ?? null}
                       onSelect={setSelectedHotspotId}

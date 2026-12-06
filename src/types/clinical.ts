@@ -112,7 +112,9 @@ export type ProcedureSvgType =
   | 'lapChole'
   | 'inguinalHernia'
   | 'thyroidectomy'
-  | 'breastSlnb';
+  | 'breastSlnb'
+  | 'carotidEndarterectomy'
+  | 'avFistula';
 
 export interface OrProcedure {
   id: string;

@@ -1,0 +1,180 @@
+{
+  "id": "or-carotid-cea",
+  "name": "Carotid Endarterectomy (CEA)",
+  "shortName": "Carotid CEA",
+  "approach": "Open Anterior Cervical (Along Anterior Border of SCM)",
+  "category": "Vascular Surgery",
+  "durationEstimate": "90–150 min",
+  "svgType": "carotidEndarterectomy",
+  "svgTitle": "Carotid Bifurcation & Cranial Nerve Danger Zones",
+  "svgSubtitle": "Tap any vessel or cranial nerve to review clamping order, anatomical landmarks, and attending pimp points.",
+  "ankiProcedureTag": "Carotid_Endarterectomy",
+  "hotspots": [
+    {
+      "id": "ica",
+      "label": "Internal Carotid Artery (ICA)",
+      "shortLabel": "ICA",
+      "category": "vessel",
+      "borders": "Posterolateral branch of the carotid bifurcation; has NO branches in the neck (distinguishes it from the ECA!).",
+      "functionDesc": "Supplies the anterior cerebral circulation (ACA/MCA/ophthalmic). Clamp the ICA FIRST before the CCA/ECA to prevent plaque embolization to the brain, and UNCLAMP the ICA LAST (after flushing debris into the ECA first!).",
+      "pimpReason": "THE classic vascular OR pimp question: 'How do you tell the ICA from the ECA intraoperatively?' ICA = Posterolateral + NO cervical branches; ECA = Anteromedial + HAS branches (first branch = superior thyroid artery).",
+      "injuryDeficit": "Intimal flap or distal embolization → perioperative ischemic stroke (contralateral hemiparesis / aphasia)."
+    },
+    {
+      "id": "eca",
+      "label": "External Carotid Artery (ECA)",
+      "shortLabel": "ECA",
+      "category": "vessel",
+      "borders": "Anteromedial branch of the carotid bifurcation; gives off multiple branches in the neck starting with the Superior Thyroid Artery.",
+      "functionDesc": "Supplies the face/scalp. Always UNCLAMP the ECA BEFORE the ICA at the end of patch closure so any micro-air or debris flushes safely into the face instead of the brain!",
+      "pimpReason": "Attendings love asking the exact clamping & unclamping sequence: Clamp ICA → CCA → ECA; Unclamp ECA → CCA (flush!) → ICA LAST!",
+      "injuryDeficit": "Failure to flush into ECA first risks cerebral air or atheroembolic stroke."
+    },
+    {
+      "id": "carotid-bulb",
+      "label": "Carotid Bulb / Bifurcation & Carotid Sinus",
+      "shortLabel": "Carotid Bulb",
+      "category": "triangle",
+      "borders": "Dilated origin of the ICA at the C3–C4 level (upper border of thyroid cartilage); contains the carotid sinus baroreceptor (innervated by CN IX / Nerve of Hering).",
+      "functionDesc": "Site of turbulent flow and atherosclerotic plaque buildup. Longitudinal arteriotomy extends from CCA across the bulb into normal distal ICA above the plaque endpoint.",
+      "pimpReason": "If the patient suddenly develops severe BRADYCARDIA and HYPOTENSION while dissecting the carotid bifurcation, what is the cause and immediate OR maneuver? Carotid sinus baroreceptor stimulation (CN IX) → pause dissection and inject 1–2 mL of 1% LIDOCAINE into the adventitia of the carotid bifurcation!",
+      "injuryDeficit": "Refractory bradycardia/hypotension or distal intimal flap dissection if plaque does not feather cleanly."
+    },
+    {
+      "id": "hypoglossal-nerve",
+      "label": "Hypoglossal Nerve (CN XII) & Ansa Cervicalis",
+      "shortLabel": "CN XII (Hypoglossal)",
+      "category": "nerve",
+      "borders": "Courses horizontally across the superior ICA/ECA just inferior to the posterior belly of the digastric; gives off the descending branch of the ansa cervicalis (which can be traced upward to locate CN XII!).",
+      "functionDesc": "Motor innervation to the intrinsic and extrinsic muscles of the tongue.",
+      "pimpReason": "Most commonly pimped cranial nerve deficit in CEA! 'Which way does the tongue deviate if you injure the right hypoglossal nerve?' IPSILATERAL (toward the side of injury — 'licks the lesion')!",
+      "injuryDeficit": "Ipsilateral tongue deviation on protrusion, dysarthria, and difficulty chewing/manipulating food bolus."
+    },
+    {
+      "id": "vagus-nerve",
+      "label": "Vagus Nerve (CN X)",
+      "shortLabel": "CN X (Vagus)",
+      "category": "nerve",
+      "borders": "Runs vertically POSTERIOR to the carotid artery and internal jugular vein inside the carotid sheath (rarely runs anteriorly).",
+      "functionDesc": "Carries parasympathetic and laryngeal motor fibers (gives off RLN); must be gently swept posteriorly before applying vascular clamps to the CCA/ICA.",
+      "pimpReason": "Overall the #1 most commonly injured cranial nerve in CEA (often from inadvertent clamping or traction)! Always inspect the posterior wall of the CCA before placing the clamp.",
+      "injuryDeficit": "Hoarseness, weak breathy voice, and aspiration risk from ipsilateral vocal cord paralysis."
+    },
+    {
+      "id": "marginal-mandibular",
+      "label": "Marginal Mandibular Nerve (CN VII Branch)",
+      "shortLabel": "Marginal Mandib. N.",
+      "category": "nerve",
+      "borders": "Runs ~1–2 cm inferior to the angle/body of the mandible deep to platysma; vulnerable to upward self-retaining retractor pressure during high carotid exposure.",
+      "functionDesc": "Motor innervation to depressor anguli oris and depressor labii inferioris (pulls lower lip downward).",
+      "pimpReason": "Most frequent nerve injury from RETRACTOR compression at the superior apex of the incision! Keep the superior incision curving posteriorly toward the mastoid process.",
+      "injuryDeficit": "Ipsilateral lower lip droop / asymmetric smile (unable to depress corner of mouth)."
+    },
+    {
+      "id": "facial-vein-ijv",
+      "label": "Internal Jugular Vein & Common Facial Vein",
+      "shortLabel": "IJV / Facial Vein",
+      "category": "vessel",
+      "borders": "IJV runs lateral to the carotid artery in the carotid sheath; the Common Facial Vein crosses anteriorly right over the carotid bifurcation to drain into the IJV.",
+      "functionDesc": "The Common Facial Vein is THE surgical landmark for the carotid bifurcation—suture-ligate and divide it to retract the IJV laterally and expose the entire bifurcation.",
+      "pimpReason": "Attendings ask: 'What vein do we routinely ligate and divide to expose the carotid bifurcation?' The Common Facial Vein!",
+      "injuryDeficit": "Venous hemorrhage or air embolism if IJV is lacerated during dissection."
+    },
+    {
+      "id": "glossopharyngeal-digastric",
+      "label": "Posterior Digastric Muscle & CN IX / SLN",
+      "shortLabel": "Digastric / CN IX",
+      "category": "landmark",
+      "borders": "Superior boundary of standard CEA exposure; CN IX (glossopharyngeal) runs high near the base of skull, while the Superior Laryngeal Nerve runs deep/medial to the ICA/ECA.",
+      "functionDesc": "Dividing the posterior belly of the digastric gains extra distal ICA length for high bifurcations (at the cost of higher cranial nerve risk).",
+      "pimpReason": "Know CN IX injury deficit (severe dysphagia, impaired gag reflex, aspiration) and SLN injury deficit (loss of high-pitched voice / vocal fatigue).",
+      "injuryDeficit": "CN IX injury → severe dysphagia & aspiration; SLN injury → cricothyroid weakness / voice fatigue."
+    }
+  ],
+  "blueprint": {
+    "positioning": "Supine with a shoulder roll for gentle neck extension, head rotated ~30–45° away from the operative side, and slight Reverse Trendelenburg to decrease venous oozing. Continuous arterial line BP monitoring (maintain normotension/slight hypertension during clamping to support collateral perfusion).",
+    "antibiotics": "Cefazolin 2g IV within 60 minutes of skin incision (especially when prosthetic/bovine pericardial patch is implanted).",
+    "incisionOrPorts": "Longitudinal oblique incision along the anterior border of the sternocleidomastoid (SCM) muscle, curving slightly posteriorly toward the mastoid superiorly to avoid the marginal mandibular nerve.",
+    "keySteps": [
+      {
+        "step": "1. Exposure & Common Facial Vein Division",
+        "detail": "Divide platysma, mobilize anterior border of SCM laterally, identify IJV, and ligate/divide the Common Facial Vein (landmark for carotid bifurcation). Identify and protect CN X (posterior) and CN XII (superior)."
+      },
+      {
+        "step": "2. Systemic Heparinization & Vessel Control",
+        "detail": "Obtain proximal/distal control of CCA, ICA, ECA, and superior thyroid artery with vessel loops. Give IV unfractionated heparin (80–100 U/kg; target ACT >250 s). Inject 1% lidocaine at carotid sinus if bradycardia occurs."
+      },
+      {
+        "step": "3. Clamping Order & Arteriotomy (± Shunt)",
+        "detail": "Clamp ICA FIRST (prevents cerebral emboli), then CCA, then ECA. Make a longitudinal arteriotomy from CCA into ICA beyond the plaque. Place temporary shunt if EEG/stump pressure/awake neuro exam indicates cerebral ischemia."
+      },
+      {
+        "step": "4. Plaque Endarterectomy & Distal Feathering",
+        "detail": "Develop smooth endarterectomy plane in the media, cleanly divide proximal plaque, and meticulously feather distal ICA endpoint (tacking stitches if needed so no intimal flap lifts up under arterial flow)."
+      },
+      {
+        "step": "5. Patch Angioplasty & Flush/Unclamp Order",
+        "detail": "Close arteriotomy with a bovine pericardial or synthetic patch (reduces restenosis vs. primary closure). Back-bleed and flush ECA FIRST, then CCA, and UNCLAMP ICA LAST! Confirm clean flow with intraoperative Doppler and reverse heparin with protamine as indicated."
+      }
+    ],
+    "structuresAtRisk": [
+      {
+        "structure": "Vagus Nerve (CN X) — Most Common Overall",
+        "deficit": "Posterior in carotid sheath → hoarseness, weak voice, and aspiration from ipsilateral vocal cord paralysis."
+      },
+      {
+        "structure": "Hypoglossal Nerve (CN XII)",
+        "deficit": "Crosses high over ICA/ECA → tongue deviates TOWARD the side of injury ('licks the lesion')."
+      },
+      {
+        "structure": "Marginal Mandibular Nerve (CN VII)",
+        "deficit": "Superior retractor compression → asymmetric smile / ipsilateral lower lip droop."
+      },
+      {
+        "structure": "Acute Post-Op ICA Thrombosis / Stroke & Neck Hematoma",
+        "deficit": "New focal neuro deficit in PACU → IMMEDIATE return to OR for re-exploration (don't delay for MRI!). Expanding neck hematoma with stridor → open wound at bedside immediately!"
+      }
+    ]
+  },
+  "pimpingDeck": [
+    {
+      "id": "or-cea-1",
+      "question": "What are the classic NASCET / ACAS stenosis thresholds for recommending Carotid Endarterectomy in SYMPTOMATIC vs. ASYMPTOMATIC patients?",
+      "answer": "SYMPTOMATIC (recent TIA, amaurosis fugax, or non-disabling stroke within 6 months): ≥70% stenosis (strongest benefit; also benefit in 50–69% in good-risk patients). ASYMPTOMATIC: ≥70–80% stenosis in patients with ≥3–5 year life expectancy and perioperative stroke/death risk <3%. (Do NOT operate on 100% chronically occluded ICA!)",
+      "topicTag": "CEA_NASCET_ACAS_Criteria",
+      "highYieldRule": "Never perform CEA on a 100% completely occluded ICA (risks hemorrhagic conversion / no benefit)."
+    },
+    {
+      "id": "or-cea-2",
+      "question": "In what exact order do you CLAMP and UNCLAMP the ICA, CCA, and ECA during CEA, and why?",
+      "answer": "CLAMP: ICA FIRST (immediately protects the brain from embolic debris), then CCA, then ECA. UNCLAMP: ECA FIRST, then CCA (flushes air and debris safely into the face/ECA!), and ICA LAST!",
+      "topicTag": "CEA_Clamp_Unclamp_Order",
+      "highYieldRule": "ICA = Clamped FIRST, Unclamped LAST."
+    },
+    {
+      "id": "or-cea-3",
+      "question": "How do you distinguish the Internal Carotid Artery (ICA) from the External Carotid Artery (ECA) in the operating room?",
+      "answer": "The ICA sits POSTEROLATERALLY and has ZERO branches in the neck. The ECA sits ANTEROMEDIALLY and gives off multiple branches starting with the Superior Thyroid Artery.",
+      "topicTag": "ICA_vs_ECA_Anatomy"
+    },
+    {
+      "id": "or-cea-4",
+      "question": "During dissection of the carotid bifurcation, the patient's heart rate suddenly drops from 74 to 38 bpm and BP falls to 76/44. What happened and what do you ask the scrub tech for?",
+      "answer": "Mechanical stimulation of the CAROTID SINUS baroreceptor (innervated by CN IX / Hering's nerve) causing a vagal reflex! Pause dissection and inject 1–2 mL of 1% LIDOCAINE (plain, without epinephrine) into the adventitia of the carotid bifurcation to block the nerve.",
+      "topicTag": "Carotid_Sinus_Reflex"
+    },
+    {
+      "id": "or-cea-5",
+      "question": "In the PACU 1 hour after a left CEA, the patient wakes up with new right arm weakness and aphasia. What is the IMMEDIATE next step?",
+      "answer": "Return IMMEDIATELY to the Operating Room for urgent re-exploration and thrombectomy/patch revision (do NOT waste time getting an MRI or waiting!). Acute technical thrombosis or an intimal flap at the endarterectomy site is reversible only with immediate re-opening.",
+      "topicTag": "Post_CEA_Acute_Stroke",
+      "highYieldRule": "Acute focal neuro deficit right after CEA → IMMEDIATE return to OR!"
+    },
+    {
+      "id": "or-cea-6",
+      "question": "Why do surgeons close the carotid arteriotomy with a PATCH angioplasty rather than simple primary suture closure?",
+      "answer": "Patch angioplasty (bovine pericardium, Dacron, or PTFE) widens the arterial lumen and significantly reduces the risk of both acute perioperative thrombosis AND late recurrent carotid stenosis (especially in women or small ICAs <5 mm).",
+      "topicTag": "CEA_Patch_Angioplasty"
+    }
+  ]
+}
