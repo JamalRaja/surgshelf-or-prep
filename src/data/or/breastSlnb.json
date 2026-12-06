@@ -1,0 +1,180 @@
+{
+  "id": "or-breast-slnb",
+  "name": "Breast Lumpectomy + Sentinel Lymph Node Biopsy (SLNB)",
+  "shortName": "Lumpectomy + SLNB",
+  "approach": "Breast-Conserving Surgery + Dual-Tracer Axillary SLNB",
+  "category": "Breast / Surgical Oncology",
+  "durationEstimate": "45–75 min",
+  "svgType": "breastSlnb",
+  "svgTitle": "Breast-Conserving Excision & Axillary SLNB Danger Zones",
+  "svgSubtitle": "Tap any axillary nerve, vein, pectoralis minor level, or lumpectomy landmark to review borders and attending pimp points.",
+  "ankiProcedureTag": "Breast_Lumpectomy_SLNB",
+  "hotspots": [
+    {
+      "id": "axillary-vein",
+      "label": "Axillary Vein (Superior Border of Axilla)",
+      "shortLabel": "Axillary Vein",
+      "category": "vessel",
+      "borders": "Continuation of the basilic/brachial vein crossing the superior axilla from lateral border of teres major to lateral border of 1st rib (becomes subclavian vein).",
+      "functionDesc": "Forms the SUPERIOR anatomical boundary of axillary dissection. Stay INFERIOR to the axillary vein to preserve upper extremity lymphatic drainage and avoid catastrophic bleeding.",
+      "pimpReason": "Attendings ask: 'Why do we never strip the adventitia or dissect superior to the axillary vein?' Because the arm's primary lymphatics travel along the superior aspect of the axillary vein—injuring them causes chronic upper extremity lymphedema!",
+      "injuryDeficit": "Profuse venous hemorrhage and high risk of severe chronic arm lymphedema."
+    },
+    {
+      "id": "long-thoracic-nerve",
+      "label": "Long Thoracic Nerve (C5–C7 · Bell's Nerve)",
+      "shortLabel": "Long Thoracic N.",
+      "category": "nerve",
+      "borders": "Courses vertically along the MEDIAL wall of the axilla directly on the surface of the serratus anterior muscle.",
+      "functionDesc": "Motor innervation to the SERRATUS ANTERIOR muscle (protracts scapula and holds medial scapular border flush against the thoracic wall).",
+      "pimpReason": "THE #1 most pimped nerve in breast surgery! Mnemonic: 'C5, 6, 7 keep the wings from heaven.' Always identify it hugging the medial chest wall before dissecting deep Level I/II tissue.",
+      "injuryDeficit": "WINGED SCAPULA (medial border of scapula protrudes when pushing against a wall; difficulty abducting arm >90°)."
+    },
+    {
+      "id": "thoracodorsal-bundle",
+      "label": "Thoracodorsal Neurovascular Bundle (C6–C8)",
+      "shortLabel": "Thoracodorsal N.",
+      "category": "nerve",
+      "borders": "Descends vertically along the POSTEROLATERAL axilla (subscapularis muscle) to enter the anterior border of the latissimus dorsi.",
+      "functionDesc": "Motor innervation and blood supply to the LATISSIMUS DORSI muscle (adducts, extends, and internally rotates the arm).",
+      "pimpReason": "Know both its deficit (weak arm adduction/extension—'swimming/pull-up/crutch-walking muscle') AND why preserving the thoracodorsal vessels matters: they are the pedicle for a future Latissimus Dorsi breast reconstruction flap!",
+      "injuryDeficit": "Weakened arm adduction, extension, and internal rotation (plus loss of latissimus dorsi flap option)."
+    },
+    {
+      "id": "intercostobrachial-nerve",
+      "label": "Intercostobrachial Nerve (T2)",
+      "shortLabel": "Intercostobrachial",
+      "category": "nerve",
+      "borders": "Lateral cutaneous branch of the 2nd intercostal nerve (T2) traversing HORIZONTALLY across the middle of the axilla to the medial upper arm.",
+      "functionDesc": "Purely sensory innervation to the axilla and posteromedial upper arm.",
+      "pimpReason": "Most commonly injured/divided nerve during axillary surgery! Preserve when feasible during SLNB, though it is sometimes intentionally divided during full axillary lymph node dissection (ALND).",
+      "injuryDeficit": "Numbness or paresthesia along the posteromedial aspect of the upper arm and axilla (no motor deficit)."
+    },
+    {
+      "id": "pec-minor-levels",
+      "label": "Pectoralis Minor & Axillary LN Levels (I / II / III)",
+      "shortLabel": "Pec Minor (I–III)",
+      "category": "triangle",
+      "borders": "Originates from ribs 3–5 and inserts onto the coracoid process; defines the 3 surgical levels of axillary lymph nodes.",
+      "functionDesc": "Level I = LATERAL to pec minor (where >95% of sentinel nodes sit); Level II = POSTERIOR (deep) to pec minor (includes Rotter's interpectoral nodes between pec major & minor); Level III = MEDIAL to pec minor (apical nodes).",
+      "pimpReason": "Attendings ALWAYS ask how the pectoralis minor defines Levels I, II, and III—and which nerve pierces the pectoralis minor (Medial Pectoral Nerve, which paradoxically sits MORE LATERAL than the lateral pectoral nerve!).",
+      "injuryDeficit": "Medial pectoral nerve injury → atrophy of the inferolateral pectoralis major."
+    },
+    {
+      "id": "sentinel-node",
+      "label": "Sentinel Lymph Node (Dual-Tracer SLNB)",
+      "shortLabel": "Sentinel Node",
+      "category": "landmark",
+      "borders": "First draining lymph node(s) in Level I axilla (typically just inferior to the hairline / lateral border of pectoralis major).",
+      "functionDesc": "Mapped using dual tracers: Technetium-99m sulfur colloid (handheld gamma probe) + Isosulfan blue or methylene blue dye. Any blue node, hottest node, any node ≥10% of hottest count ('10% rule'), or palpably suspicious node is excised.",
+      "pimpReason": "Know the ACOSOG Z0011 trial! In T1–T2 clinically node-negative patients undergoing breast-conserving lumpectomy + whole-breast radiation with only 1–2 positive sentinel nodes, you can SKIP completion ALND with equivalent survival and far less lymphedema!",
+      "injuryDeficit": "False-negative rate rises if dual tracers are omitted or if clinically palpable abnormal nodes are missed."
+    },
+    {
+      "id": "lumpectomy-cavity",
+      "label": "Lumpectomy Site & Margin Orientation",
+      "shortLabel": "Lumpectomy Site",
+      "category": "landmark",
+      "borders": "Non-palpable tumors are localized pre-op with a wire, radioactive seed, or magnetic reflector; specimen is radiographed intra-op to confirm clip/lesion removal.",
+      "functionDesc": "Excises primary tumor with negative margins while preserving breast cosmesis. Standard suture orientation: SHORT = Superior, LONG = Lateral (plus Anterior/Medial/Deep inked or clipped).",
+      "pimpReason": "Attendings ALWAYS pimp on margin definitions: Invasive breast cancer = 'No ink on tumor' (0 mm clear); Pure DCIS = ≥2 mm clear margin! And always place surgical clips in the cavity walls to guide adjuvant radiation boost.",
+      "injuryDeficit": "Positive margin requires re-excision; omitting cavity clips impairs targeted postoperative radiation."
+    },
+    {
+      "id": "clavipectoral-fascia",
+      "label": "Clavipectoral Fascia (Axillary Entry Plane)",
+      "shortLabel": "Clavipectoral F.",
+      "category": "landmark",
+      "borders": "Fascial sheet stretching from clavicle/subclavius around pectoralis minor to the axillary floor; incised just lateral to the pectoralis major border to enter the axilla.",
+      "functionDesc": "Opening the clavipectoral fascia exposes the Level I axillary fat pad, blue-stained afferent lymphatics, and the sentinel node.",
+      "pimpReason": "Know the 4 borders of a formal axillary dissection: Superior = Axillary vein, Medial = Serratus anterior / chest wall (Long thoracic nerve), Lateral = Latissimus dorsi (Thoracodorsal bundle), Anterior = Pectoralis major/minor.",
+      "injuryDeficit": "Entering too far superiorly risks axillary vein injury; dissecting too deep medially risks long thoracic nerve."
+    }
+  ],
+  "blueprint": {
+    "positioning": "Supine with the ipsilateral arm abducted ≤90° on an armboard (NEVER >90° to prevent brachial plexus traction injury!) and slight bump under the ipsilateral shoulder if needed.",
+    "antibiotics": "Clean breast surgery: Cefazolin 2g IV within 60 min of incision is commonly given per institutional protocol (especially with axillary dissection, implants, or high-risk patients).",
+    "incisionOrPorts": "Two separate incisions (or single upper-outer incision if tumor is near axillary tail): (1) Curvilinear Langer's-line incision over the localized breast mass; (2) 3–4 cm transverse incision just below the axillary hairline along the lateral border of pectoralis major for SLNB.",
+    "keySteps": [
+      {
+        "step": "1. Pre-Op Localization & Dual-Tracer Injection",
+        "detail": "Pre-op Tc-99m sulfur colloid injection (nuclear medicine) + intraoperative subareolar/peritumoral blue dye injection with 5 min gentle breast massage."
+      },
+      {
+        "step": "2. Sentinel Lymph Node Biopsy (SLNB)",
+        "detail": "Incise skin & clavipectoral fascia at lateral border of pec major; trace blue lymphatic channel & gamma probe hotspot; remove all blue nodes, 'hot' nodes (≥10% of peak count), and any palpably firm nodes; record background counts."
+      },
+      {
+        "step": "3. Lumpectomy & Specimen Orientation",
+        "detail": "Excise localized mass en bloc with a rim of normal parenchyma; orient immediately with sutures (Short = Superior, Long = Lateral) and send for intraoperative specimen mammogram to confirm biopsy clip & mass retrieval."
+      },
+      {
+        "step": "4. Shave Margins & Cavity Clip Placement",
+        "detail": "Take selective or circumferential cavity shave margins as indicated; place 4–6 titanium clips along cavity walls (superior, inferior, medial, lateral, deep) to guide adjuvant whole-breast radiation."
+      },
+      {
+        "step": "5. Hemostasis & Cosmetic Closure",
+        "detail": "Achieve meticulous hemostasis (no routine drain for lumpectomy + SLNB), close Scarpa's/deep dermis with absorbable sutures and skin with 4-0 Monocryl subcuticular stitch."
+      }
+    ],
+    "structuresAtRisk": [
+      {
+        "structure": "Long Thoracic Nerve (C5–C7)",
+        "deficit": "Runs on medial chest wall (serratus anterior) → WINGED SCAPULA and inability to elevate arm smoothly above 90°."
+      },
+      {
+        "structure": "Thoracodorsal Nerve & Vessels (C6–C8)",
+        "deficit": "Runs laterally on latissimus dorsi → weak arm adduction, extension, and internal rotation."
+      },
+      {
+        "structure": "Intercostobrachial Nerve (T2)",
+        "deficit": "Crosses mid-axilla horizontally → numbness/paresthesia of posteromedial upper arm (most common sensory deficit)."
+      },
+      {
+        "structure": "Axillary Vein & Upper-Extremity Lymphatics",
+        "deficit": "Major hemorrhage if lacerated; stripping superior to the vein causes chronic arm lymphedema."
+      }
+    ]
+  },
+  "pimpingDeck": [
+    {
+      "id": "or-br-1",
+      "question": "Name the 3 major nerves at risk in the axilla during breast/axillary surgery, their muscle/sensory target, and the exact deficit if injured.",
+      "answer": "1) Long Thoracic Nerve (C5–C7) → Serratus anterior → Winged scapula. 2) Thoracodorsal Nerve (C6–C8) → Latissimus dorsi → Weak arm adduction/extension/internal rotation. 3) Intercostobrachial Nerve (T2) → Sensory only → Posteromedial upper arm numbness.",
+      "topicTag": "Axillary_Nerves_Deficits",
+      "highYieldRule": "Long thoracic = medial (chest wall); Thoracodorsal = lateral (latissimus); Intercostobrachial = transverse across middle."
+    },
+    {
+      "id": "or-br-2",
+      "question": "What defines an adequate negative surgical margin after lumpectomy for Invasive Breast Cancer vs. pure DCIS?",
+      "answer": "Invasive breast cancer: 'No ink on tumor' (0 mm clear margin is adequate when followed by whole-breast radiation). Pure DCIS (ductal carcinoma in situ): ≥2 mm clear margin!",
+      "topicTag": "Breast_Margin_Guidelines",
+      "highYieldRule": "Invasive = No ink on tumor; Pure DCIS = ≥2 mm."
+    },
+    {
+      "id": "or-br-3",
+      "question": "What are the ACOSOG Z0011 trial criteria allowing you to OMIT a completion axillary lymph node dissection (ALND) even when sentinel nodes are positive?",
+      "answer": "All 4 must be met: (1) Clinical T1 or T2 tumor (≤5 cm), (2) Clinically node-negative axilla (cN0) pre-op, (3) Only 1 or 2 positive sentinel lymph nodes (no gross extranodal extension), AND (4) Undergoing breast-conserving lumpectomy + whole-breast radiation therapy!",
+      "topicTag": "ACOSOG_Z0011_Criteria",
+      "highYieldRule": "Z0011 does NOT apply to mastectomy without radiation or ≥3 positive SLNs."
+    },
+    {
+      "id": "or-br-4",
+      "question": "How does the Pectoralis Minor muscle define Axillary Lymph Node Levels I, II, and III, and where are Rotter's nodes?",
+      "answer": "Level I = LATERAL (inferior) to pectoralis minor; Level II = POSTERIOR (deep) to pectoralis minor; Level III = MEDIAL (apical/superior) to pectoralis minor. Rotter's (interpectoral) nodes lie BETWEEN the pectoralis major and pectoralis minor muscles.",
+      "topicTag": "Axillary_LN_Levels"
+    },
+    {
+      "id": "or-br-5",
+      "question": "How do you orient a breast lumpectomy specimen with sutures for the pathologist, and why do you place titanium clips inside the cavity?",
+      "answer": "Standard suture orientation mnemonic: 'Short Superior, Long Lateral' (short silk stitch on Superior margin, long silk stitch on Lateral margin; often double-long for Anterior/Deep as needed). Titanium clips mark the 3D tumor bed on CT so radiation oncology can deliver a targeted boost.",
+      "topicTag": "Lumpectomy_Orientation_Clips"
+    },
+    {
+      "id": "or-br-6",
+      "question": "What is the '10% rule' during Sentinel Lymph Node Biopsy, and what harmless post-op side effect should you warn the patient about after blue dye injection?",
+      "answer": "The 10% rule: remove the hottest node on the gamma probe plus ANY additional lymph node whose ex-vivo count is ≥10% of the hottest node (plus any blue or palpably suspicious nodes). Warn patients that blue dye turns urine/stool blue-green for 24–48h (and isosulfan blue carries a ~1% risk of anaphylaxis and can transiently lower pulse-ox SpO2 readings!).",
+      "topicTag": "SLNB_10_Percent_Rule"
+    }
+  ]
+}

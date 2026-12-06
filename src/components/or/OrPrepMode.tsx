@@ -14,6 +14,8 @@ import {
 import type { OrProcedure, PersistedState, SvgHotspot } from '../../types/clinical';
 import { LapCholeSvg } from './LapCholeSvg';
 import { InguinalHerniaSvg } from './InguinalHerniaSvg';
+import { ThyroidectomySvg } from './ThyroidectomySvg';
+import { BreastSlnbSvg } from './BreastSlnbSvg';
 
 interface OrPrepModeProps {
   procedures: OrProcedure[];
@@ -205,8 +207,22 @@ export default function OrPrepMode({
                       onSelect={setSelectedHotspotId}
                       quizMode={quizLabels}
                     />
-                  ) : (
+                  ) : activeProc.svgType === 'inguinalHernia' ? (
                     <InguinalHerniaSvg
+                      hotspots={activeProc.hotspots}
+                      selectedId={activeHotspot?.id ?? null}
+                      onSelect={setSelectedHotspotId}
+                      quizMode={quizLabels}
+                    />
+                  ) : activeProc.svgType === 'thyroidectomy' ? (
+                    <ThyroidectomySvg
+                      hotspots={activeProc.hotspots}
+                      selectedId={activeHotspot?.id ?? null}
+                      onSelect={setSelectedHotspotId}
+                      quizMode={quizLabels}
+                    />
+                  ) : (
+                    <BreastSlnbSvg
                       hotspots={activeProc.hotspots}
                       selectedId={activeHotspot?.id ?? null}
                       onSelect={setSelectedHotspotId}

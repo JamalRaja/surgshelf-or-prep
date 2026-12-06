@@ -1,0 +1,179 @@
+{
+  "id": "or-thyroidectomy",
+  "name": "Thyroidectomy (Total / Lobectomy)",
+  "shortName": "Thyroidectomy",
+  "approach": "Open Anterior Cervical (Kocher Collar Incision)",
+  "category": "Endocrine Surgery",
+  "durationEstimate": "60–120 min",
+  "svgType": "thyroidectomy",
+  "svgTitle": "Posterior-Lateral Thyroid Bed — RLN, EBSLN & Parathyroids",
+  "svgSubtitle": "Tap any nerve, vessel, or parathyroid landmark to review embryology, ligation rules, and injury deficits.",
+  "ankiProcedureTag": "Thyroidectomy",
+  "hotspots": [
+    {
+      "id": "rln",
+      "label": "Recurrent Laryngeal Nerve (RLN)",
+      "shortLabel": "RLN",
+      "category": "nerve",
+      "borders": "Ascends in the tracheoesophageal groove (left loops under aortic arch; right loops under right subclavian artery), crosses the inferior thyroid artery, and enters the larynx deep to the inferior constrictor at Berry's ligament.",
+      "functionDesc": "Motor innervation to ALL intrinsic laryngeal muscles EXCEPT cricothyroid (which is innervated by EBSLN), plus sensory below the vocal cords.",
+      "pimpReason": "Expect to be asked: (1) Right vs. Left course (and non-recurrent RLN on the right associated with aberrant right subclavian artery!), (2) Unilateral vs. Bilateral injury deficit, and (3) Where it is most commonly injured (Ligament of Berry).",
+      "injuryDeficit": "Unilateral injury → hoarseness (paramedian cord paralysis). Bilateral injury → acute airway obstruction / stridor requiring emergent re-intubation or tracheostomy."
+    },
+    {
+      "id": "ebsln",
+      "label": "External Branch of Superior Laryngeal Nerve (EBSLN)",
+      "shortLabel": "EBSLN",
+      "category": "nerve",
+      "borders": "Descends alongside the superior thyroid artery and vein toward the cricothyroid muscle (Cernea classification).",
+      "functionDesc": "Motor innervation to the CRICOTHYROID muscle (tenses the vocal cords for high-pitched phonation and vocal projection).",
+      "pimpReason": "Classic 'Opera Singer' attending pimp question! How do you protect it? Ligate the superior thyroid artery and vein INDIVIDUALLY and CLOSE to the superior thyroid pole capsule (never mass-ligate high above the pole).",
+      "injuryDeficit": "Inability to hit high-pitched notes, voice fatigue, and weak projection (subtle hoarseness)."
+    },
+    {
+      "id": "superior-thyroid-vessels",
+      "label": "Superior Thyroid Artery & Vein",
+      "shortLabel": "Sup. Thyroid V.",
+      "category": "vessel",
+      "borders": "First anterior branch of the External Carotid Artery (ECA); enters the superior pole of the thyroid alongside the EBSLN.",
+      "functionDesc": "Supplies the superior thyroid pole; divided close to the thyroid capsule to protect the EBSLN.",
+      "pimpReason": "Attendings ask: 'What main artery does the superior thyroid artery branch from?' (External Carotid Artery — whereas the inferior thyroid artery branches from the thyrocervical trunk of the subclavian artery!).",
+      "injuryDeficit": "Retracted arterial bleeding behind the superior pole, or EBSLN entrapment during high mass ligation."
+    },
+    {
+      "id": "inferior-thyroid-artery",
+      "label": "Inferior Thyroid Artery (ITA)",
+      "shortLabel": "Inf. Thyroid Art.",
+      "category": "vessel",
+      "borders": "Arises from the thyrocervical trunk (subclavian artery) and travels medially behind the carotid sheath, intersecting the RLN near the mid-thyroid.",
+      "functionDesc": "Primary blood supply to BOTH the superior and inferior parathyroid glands (~80–85%), plus the inferior thyroid lobe.",
+      "pimpReason": "NEVER ligate the main trunk of the inferior thyroid artery laterally! Ligate its terminal capsular branches right ON the thyroid capsule so you preserve blood supply to the parathyroids.",
+      "injuryDeficit": "Devascularization of parathyroid glands → postoperative hypoparathyroidism and hypocalcemia."
+    },
+    {
+      "id": "superior-parathyroid",
+      "label": "Superior Parathyroid Gland",
+      "shortLabel": "Sup. Parathyroid",
+      "category": "landmark",
+      "borders": "Derived from the 4th pharyngeal pouch; consistently located ~1 cm superior to the intersection of the RLN and ITA, POSTERIOR (dorsal) to the plane of the RLN.",
+      "functionDesc": "Secretes PTH to regulate serum calcium. Preserved in situ on its vascular pedicle (or autotransplanted into the sternocleidomastoid muscle if devascularized).",
+      "pimpReason": "Attendings love comparing Superior vs. Inferior parathyroids: Superior = 4th pouch, MORE consistent location, POSTERIOR to the RLN plane!",
+      "injuryDeficit": "Permanent hypocalcemia if all parathyroids are devascularized or excised (perioral numbness, Chvostek/Trousseau signs, tetany, QT prolongation)."
+    },
+    {
+      "id": "inferior-parathyroid",
+      "label": "Inferior Parathyroid Gland",
+      "shortLabel": "Inf. Parathyroid",
+      "category": "landmark",
+      "borders": "Derived from the 3rd pharyngeal pouch (migrates with the thymus!); located ANTERIOR (ventral) to the plane of the RLN near the inferior pole or thyrothymic ligament.",
+      "functionDesc": "Secretes PTH; because of its long embryologic descent with the thymus, its position is far more variable (can even be intrathymic/mediastinal).",
+      "pimpReason": "Classic embryology pimp: 'Why is the INFERIOR parathyroid derived from the 3rd pouch while the SUPERIOR is from the 4th?' Because the 3rd pouch descends inferiorly with the thymus, overtaking the 4th pouch!",
+      "injuryDeficit": "Postoperative hypocalcemia; if inadvertently devascularized, mince into 1 mm fragments and autotransplant into the sternocleidomastoid (or brachioradialis) muscle."
+    },
+    {
+      "id": "berry-ligament",
+      "label": "Ligament of Berry (Suspensory Ligament)",
+      "shortLabel": "Berry's Ligament",
+      "category": "triangle",
+      "borders": "Dense fibrous condensation of pretracheal fascia anchoring the posteromedial thyroid lobe to the cricoid cartilage and 1st–2nd tracheal rings.",
+      "functionDesc": "Causes the thyroid gland to move upward with swallowing. The RLN runs directly posterior (or occasionally through) this ligament right before entering the larynx.",
+      "pimpReason": "THE #1 most common site of Recurrent Laryngeal Nerve injury during thyroidectomy! Avoid thermal energy (cautery/harmonic) here—dissect cold and visualize the RLN entering the cricothyroid membrane.",
+      "injuryDeficit": "RLN traction or thermal injury → vocal cord paralysis."
+    },
+    {
+      "id": "trachea-cricoid",
+      "label": "Trachea, Cricothyroid Muscle & Isthmus",
+      "shortLabel": "Trachea / Isthmus",
+      "category": "landmark",
+      "borders": "Midline airway deep to the thyroid isthmus (which overlies the 2nd–4th tracheal rings) and strap muscles (sternohyoid superficial, sternothyroid deep).",
+      "functionDesc": "Provides midline orientation; dividing the isthmus allows medial mobilization of each lobe off the trachea.",
+      "pimpReason": "Know the layers incised from skin to thyroid: Skin → Subcutaneous fat → Platysma → Investing fascia (midline raphe between sternohyoid & sternothyroid strap muscles) → Thyroid capsule.",
+      "injuryDeficit": "Tracheal perforation or postoperative expanding neck hematoma compressing the trachea → acute airway compromise."
+    }
+  ],
+  "blueprint": {
+    "positioning": "Supine with a transverse shoulder roll for gentle neck extension (avoid hyperextension in cervical spine disease), head stabilized on a donut cushion, arms tucked, and slight Reverse Trendelenburg (~15–20°) to reduce cervical venous engorgement.",
+    "antibiotics": "Clean endocrine surgery: NO routine prophylactic antibiotics recommended for standard open thyroidectomy.",
+    "incisionOrPorts": "Low transverse Kocher collar incision (~4–6 cm) placed symmetrically in a natural skin crease ~2 fingerbreadths above the sternal notch.",
+    "keySteps": [
+      {
+        "step": "1. Subplatysmal Flaps & Midline Strap Separation",
+        "detail": "Incise skin and platysma, raise superior and inferior subplatysmal flaps (to thyroid cartilage and sternal notch), divide midline raphe between sternohyoid/sternothyroid muscles, and retract straps laterally."
+      },
+      {
+        "step": "2. Middle Thyroid Vein & Superior Pole Mobilization",
+        "detail": "Divide the middle thyroid vein (drains into IJV) to rotate the lobe medially; individually ligate superior thyroid vessels CLOSE to the thyroid capsule to protect the EBSLN."
+      },
+      {
+        "step": "3. Identify RLN & Preserve Parathyroids",
+        "detail": "Trace the Recurrent Laryngeal Nerve in the tracheoesophageal groove (often near Zuckerkandl's tubercle) and preserve both superior and inferior parathyroids on intact capsular branches of the inferior thyroid artery."
+      },
+      {
+        "step": "4. Divide Berry's Ligament & Mobilize Off Trachea",
+        "detail": "Carefully divide Berry's ligament under direct vision of the RLN (avoid heat near the nerve!) and dissect the thyroid lobe and isthmus cleanly off the anterior trachea."
+      },
+      {
+        "step": "5. Hemostasis (Valsalva Check) & Layered Closure",
+        "detail": "Confirm absolute hemostasis with an anesthesiologist-assisted Valsalva maneuver (30–40 cm H2O), re-approximate strap muscles loosely (leaving a small inferior gap so any bleed decompresses superficially), close platysma and subcuticular skin."
+      }
+    ],
+    "structuresAtRisk": [
+      {
+        "structure": "Recurrent Laryngeal Nerve (RLN)",
+        "deficit": "Unilateral → hoarseness (paramedian cord). Bilateral → stridor & acute airway obstruction requiring emergent re-intubation/tracheostomy."
+      },
+      {
+        "structure": "External Branch of Superior Laryngeal Nerve (EBSLN)",
+        "deficit": "Cricothyroid paralysis → loss of high-pitched vocal register and voice fatigue ('opera singer' injury)."
+      },
+      {
+        "structure": "Parathyroid Glands (Superior & Inferior)",
+        "deficit": "Hypoparathyroidism → hypocalcemia (perioral paresthesias, Chvostek/Trousseau signs, laryngospasm, QT prolongation). Treat severe/symptomatic with IV Calcium Gluconate."
+      },
+      {
+        "structure": "Expanding Post-Op Cervical Hematoma",
+        "deficit": "Venous congestion & tracheal compression → stridor/respiratory arrest in PACU. IMMEDIATE step: cut sutures and open the neck wound AT THE BEDSIDE first!"
+      }
+    ]
+  },
+  "pimpingDeck": [
+    {
+      "id": "or-thy-1",
+      "question": "Name the anatomical layers you pass through from skin to thyroid gland during a standard open thyroidectomy.",
+      "answer": "1) Skin, 2) Subcutaneous tissue, 3) Platysma muscle (raise subplatysmal flaps!), 4) Deep cervical fascia (midline raphe), 5) Strap muscles retracted laterally (Sternohyoid superficial, Sternothyroid deep), 6) Pretracheal fascia / Thyroid capsule.",
+      "topicTag": "Neck_Surgical_Layers"
+    },
+    {
+      "id": "or-thy-2",
+      "question": "What is the embryologic origin of the Superior vs. Inferior parathyroid glands, and where does each sit relative to the plane of the RLN?",
+      "answer": "Superior parathyroid: 4th pharyngeal pouch → sits POSTERIOR (dorsal) to the RLN plane (~1 cm above the RLN–ITA intersection, very consistent). Inferior parathyroid: 3rd pharyngeal pouch (descends with thymus) → sits ANTERIOR (ventral) to the RLN plane (more variable location).",
+      "topicTag": "Parathyroid_Embryology_RLN",
+      "highYieldRule": "Superior = 4th pouch, Posterior to RLN; Inferior = 3rd pouch, Anterior to RLN."
+    },
+    {
+      "id": "or-thy-3",
+      "question": "Where is the Recurrent Laryngeal Nerve most commonly injured during thyroidectomy, and how do you protect the EBSLN at the superior pole?",
+      "answer": "The RLN is most commonly injured at the LIGAMENT OF BERRY right before it enters the larynx (dissect cold without cautery here). Protect the EBSLN by ligating the superior thyroid vessels individually and CLOSE to the thyroid capsule.",
+      "topicTag": "RLN_Berry_and_EBSLN"
+    },
+    {
+      "id": "or-thy-4",
+      "question": "Three hours after total thyroidectomy, the patient develops a tense, swollen neck, agitation, and inspiratory stridor in the PACU. What is the IMMEDIATE bedside action?",
+      "answer": "Immediately cut the skin AND strap muscle sutures AT THE BEDSIDE to evacuate the expanding neck hematoma and relieve airway compression—do NOT wait for imaging or the OR—then secure the airway and return to the OR for hemostasis.",
+      "topicTag": "Neck_Hematoma_Evacuation",
+      "highYieldRule": "Stridor + neck swelling post-thyroidectomy = open the wound at the bedside FIRST."
+    },
+    {
+      "id": "or-thy-5",
+      "question": "On POD 1 after total thyroidectomy, a patient develops perioral numbness, carpopedal spasm (Trousseau sign), and corrected calcium of 7.1 mg/dL. What is the immediate treatment?",
+      "answer": "Administer IV Calcium Gluconate immediately (for symptomatic/severe hypocalcemia or QT prolongation), check serum magnesium (replete Mg2+ if low, as hypomagnesemia impairs PTH release!), and start oral calcium carbonate + calcitriol.",
+      "topicTag": "Post_Thyroidectomy_Hypocalcemia"
+    },
+    {
+      "id": "or-thy-6",
+      "question": "What is the Tubercle of Zuckerkandl, and why do endocrine surgeons look for it?",
+      "answer": "A posterolateral embryologic projection of the thyroid lobe (fusion point of the ultimobranchial body and median thyroid anlage). It acts as a constant anatomical 'arrow' pointing directly to the Recurrent Laryngeal Nerve (which typically runs immediately medial/posterior to the tubercle).",
+      "topicTag": "Zuckerkandls_Tubercle"
+    }
+  ]
+}

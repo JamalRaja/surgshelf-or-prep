@@ -108,7 +108,11 @@ export interface OperativeBlueprint {
   structuresAtRisk: StructureAtRisk[];
 }
 
-export type ProcedureSvgType = 'lapChole' | 'inguinalHernia';
+export type ProcedureSvgType =
+  | 'lapChole'
+  | 'inguinalHernia'
+  | 'thyroidectomy'
+  | 'breastSlnb';
 
 export interface OrProcedure {
   id: string;
