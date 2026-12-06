@@ -1,4 +1,8 @@
 import type { SvgHotspot } from '../../types/clinical';
+import {
+  AnatomicalDiagramFrame,
+  type DiagramCallout,
+} from './AnatomicalDiagramFrame';
 
 interface AvFistulaSvgProps {
   hotspots: SvgHotspot[];
@@ -7,307 +11,229 @@ interface AvFistulaSvgProps {
   quizMode: boolean;
 }
 
+const CALLOUTS: DiagramCallout[] = [
+  // Left Gutter
+  {
+    id: 'cephalic-vein-arm',
+    side: 'left',
+    anchorX: 350,
+    anchorY: 126,
+    preferredY: 98,
+    lines: ['Upper-Arm Cephalic', 'Vein (Brachioceph.)'],
+  },
+  {
+    id: 'cephalic-vein-wrist',
+    side: 'left',
+    anchorX: 362,
+    anchorY: 298,
+    preferredY: 204,
+    lines: ['Distal Cephalic', 'Vein (Forearm)'],
+  },
+  {
+    id: 'sbrn',
+    side: 'left',
+    anchorX: 356,
+    anchorY: 368,
+    preferredY: 306,
+    lines: ['Superficial Branch', 'of Radial Nerve'],
+  },
+  {
+    id: 'anastomosis-thrill',
+    side: 'left',
+    anchorX: 390,
+    anchorY: 416,
+    preferredY: 406,
+    lines: ['End-to-Side AV', 'Anastomosis'],
+  },
+  // Right Gutter
+  {
+    id: 'basilic-vein',
+    side: 'right',
+    anchorX: 492,
+    anchorY: 120,
+    preferredY: 98,
+    lines: ['Basilic Vein', '(Transposition)'],
+  },
+  {
+    id: 'brachial-artery',
+    side: 'right',
+    anchorX: 430,
+    anchorY: 180,
+    preferredY: 196,
+    lines: ['Brachial Artery', '(Antecubital)'],
+  },
+  {
+    id: 'median-nerve',
+    side: 'right',
+    anchorX: 448,
+    anchorY: 288,
+    preferredY: 296,
+    lines: ['Median Nerve', '(Medial to Artery)'],
+  },
+  {
+    id: 'radial-artery',
+    side: 'right',
+    anchorX: 396,
+    anchorY: 362,
+    preferredY: 396,
+    lines: ['Radial Artery', '(Brescia-Cimino)'],
+  },
+];
+
 export function AvFistulaSvg({
   hotspots,
   selectedId,
   onSelect,
   quizMode,
 }: AvFistulaSvgProps) {
-  const isSelected = (id: string) => selectedId === id;
-  const labelFor = (id: string, fallback: string) => {
-    const found = hotspots.find((h) => h.id === id);
-    return found ? found.shortLabel : fallback;
-  };
-  const pillText = (id: string, num: string, fallback: string) =>
-    quizMode ? `#${num}` : labelFor(id, fallback);
-
   return (
-    <svg
-      viewBox="0 0 760 460"
-      role="img"
-      aria-label="Interactive Upper-Extremity AV Fistula Creation Anatomy Schematic"
-      className="h-auto w-full select-none rounded-xl bg-slate-950/90"
+    <AnatomicalDiagramFrame
+      ariaLabel="Upper-Extremity AV Fistula Creation — Radiocephalic and Brachiocephalic Anatomy"
+      plateTitle="Plate VI · Upper-Extremity Dialysis Access & Nerve Danger Zones"
+      hotspots={hotspots}
+      callouts={CALLOUTS}
+      selectedId={selectedId}
+      onSelect={onSelect}
+      quizMode={quizMode}
+      compass={{ top: 'PROX', bottom: 'DIST', left: 'LAT', right: 'MED' }}
     >
-      <rect x="0" y="0" width="760" height="460" fill="#090d16" />
+      {({ getLayerProps, isFocused }) => (
+        <>
+          {/* Arm Silhouette Reference */}
+          <path
+            d="M 316 54 L 518 54 L 504 238 L 484 456 L 352 456 L 334 238 Z"
+            fill="var(--anat-fascia)"
+            fillOpacity="0.08"
+            stroke="var(--anat-fascia)"
+            strokeOpacity="0.35"
+            strokeWidth="1.5"
+            strokeDasharray="6 4"
+          />
+          <line
+            x1="334"
+            y1="238"
+            x2="504"
+            y2="238"
+            stroke="var(--anat-fascia)"
+            strokeOpacity="0.45"
+            strokeWidth="1.2"
+            strokeDasharray="4 4"
+          />
 
-      {/* Orientation headers */}
-      <text x="20" y="24" fill="#64748b" fontSize="11" fontWeight="600" letterSpacing="1.2">
-        PROXIMAL (AXILLA / UPPER ARM) ↑
-      </text>
-      <text x="530" y="24" fill="#64748b" fontSize="11" fontWeight="600" letterSpacing="1.2">
-        DISTAL (WRIST / HAND) ↓
-      </text>
+          {/* Z1: Brachial Artery */}
+          <g {...getLayerProps('brachial-artery')}>
+            <path
+              d="M 428 66 L 424 242"
+              fill="none"
+              stroke={isFocused('brachial-artery') ? 'var(--anat-active)' : 'var(--anat-artery)'}
+              strokeWidth={isFocused('brachial-artery') ? 13 : 10}
+              strokeLinecap="round"
+            />
+          </g>
 
-      {/* Subtle arm silhouette (anatomical right/left volar view: lateral on left, medial on right) */}
-      <path
-        d="M 278 46 L 478 46 L 464 218 L 444 416 L 314 416 L 296 218 Z"
-        fill="rgba(30, 41, 59, 0.35)"
-        stroke="#334155"
-        strokeWidth="2"
-        strokeDasharray="6 4"
-      />
-      {/* Antecubital crease reference line */}
-      <line x1="296" y1="218" x2="464" y2="218" stroke="#475569" strokeWidth="1.5" strokeDasharray="4 4" />
-      <text x="380" y="211" textAnchor="middle" fill="#64748b" fontSize="10" fontWeight="600">
-        ANTECUBITAL FOSSA
-      </text>
+          {/* Ulnar Artery reference */}
+          <path
+            d="M 424 242 C 446 286 456 356 456 440"
+            fill="none"
+            stroke="var(--anat-artery)"
+            strokeWidth="5.5"
+            strokeLinecap="round"
+            opacity="0.38"
+          />
 
-      {/* 1. Brachial Artery (upper arm medial-central → bifurcates at antecubital fossa) */}
-      <g onClick={() => onSelect('brachial-artery')} className="cursor-pointer">
-        <path
-          d="M 388 56 L 384 222"
-          fill="none"
-          stroke={isSelected('brachial-artery') ? '#38bdf8' : '#ef4444'}
-          strokeWidth={isSelected('brachial-artery') ? 14 : 11}
-          strokeLinecap="round"
-        />
-      </g>
+          {/* Z2: Radial Artery */}
+          <g {...getLayerProps('radial-artery')}>
+            <path
+              d="M 424 242 C 402 282 392 352 392 444"
+              fill="none"
+              stroke={isFocused('radial-artery') ? 'var(--anat-active)' : 'var(--anat-artery)'}
+              strokeWidth={isFocused('radial-artery') ? 10.5 : 8}
+              strokeLinecap="round"
+            />
+          </g>
 
-      {/* Ulnar Artery (medial forearm reference) */}
-      <path
-        d="M 384 222 C 406 260 416 324 416 402"
-        fill="none"
-        stroke="#ef4444"
-        strokeWidth="6.5"
-        strokeLinecap="round"
-        opacity="0.45"
-      />
+          {/* Z3: Upper-Arm Cephalic Vein */}
+          <g {...getLayerProps('cephalic-vein-arm')}>
+            <path
+              d="M 348 66 C 350 130 358 190 366 240"
+              fill="none"
+              stroke={isFocused('cephalic-vein-arm') ? 'var(--anat-active)' : 'var(--anat-vein)'}
+              strokeWidth={isFocused('cephalic-vein-arm') ? 11.5 : 9}
+              strokeLinecap="round"
+            />
+            <path
+              d="M 366 240 C 388 232 408 226 422 224"
+              fill="none"
+              stroke="var(--anat-vein)"
+              strokeWidth="4.5"
+              strokeDasharray="4 3"
+              opacity="0.78"
+            />
+          </g>
 
-      {/* 2. Radial Artery (lateral forearm → wrist Brescia-Cimino inflow) */}
-      <g onClick={() => onSelect('radial-artery')} className="cursor-pointer">
-        <path
-          d="M 384 222 C 362 258 352 320 352 404"
-          fill="none"
-          stroke={isSelected('radial-artery') ? '#38bdf8' : '#f43f5e'}
-          strokeWidth={isSelected('radial-artery') ? 11 : 8.5}
-          strokeLinecap="round"
-        />
-      </g>
+          {/* Z4: Distal Cephalic Vein */}
+          <g {...getLayerProps('cephalic-vein-wrist')}>
+            <path
+              d="M 366 240 C 362 302 360 356 368 394 C 372 408 380 416 390 416"
+              fill="none"
+              stroke={
+                isFocused('cephalic-vein-wrist') ? 'var(--anat-active)' : 'var(--anat-vein)'
+              }
+              strokeWidth={isFocused('cephalic-vein-wrist') ? 10.5 : 8}
+              strokeLinecap="round"
+            />
+          </g>
 
-      {/* 3. Upper-Arm Cephalic Vein (lateral upper arm — Brachiocephalic site) */}
-      <g onClick={() => onSelect('cephalic-vein-arm')} className="cursor-pointer">
-        <path
-          d="M 308 56 C 310 116 318 172 326 220"
-          fill="none"
-          stroke={isSelected('cephalic-vein-arm') ? '#38bdf8' : '#3b82f6'}
-          strokeWidth={isSelected('cephalic-vein-arm') ? 12 : 9.5}
-          strokeLinecap="round"
-        />
-        {/* Median cubital bridge toward brachial artery */}
-        <path
-          d="M 326 220 C 348 212 368 206 382 204"
-          fill="none"
-          stroke="#60a5fa"
-          strokeWidth="5"
-          strokeDasharray="4 3"
-          opacity="0.8"
-        />
-      </g>
+          {/* Z5: Basilic Vein */}
+          <g {...getLayerProps('basilic-vein')}>
+            <path
+              d="M 494 66 C 492 132 486 190 480 240"
+              fill="none"
+              stroke={isFocused('basilic-vein') ? 'var(--anat-active)' : 'var(--anat-vein)'}
+              strokeWidth={isFocused('basilic-vein') ? 11.5 : 9}
+              strokeLinecap="round"
+            />
+          </g>
 
-      {/* 4. Distal Cephalic Vein (lateral forearm curving to radial artery at wrist) */}
-      <g onClick={() => onSelect('cephalic-vein-wrist')} className="cursor-pointer">
-        <path
-          d="M 326 220 C 322 276 320 326 328 358 C 332 372 340 378 350 378"
-          fill="none"
-          stroke={isSelected('cephalic-vein-wrist') ? '#38bdf8' : '#60a5fa'}
-          strokeWidth={isSelected('cephalic-vein-wrist') ? 11 : 8.5}
-          strokeLinecap="round"
-        />
-      </g>
+          {/* Z6: Median Nerve */}
+          <g {...getLayerProps('median-nerve')}>
+            <path
+              d="M 452 68 L 448 250 C 442 302 432 364 428 442"
+              fill="none"
+              stroke={isFocused('median-nerve') ? 'var(--anat-active)' : 'var(--anat-nerve)'}
+              strokeWidth={isFocused('median-nerve') ? 7.5 : 4.8}
+              strokeLinecap="round"
+            />
+          </g>
 
-      {/* 5. Basilic Vein (medial deep upper arm — Brachiobasilic transposition) */}
-      <g onClick={() => onSelect('basilic-vein')} className="cursor-pointer">
-        <path
-          d="M 454 56 C 452 118 446 172 440 220"
-          fill="none"
-          stroke={isSelected('basilic-vein') ? '#38bdf8' : '#2563eb'}
-          strokeWidth={isSelected('basilic-vein') ? 12 : 9.5}
-          strokeLinecap="round"
-        />
-      </g>
+          {/* Z7: Superficial Branch of Radial Nerve (Wrist) */}
+          <g {...getLayerProps('sbrn')}>
+            <path
+              d="M 378 312 C 366 346 354 384 348 438"
+              fill="none"
+              stroke={isFocused('sbrn') ? 'var(--anat-active)' : 'var(--anat-nerve)'}
+              strokeWidth={isFocused('sbrn') ? 6.5 : 4.2}
+              strokeLinecap="round"
+              strokeDasharray="5 3"
+            />
+          </g>
 
-      {/* 6. Median Nerve (immediately medial to brachial artery in antecubital fossa) */}
-      <g onClick={() => onSelect('median-nerve')} className="cursor-pointer">
-        <path
-          d="M 412 58 L 408 230 C 402 276 392 332 388 402"
-          fill="none"
-          stroke={isSelected('median-nerve') ? '#38bdf8' : '#facc15'}
-          strokeWidth={isSelected('median-nerve') ? 7.5 : 5}
-          strokeLinecap="round"
-        />
-      </g>
-
-      {/* 7. Superficial Branch of Radial Nerve (wrist, alongside distal cephalic vein) */}
-      <g onClick={() => onSelect('sbrn')} className="cursor-pointer">
-        <path
-          d="M 338 286 C 326 318 314 352 308 398"
-          fill="none"
-          stroke={isSelected('sbrn') ? '#38bdf8' : '#fde047'}
-          strokeWidth={isSelected('sbrn') ? 7 : 4.5}
-          strokeLinecap="round"
-          strokeDasharray="5 3"
-        />
-      </g>
-
-      {/* 8. End-to-Side AV Anastomosis (Wrist Radiocephalic Thrill & Bruit Zone) */}
-      <g onClick={() => onSelect('anastomosis-thrill')} className="cursor-pointer">
-        <circle
-          cx="350"
-          cy="378"
-          r="18"
-          fill={isSelected('anastomosis-thrill') ? 'rgba(56, 189, 248, 0.35)' : 'rgba(168, 85, 247, 0.28)'}
-          stroke={isSelected('anastomosis-thrill') ? '#38bdf8' : '#c084fc'}
-          strokeWidth={isSelected('anastomosis-thrill') ? 3.5 : 2.5}
-        />
-        <circle cx="350" cy="378" r="5" fill="#e9d5ff" />
-      </g>
-
-      {/* ==================== NON-OVERLAPPING CALLOUT PILLS ==================== */}
-      {/* LEFT COLUMN (x: 16..196) */}
-      {/* 1. Upper Cephalic Vein */}
-      <g onClick={() => onSelect('cephalic-vein-arm')} className="cursor-pointer">
-        <line x1="308" y1="110" x2="196" y2="86" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="16"
-          y="72"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('cephalic-vein-arm') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('cephalic-vein-arm') ? '#7dd3fc' : '#3b82f6'}
-          strokeWidth="1.5"
-        />
-        <text x="106" y="89" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('cephalic-vein-arm', '1', 'Upper Cephalic V.')}
-        </text>
-      </g>
-
-      {/* 2. Distal Cephalic Vein */}
-      <g onClick={() => onSelect('cephalic-vein-wrist')} className="cursor-pointer">
-        <line x1="322" y1="274" x2="196" y2="196" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="16"
-          y="182"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('cephalic-vein-wrist') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('cephalic-vein-wrist') ? '#7dd3fc' : '#60a5fa'}
-          strokeWidth="1.5"
-        />
-        <text x="106" y="199" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('cephalic-vein-wrist', '2', 'Distal Cephalic V.')}
-        </text>
-      </g>
-
-      {/* 3. Superficial Radial Nerve */}
-      <g onClick={() => onSelect('sbrn')} className="cursor-pointer">
-        <line x1="316" y1="346" x2="196" y2="296" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="16"
-          y="282"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('sbrn') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('sbrn') ? '#7dd3fc' : '#fde047'}
-          strokeWidth="1.5"
-        />
-        <text x="106" y="299" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('sbrn', '3', 'Sup. Radial N.')}
-        </text>
-      </g>
-
-      {/* 4. End-to-Side AV Anastomosis */}
-      <g onClick={() => onSelect('anastomosis-thrill')} className="cursor-pointer">
-        <line x1="332" y1="380" x2="196" y2="386" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="16"
-          y="372"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('anastomosis-thrill') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('anastomosis-thrill') ? '#7dd3fc' : '#c084fc'}
-          strokeWidth="1.5"
-        />
-        <text x="106" y="389" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('anastomosis-thrill', '4', 'AV Anastomosis')}
-        </text>
-      </g>
-
-      {/* RIGHT COLUMN (x: 564..744) */}
-      {/* 5. Basilic Vein */}
-      <g onClick={() => onSelect('basilic-vein')} className="cursor-pointer">
-        <line x1="452" y1="106" x2="564" y2="86" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="564"
-          y="72"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('basilic-vein') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('basilic-vein') ? '#7dd3fc' : '#2563eb'}
-          strokeWidth="1.5"
-        />
-        <text x="654" y="89" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('basilic-vein', '5', 'Basilic Vein')}
-        </text>
-      </g>
-
-      {/* 6. Brachial Artery */}
-      <g onClick={() => onSelect('brachial-artery')} className="cursor-pointer">
-        <line x1="392" y1="158" x2="564" y2="178" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="564"
-          y="164"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('brachial-artery') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('brachial-artery') ? '#7dd3fc' : '#ef4444'}
-          strokeWidth="1.5"
-        />
-        <text x="654" y="181" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('brachial-artery', '6', 'Brachial Artery')}
-        </text>
-      </g>
-
-      {/* 7. Median Nerve */}
-      <g onClick={() => onSelect('median-nerve')} className="cursor-pointer">
-        <line x1="406" y1="264" x2="564" y2="274" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="564"
-          y="260"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('median-nerve') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('median-nerve') ? '#7dd3fc' : '#facc15'}
-          strokeWidth="1.5"
-        />
-        <text x="654" y="277" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('median-nerve', '7', 'Median Nerve')}
-        </text>
-      </g>
-
-      {/* 8. Radial Artery */}
-      <g onClick={() => onSelect('radial-artery')} className="cursor-pointer">
-        <line x1="358" y1="330" x2="564" y2="366" stroke="#94a3b8" strokeWidth="1.2" />
-        <rect
-          x="564"
-          y="352"
-          width="180"
-          height="26"
-          rx="13"
-          fill={isSelected('radial-artery') ? '#0284c7' : '#0f172a'}
-          stroke={isSelected('radial-artery') ? '#7dd3fc' : '#f43f5e'}
-          strokeWidth="1.5"
-        />
-        <text x="654" y="369" textAnchor="middle" fill="#f8fafc" fontSize="11.5" fontWeight="600">
-          {pillText('radial-artery', '8', 'Radial Artery')}
-        </text>
-      </g>
-    </svg>
+          {/* Z8: End-to-Side AV Anastomosis (Thrill & Bruit Zone) */}
+          <g {...getLayerProps('anastomosis-thrill')}>
+            <circle
+              cx="390"
+              cy="416"
+              r="18"
+              fill="url(#safe-hatch)"
+              stroke={
+                isFocused('anastomosis-thrill') ? 'var(--anat-active)' : 'var(--anat-artery)'
+              }
+              strokeWidth={isFocused('anastomosis-thrill') ? 3.2 : 2.2}
+            />
+            <circle cx="390" cy="416" r="4.5" fill="var(--anat-artery)" />
+          </g>
+        </>
+      )}
+    </AnatomicalDiagramFrame>
   );
 }

@@ -1,6 +1,48 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+:root {
+  /* Zollinger / Sabiston Clinical Anatomy Palette — High-Contrast Light Mode */
+  --anat-artery: #C83E3B;
+  --anat-vein: #3B6FA0;
+  --anat-duct: #8C7A2B;
+  --anat-nerve: #D4A017;
+  --anat-organ: #C98276;
+  --anat-fascia: #71717A;
+
+  /* Publication Schematic Frame Surface Tokens — Light */
+  --anat-frame-bg: #FAF9F6;
+  --anat-canvas-bg: #F4F2EC;
+  --anat-grid-dot: #0F172A;
+  --anat-ink: #0F172A;
+  --anat-muted: #52525B;
+  --anat-leader: #64748B;
+  --anat-active: #0284C7;
+  --anat-border: #D4D4D8;
+  --anat-badge-bg: #EFECE6;
+}
+
+html.dark {
+  /* Zollinger / Sabiston Clinical Anatomy Palette — Dark Mode */
+  --anat-artery: #E05A57;
+  --anat-vein: #5B92C7;
+  --anat-duct: #C2AD4E;
+  --anat-nerve: #F0C442;
+  --anat-organ: #A86459;
+  --anat-fascia: #A1A1AA;
+
+  /* Publication Schematic Frame Surface Tokens — Dark */
+  --anat-frame-bg: #0B111E;
+  --anat-canvas-bg: #0F172A;
+  --anat-grid-dot: #E2E8F0;
+  --anat-ink: #F1F5F9;
+  --anat-muted: #94A3B8;
+  --anat-leader: #64748B;
+  --anat-active: #38BDF8;
+  --anat-border: #1E293B;
+  --anat-badge-bg: #162033;
+}
+
 @layer base {
   html {
     color-scheme: light;

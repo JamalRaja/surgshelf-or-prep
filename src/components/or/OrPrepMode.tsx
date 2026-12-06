@@ -369,8 +369,8 @@ export default function OrPrepMode({
 
           <div className="grid gap-5 md:grid-cols-12">
             {/* SVG Canvas with Scrollable Pan/Zoom Container */}
-            <div className="min-w-0 md:col-span-7">
-              <div className="overflow-auto rounded-xl border border-slate-300 bg-slate-950 p-2 dark:border-slate-800">
+            <div className="min-w-0 md:col-span-8">
+              <div className="overflow-auto rounded-xl border border-slate-300 bg-[#FAF9F6] p-1.5 dark:border-slate-800 dark:bg-[#0B111E] sm:p-2">
                 <div
                   style={{ width: `${Math.round(svgZoom * 100)}%` }}
                   className="min-w-full transition-[width] duration-150 ease-out"
@@ -449,7 +449,7 @@ export default function OrPrepMode({
             </div>
 
             {/* Desktop Side Callout Panel (hidden on mobile <768px where bottom sheet is used) */}
-            <div className="hidden md:col-span-5 md:block">
+            <div className="hidden md:col-span-4 md:block">
               {activeHotspot ? (
                 <div className="flex h-full flex-col justify-between rounded-xl border border-cyan-300 bg-white p-4 dark:border-cyan-500/30 dark:bg-slate-950/90">
                   <HotspotDetailContent hotspot={activeHotspot} quizLabels={quizLabels} />
