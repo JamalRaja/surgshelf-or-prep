@@ -166,7 +166,7 @@ export function AnkiExportModal({
           aria-label="Close Anki export modal"
           className="rounded-md p-1.5 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#F4F4F5]"
         >
-          <X className="h-4 w-4" />
+          <X strokeWidth={1.5} className="h-4 w-4" />
         </button>
       </div>
 
@@ -214,7 +214,7 @@ export function AnkiExportModal({
               </h3>
               {connStatus === 'connected' ? (
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#059669] dark:text-[#10B981]">
-                  <Wifi className="h-3 w-3" />
+                  <Wifi strokeWidth={1.5} className="h-3.5 w-3.5" />
                   CONNECTED v{ankiVersion ?? 6}
                 </span>
               ) : connStatus === 'checking' ? (
@@ -223,7 +223,7 @@ export function AnkiExportModal({
                 </span>
               ) : (
                 <span className="inline-flex items-center gap-1 font-mono text-[11px] font-medium text-[#DC2626] dark:text-[#EF4444]">
-                  <WifiOff className="h-3 w-3" />
+                  <WifiOff strokeWidth={1.5} className="h-3.5 w-3.5" />
                   OFFLINE / BLOCKED
                 </span>
               )}
@@ -234,7 +234,7 @@ export function AnkiExportModal({
               onClick={() => void checkAnkiConnection()}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
             >
-              <RefreshCw className="h-3 w-3" />
+              <RefreshCw strokeWidth={1.5} className="h-3.5 w-3.5" />
               Retry Connection
             </button>
           </div>
@@ -282,7 +282,7 @@ export function AnkiExportModal({
                 onClick={() => void handlePushToAnki()}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#0D665F] disabled:cursor-not-allowed disabled:opacity-45 dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
               >
-                <Send className="h-3.5 w-3.5" />
+                <Send strokeWidth={1.5} className="h-4 w-4" />
                 <span>
                   {isPushing
                     ? 'Pushing to Anki...'
@@ -320,12 +320,12 @@ export function AnkiExportModal({
                 >
                   {copiedCors ? (
                     <>
-                      <Check className="h-3 w-3 text-[#059669] dark:text-[#10B981]" />
+                      <Check strokeWidth={1.5} className="h-3.5 w-3.5 text-[#059669] dark:text-[#10B981]" />
                       <span>Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="h-3 w-3" />
+                      <Copy strokeWidth={1.5} className="h-3.5 w-3.5" />
                       <span>Copy Config Snippet</span>
                     </>
                   )}
@@ -333,7 +333,7 @@ export function AnkiExportModal({
               </div>
 
               <div className="flex items-start gap-2 border-l-2 border-[#0F766E] pl-2.5 text-[11px] leading-relaxed text-[#52525B] dark:border-[#14B8A6] dark:text-[#A1A1AA]">
-                <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E] dark:text-[#14B8A6]" />
+                <Info strokeWidth={1.5} className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0F766E] dark:text-[#14B8A6]" />
                 <span>
                   <b className="text-[#18181B] dark:text-[#F4F4F5]">Chrome / Edge / Brave on HTTPS:</b>{' '}
                   Click <b>Allow</b> on the <b>Local Network Access</b> prompt (or enable it under{' '}
@@ -362,7 +362,7 @@ export function AnkiExportModal({
               onClick={handleDownloadCsv}
               className="inline-flex items-center gap-1.5 rounded-md border border-[#18181B] bg-[#18181B] px-3.5 py-2 text-xs font-semibold text-[#FFFFFF] transition-colors duration-150 hover:bg-[#27272A] disabled:cursor-not-allowed disabled:opacity-45 dark:border-[#F4F4F5] dark:bg-[#F4F4F5] dark:text-[#09090B] dark:hover:bg-[#E4E4E7]"
             >
-              <Download className="h-3.5 w-3.5" />
+              <Download strokeWidth={1.5} className="h-4 w-4" />
               <span>Download CSV ({cards.length})</span>
             </button>
           </div>

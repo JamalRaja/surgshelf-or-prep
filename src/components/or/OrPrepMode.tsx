@@ -207,7 +207,7 @@ export default function OrPrepMode({
           onClick={() => navigate('/or')}
           className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5]"
         >
-          <ArrowLeft className="h-3.5 w-3.5" />
+          <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
           Back to Pre-Scrub OR
         </button>
       </div>
@@ -227,7 +227,7 @@ export default function OrPrepMode({
             <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
               {activeProc.category} · {activeProc.approach} · {activeProc.durationEstimate}
             </div>
-            <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+            <h1 className="mt-1 text-2xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
               {activeProc.name}
             </h1>
           </div>
@@ -237,7 +237,7 @@ export default function OrPrepMode({
             onClick={() => navigate('/or')}
             className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
+            <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
             <span>All Procedures</span>
           </button>
         </header>
@@ -270,7 +270,7 @@ export default function OrPrepMode({
                       : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#52525B] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
                   )}
                 >
-                  <ShieldCheck className="h-3.5 w-3.5" />
+                  <ShieldCheck strokeWidth={1.5} className="h-4 w-4" />
                   <span>Critical View of Safety</span>
                 </button>
               )}
@@ -286,7 +286,11 @@ export default function OrPrepMode({
                     : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#52525B] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
                 )}
               >
-                {quizLabels ? <Eye className="h-3.5 w-3.5" /> : <EyeOff className="h-3.5 w-3.5" />}
+                {quizLabels ? (
+                  <Eye strokeWidth={1.5} className="h-4 w-4" />
+                ) : (
+                  <EyeOff strokeWidth={1.5} className="h-4 w-4" />
+                )}
                 <span>{quizLabels ? 'Quiz Labels: ON' : 'Quiz Labels'}</span>
               </button>
 
@@ -302,9 +306,9 @@ export default function OrPrepMode({
                   aria-label="Zoom out diagram"
                   className="rounded p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] disabled:opacity-35 dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
                 >
-                  <ZoomOut className="h-3.5 w-3.5" />
+                  <ZoomOut strokeWidth={1.5} className="h-4 w-4" />
                 </button>
-                <span className="min-w-10 px-1 text-center font-mono text-[11px] font-medium text-[#18181B] dark:text-[#F4F4F5]">
+                <span className="min-w-10 px-1 text-center font-mono text-[11px] font-medium tabular-nums text-[#18181B] dark:text-[#F4F4F5]">
                   {Math.round(svgZoom * 100)}%
                 </span>
                 <button
@@ -314,7 +318,7 @@ export default function OrPrepMode({
                   aria-label="Zoom in diagram"
                   className="rounded p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] disabled:opacity-35 dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
                 >
-                  <ZoomIn className="h-3.5 w-3.5" />
+                  <ZoomIn strokeWidth={1.5} className="h-4 w-4" />
                 </button>
                 <button
                   type="button"
@@ -323,7 +327,7 @@ export default function OrPrepMode({
                   aria-label="Reset diagram zoom"
                   className="inline-flex items-center gap-1 rounded px-1.5 py-1 font-mono text-[10px] font-medium text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] disabled:opacity-35 dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
                 >
-                  <RotateCcw className="h-3 w-3" />
+                  <RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />
                   <span>Reset</span>
                 </button>
               </div>
@@ -584,12 +588,12 @@ export default function OrPrepMode({
                     >
                       {isFlagged ? (
                         <>
-                          <Check className="h-3 w-3" />
+                          <Check strokeWidth={1.5} className="h-3.5 w-3.5" />
                           <span>Queued</span>
                         </>
                       ) : (
                         <>
-                          <Bookmark className="h-3 w-3" />
+                          <Bookmark strokeWidth={1.5} className="h-3.5 w-3.5" />
                           <span>Flag</span>
                         </>
                       )}
@@ -612,7 +616,7 @@ export default function OrPrepMode({
           <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
             OPERATIVE BRIEFINGS · {procedures.length} PROCEDURES
           </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
             Pre-Scrub OR Prep
           </h1>
           <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
@@ -622,7 +626,10 @@ export default function OrPrepMode({
         </div>
 
         <div className="relative w-full sm:w-72">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]" />
+          <Search
+            strokeWidth={1.5}
+            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]"
+          />
           <input
             type="text"
             value={searchQuery}
@@ -667,7 +674,7 @@ export default function OrPrepMode({
                     <span>{proc.durationEstimate}</span>
                   </div>
 
-                  <h2 className="mt-2 text-[15px] font-semibold text-[#18181B] dark:text-[#F4F4F5]">
+                  <h2 className="mt-2 text-[15px] font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
                     {proc.name}
                   </h2>
                   <p className="mt-0.5 text-xs text-[#52525B] dark:text-[#A1A1AA]">
@@ -675,12 +682,15 @@ export default function OrPrepMode({
                   </p>
                 </div>
 
-                <div className="mt-4 flex items-center justify-between border-t border-[#E4E4E7] pt-3 font-mono text-[11px] text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
+                <div className="mt-4 flex items-center justify-between border-t border-[#E4E4E7] pt-3 font-mono text-[11px] tabular-nums text-[#52525B] dark:border-[#27272A] dark:text-[#A1A1AA]">
                   <span>
                     {proc.hotspots.length} landmarks · {proc.pimpingDeck.length} pimp Qs
                     {flaggedInProc > 0 ? ` · ${flaggedInProc} flagged` : ''}
                   </span>
-                  <ArrowRight className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
+                  <ArrowRight
+                    strokeWidth={1.5}
+                    className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]"
+                  />
                 </div>
               </button>
             );

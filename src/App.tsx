@@ -71,17 +71,37 @@ export default function App() {
     }
   }, [state.theme]);
 
-  // Global Cmd+K / Ctrl+K shortcut
+  // Global Cmd+K / Ctrl+K shortcut and `[` Zen-mode sidebar toggle
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         setIsQuickSearchOpen((prev) => !prev);
+        return;
+      }
+
+      if (e.key === '[' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        if (isQuickSearchOpen || isAnkiModalOpen) return;
+        const target = e.target as HTMLElement | null;
+        if (
+          target &&
+          (target.tagName === 'INPUT' ||
+            target.tagName === 'TEXTAREA' ||
+            target.tagName === 'SELECT' ||
+            target.isContentEditable)
+        ) {
+          return;
+        }
+        e.preventDefault();
+        setState((prev) => ({
+          ...prev,
+          sidebarCollapsed: !prev.sidebarCollapsed,
+        }));
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
+  }, [isQuickSearchOpen, isAnkiModalOpen]);
 
   // Online/offline detection
   useEffect(() => {
@@ -244,6 +264,13 @@ export default function App() {
     }));
   }, []);
 
+  const handleToggleSidebarCollapse = useCallback(() => {
+    setState((prev) => ({
+      ...prev,
+      sidebarCollapsed: !prev.sidebarCollapsed,
+    }));
+  }, []);
+
   const handleUpdateState = useCallback((patch: Partial<PersistedState>) => {
     setState((prev) => ({ ...prev, ...patch }));
   }, []);
@@ -319,11 +346,17 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
         isOffline={isOffline}
+        collapsed={state.sidebarCollapsed}
+        onToggleCollapse={handleToggleSidebarCollapse}
         mobileOpen={isMobileSidebarOpen}
         onMobileOpenChange={setIsMobileSidebarOpen}
       />
 
-      <div className="flex min-h-screen flex-col lg:pl-[240px]">
+      <div
+        className={`flex min-h-screen flex-col transition-[padding] duration-150 ${
+          state.sidebarCollapsed ? 'lg:pl-0' : 'lg:pl-[240px]'
+        }`}
+      >
         <TopHeader
           breadcrumbs={breadcrumbs}
           directPath={directPath}
@@ -333,6 +366,8 @@ export default function App() {
           onToggleTimer={handleToggleTimer}
           onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
           onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
+          sidebarCollapsed={state.sidebarCollapsed}
+          onToggleSidebarCollapse={handleToggleSidebarCollapse}
         />
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">

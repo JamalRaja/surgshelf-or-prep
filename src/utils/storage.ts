@@ -20,6 +20,7 @@ export function getDefaultState(): PersistedState {
     includeFlaggedPreScrubInAnki: true,
     clearQueueAfterExport: false,
     theme: 'light',
+    sidebarCollapsed: false,
   };
 }
 
@@ -132,6 +133,10 @@ export function loadPersistedState(): PersistedState {
           ? obj.clearQueueAfterExport
           : defaults.clearQueueAfterExport,
       theme: obj.theme === 'light' || obj.theme === 'dark' ? obj.theme : defaults.theme,
+      sidebarCollapsed:
+        typeof obj.sidebarCollapsed === 'boolean'
+          ? obj.sidebarCollapsed
+          : defaults.sidebarCollapsed,
     };
   } catch {
     return defaults;

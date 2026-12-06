@@ -188,7 +188,10 @@ export function QuickSearchModal({
     >
       {/* Search Input */}
       <div className="flex items-center gap-3 border-b border-[#E4E4E7] px-4 py-3 dark:border-[#27272A]">
-        <Search className="h-4 w-4 shrink-0 text-[#52525B] dark:text-[#A1A1AA]" />
+        <Search
+          strokeWidth={1.5}
+          className="h-4 w-4 shrink-0 text-[#52525B] dark:text-[#A1A1AA]"
+        />
         <input
           ref={inputRef}
           type="text"
@@ -204,15 +207,35 @@ export function QuickSearchModal({
           aria-label="Close quick search"
           className="rounded p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#F4F4F5]"
         >
-          <X className="h-4 w-4" />
+          <X strokeWidth={1.5} className="h-4 w-4" />
         </button>
       </div>
 
-      {/* Results */}
+      {/* Results OR Designed Empty State */}
       <div className="max-h-[56vh] overflow-y-auto p-1.5">
         {results.length === 0 ? (
-          <div className="px-4 py-10 text-center text-xs text-[#52525B] dark:text-[#A1A1AA]">
-            No Shelf cases, OR procedures, or anatomical hotspots matched &ldquo;{query}&rdquo;.
+          <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
+            <Search
+              strokeWidth={1.5}
+              className="h-6 w-6 text-[#A1A1AA] dark:text-[#52525B]"
+            />
+            <p className="mt-3 text-sm font-medium text-[#18181B] dark:text-[#F4F4F5]">
+              No matches for &ldquo;{query}&rdquo;
+            </p>
+            <p className="mt-1 max-w-xs text-xs text-[#52525B] dark:text-[#A1A1AA]">
+              Try searching by procedure, organ system, or anatomical landmark such as
+              &ldquo;Calot&rdquo;, &ldquo;Hesselbach&rdquo;, or &ldquo;RLN&rdquo;.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery('Calot');
+                inputRef.current?.focus();
+              }}
+              className="mt-4 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-3 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:text-[#14B8A6]"
+            >
+              Search &ldquo;Calot&rdquo;
+            </button>
           </div>
         ) : (
           <ul role="listbox" className="space-y-0.5">
@@ -243,11 +266,11 @@ export function QuickSearchModal({
                       )}
                     >
                       {item.kind === 'case' ? (
-                        <BookOpen className="h-3.5 w-3.5" />
+                        <BookOpen strokeWidth={1.5} className="h-3.5 w-3.5" />
                       ) : item.kind === 'procedure' ? (
-                        <Scissors className="h-3.5 w-3.5" />
+                        <Scissors strokeWidth={1.5} className="h-3.5 w-3.5" />
                       ) : (
-                        <Crosshair className="h-3.5 w-3.5" />
+                        <Crosshair strokeWidth={1.5} className="h-3.5 w-3.5" />
                       )}
                     </span>
 
@@ -281,7 +304,7 @@ export function QuickSearchModal({
           </span>
           <span className="inline-flex items-center gap-1">
             <Kbd>
-              <CornerDownLeft className="h-2.5 w-2.5" />
+              <CornerDownLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
             </Kbd>
             <span>open</span>
           </span>
@@ -290,7 +313,7 @@ export function QuickSearchModal({
             <span>close</span>
           </span>
         </div>
-        <span className="font-mono">{results.length} results</span>
+        <span className="font-mono tabular-nums">{results.length} results</span>
       </div>
     </CommandDialog>
   );

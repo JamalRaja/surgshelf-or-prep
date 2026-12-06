@@ -6,6 +6,7 @@ import {
   Download,
   ExternalLink,
   Moon,
+  PanelLeftClose,
   Scissors,
   Sun,
   X,
@@ -24,6 +25,8 @@ interface SidebarProps {
   onToggleTheme: () => void;
   onOpenAnkiModal: () => void;
   isOffline: boolean;
+  collapsed: boolean;
+  onToggleCollapse: () => void;
   mobileOpen: boolean;
   onMobileOpenChange: (open: boolean) => void;
 }
@@ -35,11 +38,19 @@ function SidebarContent({
   onToggleTheme,
   onOpenAnkiModal,
   isOffline,
+  onToggleCollapse,
   onNavigateItem,
-  showCloseButton,
-}: Omit<SidebarProps, 'mobileOpen' | 'onMobileOpenChange'> & {
+  isMobileDrawer,
+}: {
+  dueCount: number;
+  ankiQueueCount: number;
+  theme: ThemeMode;
+  onToggleTheme: () => void;
+  onOpenAnkiModal: () => void;
+  isOffline: boolean;
+  onToggleCollapse?: () => void;
   onNavigateItem?: () => void;
-  showCloseButton?: boolean;
+  isMobileDrawer?: boolean;
 }) {
   const location = useLocation();
   const isOr = location.pathname.startsWith('/or');
@@ -84,7 +95,7 @@ function SidebarContent({
 
   return (
     <div className="flex h-full flex-col justify-between bg-[#FFFFFF] dark:bg-[#111113]">
-      {/* Top Wordmark + Primary Navigation */}
+      {/* Top Wordmark + Collapse Button + Primary Navigation */}
       <div>
         <div className="flex h-14 items-center justify-between border-b border-[#E4E4E7] px-4 dark:border-[#27272A]">
           <Link
@@ -99,15 +110,28 @@ function SidebarContent({
               OR PREP
             </span>
           </Link>
-          {showCloseButton && (
+
+          {isMobileDrawer ? (
             <button
               type="button"
               onClick={onNavigateItem}
               aria-label="Close navigation menu"
               className="rounded-md p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#F4F4F5]"
             >
-              <X className="h-4 w-4" />
+              <X className="h-4 w-4" strokeWidth={1.5} />
             </button>
+          ) : (
+            onToggleCollapse && (
+              <button
+                type="button"
+                onClick={onToggleCollapse}
+                aria-label="Collapse sidebar (shortcut: [)"
+                title="Collapse sidebar ([)"
+                className="rounded-md p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#F4F4F5]"
+              >
+                <PanelLeftClose className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            )
           )}
         </div>
 
@@ -131,6 +155,7 @@ function SidebarContent({
               >
                 <span className="flex items-center gap-2.5">
                   <Icon
+                    strokeWidth={1.5}
                     className={cn(
                       'h-4 w-4',
                       item.active
@@ -143,7 +168,7 @@ function SidebarContent({
                 {item.badge !== null && (
                   <span
                     title="Due for review"
-                    className="rounded border border-[#E4E4E7] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-[#D97706] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F59E0B]"
+                    className="rounded border border-[#E4E4E7] bg-[#FFFFFF] px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#D97706] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F59E0B]"
                   >
                     {item.badge}
                   </span>
@@ -167,12 +192,15 @@ function SidebarContent({
             className="flex w-full items-center justify-between rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-2 text-[13px] font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:bg-[#18181B]"
           >
             <span className="flex items-center gap-2">
-              <Download className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
+              <Download
+                strokeWidth={1.5}
+                className="h-4 w-4 text-[#0F766E] dark:text-[#14B8A6]"
+              />
               <span>Export to Anki</span>
             </span>
             <span
               data-testid="anki-queue-badge"
-              className="rounded bg-[#E4E4E7]/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#18181B] dark:bg-[#27272A] dark:text-[#F4F4F5]"
+              className="rounded bg-[#E4E4E7]/80 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#18181B] dark:bg-[#27272A] dark:text-[#F4F4F5]"
             >
               {ankiQueueCount}
             </span>
@@ -191,12 +219,12 @@ function SidebarContent({
           >
             {theme === 'dark' ? (
               <>
-                <Sun className="h-3.5 w-3.5 text-[#A1A1AA]" />
+                <Sun strokeWidth={1.5} className="h-4 w-4 text-[#A1A1AA]" />
                 <span>Light</span>
               </>
             ) : (
               <>
-                <Moon className="h-3.5 w-3.5 text-[#52525B]" />
+                <Moon strokeWidth={1.5} className="h-4 w-4 text-[#52525B]" />
                 <span>Dark</span>
               </>
             )}
@@ -209,12 +237,18 @@ function SidebarContent({
           >
             {isOffline ? (
               <>
-                <CloudOff className="h-3 w-3 text-[#D97706] dark:text-[#F59E0B]" />
+                <CloudOff
+                  strokeWidth={1.5}
+                  className="h-3.5 w-3.5 text-[#D97706] dark:text-[#F59E0B]"
+                />
                 <span>Offline</span>
               </>
             ) : (
               <>
-                <Cloud className="h-3 w-3 text-[#059669] dark:text-[#10B981]" />
+                <Cloud
+                  strokeWidth={1.5}
+                  className="h-3.5 w-3.5 text-[#059669] dark:text-[#10B981]"
+                />
                 <span>Synced</span>
               </>
             )}
@@ -230,7 +264,7 @@ function SidebarContent({
             className="inline-flex items-center gap-1 font-medium text-[#52525B] underline-offset-2 transition-colors duration-150 hover:text-[#0F766E] hover:underline dark:text-[#A1A1AA] dark:hover:text-[#14B8A6]"
           >
             <span>Suggest Edit / Report Issue</span>
-            <ExternalLink className="h-3 w-3" />
+            <ExternalLink strokeWidth={1.5} className="h-3.5 w-3.5" />
           </a>
         </div>
       </div>
@@ -241,8 +275,15 @@ function SidebarContent({
 export function Sidebar(props: SidebarProps) {
   return (
     <>
-      {/* Desktop Persistent Left Sidebar (240px) */}
-      <aside className="hidden w-[240px] shrink-0 border-r border-[#E4E4E7] dark:border-[#27272A] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:flex-col">
+      {/* Desktop Persistent Left Sidebar (240px -> smoothly collapses in Zen Mode) */}
+      <aside
+        aria-hidden={props.collapsed}
+        data-collapsed={props.collapsed ? 'true' : 'false'}
+        className={cn(
+          'hidden shrink-0 border-r border-[#E4E4E7] transition-transform duration-150 dark:border-[#27272A] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[240px] lg:flex-col',
+          props.collapsed ? 'lg:-translate-x-full' : 'lg:translate-x-0'
+        )}
+      >
         <SidebarContent
           dueCount={props.dueCount}
           ankiQueueCount={props.ankiQueueCount}
@@ -250,6 +291,7 @@ export function Sidebar(props: SidebarProps) {
           onToggleTheme={props.onToggleTheme}
           onOpenAnkiModal={props.onOpenAnkiModal}
           isOffline={props.isOffline}
+          onToggleCollapse={props.onToggleCollapse}
         />
       </aside>
 
@@ -267,7 +309,7 @@ export function Sidebar(props: SidebarProps) {
           onToggleTheme={props.onToggleTheme}
           onOpenAnkiModal={props.onOpenAnkiModal}
           isOffline={props.isOffline}
-          showCloseButton
+          isMobileDrawer
           onNavigateItem={() => props.onMobileOpenChange(false)}
         />
       </Sheet>

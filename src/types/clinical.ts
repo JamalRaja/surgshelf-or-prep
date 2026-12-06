@@ -164,4 +164,5 @@ export interface PersistedState {
   includeFlaggedPreScrubInAnki: boolean;
   clearQueueAfterExport: boolean;
   theme: ThemeMode;
+  sidebarCollapsed: boolean;
 }

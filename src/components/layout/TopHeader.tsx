@@ -1,4 +1,4 @@
-import { Clock, Menu, Search } from 'lucide-react';
+import { Clock, Menu, PanelLeftOpen, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CopyLinkButton } from '../common/CopyLinkButton';
 import { Kbd } from '../ui/kbd';
@@ -18,11 +18,14 @@ interface TopHeaderProps {
   onToggleTimer: () => void;
   onOpenQuickSearch: () => void;
   onOpenMobileMenu: () => void;
+  sidebarCollapsed: boolean;
+  onToggleSidebarCollapse: () => void;
 }
 
 function formatMMSS(totalSeconds: number): string {
-  const m = Math.floor(totalSeconds / 60);
-  const s = totalSeconds % 60;
+  const safe = Number.isFinite(totalSeconds) ? Math.max(0, Math.floor(totalSeconds)) : 0;
+  const m = Math.floor(safe / 60);
+  const s = safe % 60;
   return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
@@ -35,10 +38,12 @@ export function TopHeader({
   onToggleTimer,
   onOpenQuickSearch,
   onOpenMobileMenu,
+  sidebarCollapsed,
+  onToggleSidebarCollapse,
 }: TopHeaderProps) {
   return (
     <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-2 border-b border-[#E4E4E7] bg-[#FFFFFF]/95 px-3 backdrop-blur-sm dark:border-[#27272A] dark:bg-[#111113]/95 sm:px-5">
-      {/* Left: Mobile Drawer Trigger + Breadcrumbs */}
+      {/* Left: Mobile Drawer Trigger + Desktop Expand Trigger (when collapsed) + Breadcrumbs */}
       <div className="flex min-w-0 items-center gap-2">
         <button
           type="button"
@@ -46,8 +51,20 @@ export function TopHeader({
           aria-label="Open navigation menu"
           className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E4E4E7] bg-[#FAFAFA] text-[#18181B] transition-colors duration-150 hover:bg-[#F4F4F5] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:bg-[#18181B] lg:hidden"
         >
-          <Menu className="h-4 w-4" />
+          <Menu strokeWidth={1.5} className="h-4 w-4" />
         </button>
+
+        {sidebarCollapsed && (
+          <button
+            type="button"
+            onClick={onToggleSidebarCollapse}
+            aria-label="Expand sidebar (shortcut: [)"
+            title="Expand sidebar ([)"
+            className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5] lg:inline-flex"
+          >
+            <PanelLeftOpen strokeWidth={1.5} className="h-4 w-4" />
+          </button>
+        )}
 
         <nav
           aria-label="Breadcrumb"
@@ -85,7 +102,7 @@ export function TopHeader({
         </nav>
       </div>
 
-      {/* Right: Quick Search (Cmd+K), 90s Pace Timer (Shelf Mode), Copy Direct Link */}
+      {/* Right: Quick Search (Cmd+K), 90s Pace Timer (tabular-nums), Copy Direct Link */}
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
         <button
           type="button"
@@ -93,7 +110,7 @@ export function TopHeader({
           aria-label="Open Quick Search (Cmd+K)"
           className="inline-flex h-8 items-center gap-2 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
         >
-          <Search className="h-3.5 w-3.5" />
+          <Search strokeWidth={1.5} className="h-4 w-4" />
           <span className="hidden sm:inline">Search</span>
           <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
         </button>
@@ -104,7 +121,7 @@ export function TopHeader({
             onClick={onToggleTimer}
             aria-label="Toggle 90-second Shelf pace timer"
             className={cn(
-              'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 font-mono text-xs font-medium transition-colors duration-150',
+              'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 font-mono text-xs font-medium tabular-nums transition-colors duration-150',
               timerEnabled
                 ? timerSeconds <= 20
                   ? 'border-[#DC2626] bg-[#DC2626]/10 text-[#DC2626] dark:border-[#EF4444] dark:text-[#EF4444]'
@@ -112,8 +129,10 @@ export function TopHeader({
                 : 'border-[#E4E4E7] bg-[#FAFAFA] text-[#52525B] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
             )}
           >
-            <Clock className="h-3.5 w-3.5" />
-            <span>{timerEnabled ? formatMMSS(timerSeconds) : '01:30'}</span>
+            <Clock strokeWidth={1.5} className="h-3.5 w-3.5" />
+            <span className="tabular-nums">
+              {timerEnabled ? formatMMSS(timerSeconds) : '01:30'}
+            </span>
           </button>
         )}
 

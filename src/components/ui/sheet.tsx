@@ -77,7 +77,7 @@ export function Sheet({
               aria-label="Close panel"
               className="rounded-md p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B] dark:hover:text-[#F4F4F5]"
             >
-              <X className="h-4 w-4" />
+              <X strokeWidth={1.5} className="h-4 w-4" />
             </button>
           </div>
         )}
