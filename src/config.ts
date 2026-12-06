@@ -8,4 +8,4 @@ export const ANKICONNECT_URL = 'http://127.0.0.1:8765';
  * Update this URL to point to your class repository, Google Form, or issue tracker.
  */
 export const SUGGEST_EDIT_URL =
-  'https://github.com/your-org/surgshelf-or-prep/issues/new?title=Content+Suggestion+%2F+Issue';
+  'https://github.com/JamalRaja/surgshelf-or-prep/issues/new?title=Content+Suggestion+%2F+Issue';
