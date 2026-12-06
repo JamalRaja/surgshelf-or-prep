@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from 'react';
 import type { HotspotCategory, SvgHotspot } from '../../types/clinical';
+import { AnatomyDefs } from './AnatomyDefs';
 
 export interface DiagramCallout {
   id: string;
@@ -211,85 +212,7 @@ export function AnatomicalDiagramFrame({
       className="block h-auto w-full select-none rounded-xl"
       style={{ backgroundColor: 'var(--anat-frame-bg)' }}
     >
-      <defs>
-        {/* 24px Subtle Blueprint Dot Grid (opacity 0.06) */}
-        <pattern
-          id="blueprint-dot-grid"
-          width="24"
-          height="24"
-          patternUnits="userSpaceOnUse"
-        >
-          <circle
-            cx="12"
-            cy="12"
-            r="1.35"
-            fill="var(--anat-grid-dot)"
-            opacity="0.06"
-          />
-        </pattern>
-
-        {/* Translucent 45-degree Danger-Zone Hatch Pattern (opacity 0.18) */}
-        <pattern
-          id="danger-hatch"
-          width="8"
-          height="8"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(45)"
-        >
-          <line
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="8"
-            stroke="var(--anat-artery)"
-            strokeWidth="2"
-            opacity="0.18"
-          />
-        </pattern>
-
-        {/* Secondary Nerve/Caution 45-degree Hatch Pattern */}
-        <pattern
-          id="nerve-hatch"
-          width="8"
-          height="8"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(45)"
-        >
-          <line
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="8"
-            stroke="var(--anat-nerve)"
-            strokeWidth="2"
-            opacity="0.22"
-          />
-        </pattern>
-
-        {/* Cleared Surgical Window (CVS / Safe Plane) Hatch Pattern */}
-        <pattern
-          id="safe-hatch"
-          width="8"
-          height="8"
-          patternUnits="userSpaceOnUse"
-          patternTransform="rotate(-45)"
-        >
-          <line
-            x1="0"
-            y1="0"
-            x2="0"
-            y2="8"
-            stroke="var(--anat-active)"
-            strokeWidth="1.6"
-            opacity="0.22"
-          />
-        </pattern>
-
-        {/* Strict Central Anatomy Clip Region (x: 225..615, y: 35..485) */}
-        <clipPath id="anatomy-canvas-clip">
-          <rect x="225" y="35" width="390" height="450" rx="8" />
-        </clipPath>
-      </defs>
+      <AnatomyDefs />
 
       {/* Outer Textbook Plate Background */}
       <rect x="0" y="0" width="840" height="520" fill="var(--anat-frame-bg)" />

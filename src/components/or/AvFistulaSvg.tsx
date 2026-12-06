@@ -88,7 +88,7 @@ export function AvFistulaSvg({
 }: AvFistulaSvgProps) {
   return (
     <AnatomicalDiagramFrame
-      ariaLabel="Upper-Extremity AV Fistula Creation — Radiocephalic and Brachiocephalic Anatomy"
+      ariaLabel="Upper-Extremity AV Fistula Creation — 2.5D Radiocephalic and Brachiocephalic Anatomy"
       plateTitle="Plate VI · Upper-Extremity Dialysis Access & Nerve Danger Zones"
       hotspots={hotspots}
       callouts={CALLOUTS}
@@ -99,221 +99,198 @@ export function AvFistulaSvg({
     >
       {({ getLayerProps, isFocused }) => (
         <>
-          {/* ==================== Z1 (DEEPEST): ORGANIC ARM & FOREARM SILHOUETTE ==================== */}
+          {/* ==================== LAYER 0: DEEP ARM / FOREARM BED & FLEXOR CREASE ==================== */}
+          <path
+            d="M 225 35 L 615 35 L 615 485 L 225 485 Z"
+            fill="url(#bed-vignette)"
+          />
           <path
             d="M 314 54 C 318 118 326 180 334 238 C 338 312 344 386 352 456 C 396 462 440 462 484 456 C 492 386 498 312 504 238 C 512 180 518 118 522 54"
-            fill="var(--anat-fascia)"
-            fillOpacity="0.08"
-            stroke="var(--anat-fascia)"
-            strokeWidth="1.5"
-            strokeOpacity="0.35"
+            fill="url(#organ-breast-rad)"
+            stroke="rgba(113,113,122,0.38)"
+            strokeWidth="1.25"
             strokeDasharray="6 4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
-          {/* Subtle antecubital flexor crease curve */}
+          {/* Antecubital flexor crease */}
           <path
             d="M 336 238 C 392 246 448 246 502 238"
             fill="none"
-            stroke="var(--anat-fascia)"
-            strokeWidth="1.25"
-            strokeOpacity="0.4"
+            stroke="rgba(113,113,122,0.42)"
+            strokeWidth="1.2"
             strokeDasharray="4 4"
             strokeLinecap="round"
           />
 
-          {/* ==================== Z2 (DEEP NEUROVASCULAR): MEDIAN NERVE & BRACHIAL/RADIAL/ULNAR ARTERIES ==================== */}
-          {/* Median Nerve coursing immediately medial to brachial artery */}
+          {/* ==================== LAYER 1 (DEEP NEUROVASCULAR): MEDIAN NERVE, BRACHIAL/RADIAL/ULNAR ARTERIES & BASILIC VEIN ==================== */}
+          {/* Median Nerve (deep medial to brachial artery) */}
           <g {...getLayerProps('median-nerve')}>
             <path
-              d="M 452 64 C 450 132 450 194 448 252 C 444 316 436 382 432 446"
-              fill="none"
-              stroke={isFocused('median-nerve') ? 'var(--anat-active)' : 'var(--anat-nerve)'}
-              strokeWidth={isFocused('median-nerve') ? 4.6 : 3.2}
+              d="M 449 64 C 447 132 447 194 445 252 C 441 316 433 382 429 446 L 435 446 C 439 382 447 316 451 252 C 453 194 453 132 455 64 Z"
+              fill="url(#nerve-cyl-v)"
+              stroke={isFocused('median-nerve') ? 'var(--anat-active)' : 'rgba(24,24,27,0.5)'}
+              strokeWidth={isFocused('median-nerve') ? 2.2 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* Anterior interosseous motor branch hint (1.25px) */}
             <path
-              d="M 446 272 C 438 298 432 324 428 352"
+              d="M 452 64 C 450 184 444 316 432 446"
               fill="none"
-              stroke="var(--anat-nerve)"
-              strokeWidth="1.25"
-              strokeOpacity="0.7"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
           {/* Ulnar Artery (deep medial forearm reference) */}
           <path
-            d="M 426 242 C 444 282 454 352 456 444"
-            fill="none"
-            stroke="var(--anat-artery)"
-            strokeWidth="3.5"
-            strokeOpacity="0.32"
-            strokeLinecap="round"
+            d="M 424 242 C 442 282 452 352 454 444 L 461 444 C 459 352 449 282 431 242 Z"
+            fill="url(#artery-cyl-v)"
+            fillOpacity="0.42"
+            stroke="rgba(24,24,27,0.3)"
+            strokeWidth="0.9"
           />
 
-          {/* Brachial Artery (Upper arm → Antecubital bifurcation) */}
-          <g {...getLayerProps('brachial-artery')}>
+          {/* Brachial Artery (Upper Arm → Antecubital Bifurcation) */}
+          <g {...getLayerProps('brachial-artery')} filter="url(#vessel-shadow)">
             <path
-              d="M 422 64 C 420 124 418 184 418 242 L 430 242 C 432 184 434 124 434 64 Z"
-              fill="var(--anat-artery)"
-              fillOpacity="0.38"
-              stroke={isFocused('brachial-artery') ? 'var(--anat-active)' : 'var(--anat-artery)'}
-              strokeWidth={isFocused('brachial-artery') ? 2.8 : 2}
+              d="M 421 64 C 419 124 417 184 417 242 L 431 242 C 433 184 435 124 435 64 Z"
+              fill="url(#artery-cyl-v)"
+              stroke={isFocused('brachial-artery') ? 'var(--anat-active)' : 'rgba(24,24,27,0.52)'}
+              strokeWidth={isFocused('brachial-artery') ? 2.4 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
-              d="M 426 72 C 425 128 424 184 424 236"
+              d="M 428 64 L 424 242"
               fill="none"
-              stroke="var(--anat-canvas-bg)"
-              strokeWidth="1.25"
-              strokeOpacity="0.45"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
-          {/* Radial Artery (Lateral forearm → Wrist Brescia-Cimino inflow) */}
-          <g {...getLayerProps('radial-artery')}>
+          {/* Radial Artery (Lateral Forearm → Wrist Brescia-Cimino Inflow) */}
+          <g {...getLayerProps('radial-artery')} filter="url(#vessel-shadow)">
             <path
-              d="M 418 242 C 402 280 390 348 388 446 L 398 446 C 400 350 412 284 430 242 Z"
-              fill="var(--anat-artery)"
-              fillOpacity="0.38"
-              stroke={isFocused('radial-artery') ? 'var(--anat-active)' : 'var(--anat-artery)'}
-              strokeWidth={isFocused('radial-artery') ? 2.8 : 2}
+              d="M 417 242 C 401 280 389 348 387 446 L 399 446 C 401 350 413 284 431 242 Z"
+              fill="url(#artery-cyl-v)"
+              stroke={isFocused('radial-artery') ? 'var(--anat-active)' : 'rgba(24,24,27,0.52)'}
+              strokeWidth={isFocused('radial-artery') ? 2.4 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
-              d="M 422 250 C 408 286 396 350 393 440"
+              d="M 424 242 C 406 286 394 352 393 446"
               fill="none"
-              stroke="var(--anat-canvas-bg)"
-              strokeWidth="1.25"
-              strokeOpacity="0.45"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
-          {/* ==================== Z3 (DEEP MEDIAL VEIN): BASILIC VEIN (TRANSPOSITION) ==================== */}
+          {/* Deep Medial Basilic Vein (Requires superficial transposition) */}
           <g {...getLayerProps('basilic-vein')}>
             <path
-              d="M 488 64 C 488 128 482 186 476 238 L 486 240 C 492 186 498 128 498 64 Z"
-              fill="var(--anat-vein)"
-              fillOpacity="0.34"
-              stroke={isFocused('basilic-vein') ? 'var(--anat-active)' : 'var(--anat-vein)'}
-              strokeWidth={isFocused('basilic-vein') ? 2.8 : 2}
+              d="M 487 64 C 487 128 481 186 475 238 L 487 240 C 493 186 499 128 499 64 Z"
+              fill="url(#vein-cyl-v)"
+              stroke={isFocused('basilic-vein') ? 'var(--anat-active)' : 'rgba(15,23,42,0.5)'}
+              strokeWidth={isFocused('basilic-vein') ? 2.4 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
-              d="M 493 74 C 492 132 486 186 481 234"
+              d="M 493 64 C 492 132 486 186 481 240"
               fill="none"
-              stroke="var(--anat-canvas-bg)"
-              strokeWidth="1.25"
-              strokeOpacity="0.45"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
-          {/* ==================== Z4 (SUPERFICIAL LATERAL): CEPHALIC VEIN & SUPERFICIAL RADIAL NERVE ==================== */}
-          {/* Superficial Branch of Radial Nerve (SBRN — running beside distal cephalic vein) */}
-          <g {...getLayerProps('sbrn')}>
+          {/* ==================== LAYER 2 (SUPERFICIAL WITH CAST SHADOWS): SBRN & CEPHALIC VEIN ==================== */}
+          {/* Superficial Branch of Radial Nerve (SBRN) */}
+          <g {...getLayerProps('sbrn')} filter="url(#vessel-shadow)">
             <path
-              d="M 378 308 C 366 344 354 384 348 442"
-              fill="none"
-              stroke={isFocused('sbrn') ? 'var(--anat-active)' : 'var(--anat-nerve)'}
-              strokeWidth={isFocused('sbrn') ? 4.2 : 2.8}
-              strokeDasharray="5 3"
+              d="M 376 308 C 364 344 352 384 346 442 L 351 442 C 357 384 369 344 381 308 Z"
+              fill="url(#nerve-cyl-v)"
+              stroke={isFocused('sbrn') ? 'var(--anat-active)' : 'rgba(24,24,27,0.48)'}
+              strokeWidth={isFocused('sbrn') ? 2.2 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* Dorsal first web space terminal twig */}
             <path
-              d="M 356 396 C 348 412 342 426 336 440"
+              d="M 378 308 C 364 350 354 392 348 442"
               fill="none"
-              stroke="var(--anat-nerve)"
-              strokeWidth="1.25"
-              strokeOpacity="0.75"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
-          {/* Upper-Arm Cephalic Vein + Median Cubital Perforator Arch */}
-          <g {...getLayerProps('cephalic-vein-arm')}>
+          {/* Upper-Arm Cephalic Vein + Median Cubital Perforator (casts shadow over deep vessels) */}
+          <g {...getLayerProps('cephalic-vein-arm')} filter="url(#plane-shadow)">
             <path
-              d="M 344 64 C 346 128 354 188 362 240 L 372 238 C 364 186 356 128 354 64 Z"
-              fill="var(--anat-vein)"
-              fillOpacity="0.38"
-              stroke={isFocused('cephalic-vein-arm') ? 'var(--anat-active)' : 'var(--anat-vein)'}
-              strokeWidth={isFocused('cephalic-vein-arm') ? 2.8 : 2}
+              d="M 343 64 C 345 128 353 188 361 240 L 373 238 C 365 186 357 128 355 64 Z"
+              fill="url(#vein-cyl-v)"
+              stroke={
+                isFocused('cephalic-vein-arm') ? 'var(--anat-active)' : 'rgba(15,23,42,0.52)'
+              }
+              strokeWidth={isFocused('cephalic-vein-arm') ? 2.4 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* Median cubital bridging vein across antecubital fossa */}
+            {/* Median cubital bridging vein */}
             <path
-              d="M 368 238 C 392 228 412 222 424 220"
-              fill="none"
-              stroke="var(--anat-vein)"
-              strokeWidth="2.8"
-              strokeDasharray="4 3"
-              strokeOpacity="0.78"
-              strokeLinecap="round"
+              d="M 368 234 C 392 224 412 218 424 216 L 424 224 C 412 226 392 232 368 242 Z"
+              fill="url(#vein-cyl-h)"
+              fillOpacity="0.82"
+              stroke="rgba(15,23,42,0.42)"
+              strokeWidth="0.9"
             />
             <path
-              d="M 349 74 C 352 132 358 186 366 232"
+              d="M 349 64 C 352 132 359 186 367 238"
               fill="none"
-              stroke="var(--anat-canvas-bg)"
-              strokeWidth="1.25"
-              strokeOpacity="0.45"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
           {/* Distal Forearm Cephalic Vein curving into Spatulated Cobra-Head Anastomosis */}
-          <g {...getLayerProps('cephalic-vein-wrist')}>
+          <g {...getLayerProps('cephalic-vein-wrist')} filter="url(#plane-shadow)">
             <path
-              d="M 362 240 C 358 302 356 358 364 396 C 368 412 378 422 390 422 L 392 410 C 382 410 376 402 374 390 C 366 354 368 300 372 238 Z"
-              fill="var(--anat-vein)"
-              fillOpacity="0.42"
+              d="M 361 240 C 357 302 355 358 363 396 C 367 413 378 423 391 423 L 393 409 C 383 409 376 401 374 389 C 366 353 368 300 373 238 Z"
+              fill="url(#vein-cyl-v)"
               stroke={
-                isFocused('cephalic-vein-wrist') ? 'var(--anat-active)' : 'var(--anat-vein)'
+                isFocused('cephalic-vein-wrist') ? 'var(--anat-active)' : 'rgba(15,23,42,0.52)'
               }
-              strokeWidth={isFocused('cephalic-vein-wrist') ? 2.8 : 2}
+              strokeWidth={isFocused('cephalic-vein-wrist') ? 2.4 : 0.9}
               strokeLinecap="round"
               strokeLinejoin="round"
             />
             <path
-              d="M 366 248 C 362 304 362 356 370 394 C 374 406 380 414 388 416"
+              d="M 367 240 C 362 304 362 356 370 394 C 374 408 382 416 392 416"
               fill="none"
-              stroke="var(--anat-canvas-bg)"
-              strokeWidth="1.25"
-              strokeOpacity="0.45"
-              strokeLinecap="round"
+              stroke="transparent"
+              strokeWidth="14"
             />
           </g>
 
-          {/* ==================== Z5 (ANTERIORMOST): END-TO-SIDE AV ANASTOMOSIS (THRILL & BRUIT ZONE) ==================== */}
+          {/* ==================== LAYER 3 (ANTERIORMOST): END-TO-SIDE AV ANASTOMOSIS ==================== */}
           <g {...getLayerProps('anastomosis-thrill')}>
-            {/* Organic hatched anastomosis highlight window */}
             <path
               d="M 374 412 C 378 396 404 394 410 410 C 416 426 398 438 384 432 C 374 428 372 420 374 412 Z"
               fill="url(#safe-hatch)"
               stroke={
                 isFocused('anastomosis-thrill') ? 'var(--anat-active)' : 'var(--anat-artery)'
               }
-              strokeWidth={isFocused('anastomosis-thrill') ? 2.4 : 1.5}
+              strokeWidth={isFocused('anastomosis-thrill') ? 2.2 : 1.4}
               strokeDasharray="4 3"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
-            {/* Continuous 6-0 Prolene spatulated heel-to-toe suture line & thrill wave */}
+            {/* Fine 6-0 Prolene running suture line & continuous thrill indicator */}
             <path
               d="M 390 406 C 394 412 394 420 390 426 M 384 416 C 388 412 394 412 398 416"
               fill="none"
               stroke="var(--anat-active)"
-              strokeWidth="1.75"
+              strokeWidth="1.8"
               strokeLinecap="round"
             />
           </g>
