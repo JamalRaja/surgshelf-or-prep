@@ -140,6 +140,8 @@ export interface MissedNodeRecord {
   timestamp: number;
 }
 
+export type ThemeMode = 'dark' | 'light';
+
 export interface PersistedState {
   version: 1;
   /** Keyed by `${caseId}::${nodeId}` */
@@ -152,4 +154,5 @@ export interface PersistedState {
   includeOrPimpingInAnki: boolean;
   includeFlaggedPreScrubInAnki: boolean;
   clearQueueAfterExport: boolean;
+  theme: ThemeMode;
 }

@@ -12,6 +12,7 @@ export function getDefaultState(): PersistedState {
     includeOrPimpingInAnki: true,
     includeFlaggedPreScrubInAnki: true,
     clearQueueAfterExport: false,
+    theme: 'dark',
   };
 }
 
@@ -85,6 +86,7 @@ export function loadPersistedState(): PersistedState {
         typeof obj.clearQueueAfterExport === 'boolean'
           ? obj.clearQueueAfterExport
           : defaults.clearQueueAfterExport,
+      theme: obj.theme === 'light' || obj.theme === 'dark' ? obj.theme : defaults.theme,
     };
   } catch {
     return defaults;
