@@ -1,0 +1,180 @@
+{
+  "id": "or-lap-chole",
+  "name": "Laparoscopic Cholecystectomy",
+  "shortName": "Lap Chole",
+  "approach": "4-Port Laparoscopic",
+  "category": "Hepatobiliary / General Surgery",
+  "durationEstimate": "45–75 min",
+  "svgType": "lapChole",
+  "svgTitle": "Hepatocystic Triangle & Critical View of Safety",
+  "svgSubtitle": "Tap any anatomical landmark to review borders, surgical significance, and attending pimp points.",
+  "ankiProcedureTag": "Laparoscopic_Cholecystectomy",
+  "hotspots": [
+    {
+      "id": "hepatocystic-triangle",
+      "label": "Hepatocystic Triangle (Surgical Triangle of Calot)",
+      "shortLabel": "Hepatocystic Δ",
+      "category": "triangle",
+      "borders": "Inferiorly: Cystic duct · Medially: Common hepatic duct (CHD) · Superiorly: Inferior edge of liver (Segment IVb/V). (Classic anatomic Calot triangle uses the cystic artery as the superior border.)",
+      "functionDesc": "Primary dissection zone cleared of all fat and fibrous tissue to establish the Critical View of Safety before clipping any tubular structure.",
+      "pimpReason": "Attendings LOVE asking the difference between the classic Triangle of Calot (superior border = cystic artery) vs. the modern Hepatocystic Triangle (superior border = inferior edge of liver), and what lymph node sits inside it (Lund's / Calot's node).",
+      "injuryDeficit": "Incomplete clearance leads to misidentifying the CBD as the cystic duct ('classic laparoscopic injury')."
+    },
+    {
+      "id": "cystic-duct",
+      "label": "Cystic Duct",
+      "shortLabel": "Cystic Duct",
+      "category": "duct",
+      "borders": "Connects the gallbladder infundibulum (Hartmann's pouch) to the common hepatic duct to form the common bile duct.",
+      "functionDesc": "Contains spiral valves of Heister; clipped (typically 2 clips proximal, 1 distal) and divided ONLY after achieving the Critical View of Safety.",
+      "pimpReason": "Expect to be asked the eponym for the mucosal folds inside the cystic duct (Spiral Valves of Heister) and which direction to retract the infundibulum (inferolateral—NOT cephalad, which aligns the cystic duct with the CBD!).",
+      "injuryDeficit": "Cystic duct stump leak (Strasberg Type A) → post-op biloma / RUQ pain; managed with ERCP sphincterotomy + stent."
+    },
+    {
+      "id": "cystic-artery",
+      "label": "Cystic Artery",
+      "shortLabel": "Cystic Artery",
+      "category": "vessel",
+      "borders": "Usually arises from the Right Hepatic Artery (~75–80%) within the hepatocystic triangle and divides into anterior and posterior branches on the gallbladder wall.",
+      "functionDesc": "Primary arterial supply to the gallbladder; must be clearly traced entering the gallbladder wall as one of only TWO structures in the Critical View of Safety.",
+      "pimpReason": "Classic pimp question: 'What is Moynihan's hump (caterpillar turn)?' — A tortuous right hepatic artery looping close to the gallbladder neck that can be mistaken for the cystic artery and clipped!",
+      "injuryDeficit": "Brisk arterial hemorrhage obscuring the field, or inadvertent Right Hepatic Artery clipping → hepatic ischemia / biliary stricture."
+    },
+    {
+      "id": "common-hepatic-duct",
+      "label": "Common Hepatic Duct (CHD)",
+      "shortLabel": "CHD",
+      "category": "duct",
+      "borders": "Formed by the confluence of the right and left hepatic ducts; forms the medial border of the hepatocystic triangle.",
+      "functionDesc": "Drains bile from the liver toward the junction with the cystic duct.",
+      "pimpReason": "Know how Mirizzi syndrome (impacted stone in Hartmann's pouch) compresses the CHD and obliterates the triangle, making dissection treacherous.",
+      "injuryDeficit": "Major biliary tract injury (Strasberg Type E) requiring Roux-en-Y hepaticojejunostomy."
+    },
+    {
+      "id": "common-bile-duct",
+      "label": "Common Bile Duct (CBD)",
+      "shortLabel": "CBD",
+      "category": "duct",
+      "borders": "Begins at the confluence of the cystic duct and CHD; runs in the anterior-right edge of the hepatoduodenal ligament (blood supply from 3 & 9 o'clock axial vessels).",
+      "functionDesc": "Carries bile to the second portion of the duodenum via the ampulla of Vater. MUST be protected—never dissect flush onto the CBD.",
+      "pimpReason": "Attendings ask: 'Where is the blood supply of the CBD located?' (3 o'clock and 9 o'clock positions—excessive stripping causes ischemic stricture!) and 'What landmark marks the safe plane above the CBD?' (Rouviere's sulcus).",
+      "injuryDeficit": "Transection or thermal injury → bile peritonitis, obstructive jaundice, cholangitis; typically requires Roux-en-Y hepaticojejunostomy."
+    },
+    {
+      "id": "liver-edge",
+      "label": "Inferior Liver Edge & Cystic Plate (Seg IVb/V)",
+      "shortLabel": "Liver Edge",
+      "category": "landmark",
+      "borders": "Forms the superior border of the hepatocystic triangle; the lower 1/3 of the gallbladder is dissected off the cystic plate to achieve CVS.",
+      "functionDesc": "Provides counter-traction (fundus retracted cephalad over liver) and serves as the third pillar of the Critical View of Safety.",
+      "pimpReason": "Know the 3rd criterion of Strasberg's Critical View of Safety: separating the lower one-third of the gallbladder off the cystic plate of the liver bed (and beware aberrant Ducts of Luschka in the liver bed!).",
+      "injuryDeficit": "Liver bed bleeding or transected Duct of Luschka (subvesical bile duct) causing a post-op bile leak."
+    },
+    {
+      "id": "cvs-window",
+      "label": "Critical View of Safety (CVS) Window",
+      "shortLabel": "CVS Window",
+      "category": "triangle",
+      "borders": "Cleared hepatocystic window showing ONLY two tubular structures (cystic duct & cystic artery) entering the gallbladder.",
+      "functionDesc": "Strasberg's mandatory 3-point safety checklist before placing any clip or cutting any duct.",
+      "pimpReason": "You WILL be pimped on all 3 criteria of the Critical View of Safety: (1) Hepatocystic triangle cleared of all fat/fibrous tissue, (2) Lower 1/3 of gallbladder separated from the cystic plate, (3) Only TWO structures seen entering the gallbladder.",
+      "injuryDeficit": "Failure to achieve CVS is the #1 preventable cause of major bile duct injury."
+    },
+    {
+      "id": "infundibulum",
+      "label": "Gallbladder Infundibulum (Hartmann's Pouch)",
+      "shortLabel": "Infundibulum",
+      "category": "landmark",
+      "borders": "Funnel-shaped neck of the gallbladder transitioning into the cystic duct.",
+      "functionDesc": "Retracted INFEROLATERALLY (down and to the patient's right) to open the angle between the cystic duct and CBD to ~90°.",
+      "pimpReason": "Classic OR teaching point: pulling the infundibulum cephalad (upward) pulls the cystic duct straight in line with the CBD, creating the classic optical illusion that causes CBD transection!",
+      "injuryDeficit": "Improper cephalad traction aligns CBD with cystic duct → catastrophic CBD clipping."
+    }
+  ],
+  "blueprint": {
+    "positioning": "Supine with arms out (or left arm tucked); after port placement, tilt into Reverse Trendelenburg (~20–30°) with Left Side Down (airplane left) so bowel and omentum fall away from the RUQ.",
+    "antibiotics": "Low-risk elective biliary colic: none required per guidelines (many centers give Cefazolin 2g IV). High-risk (>60y, DM, acute cholecystitis, jaundice, recent biliary intervention): Cefazolin 2g IV (or Cefoxitin / Piperacillin-Tazobactam if acute cholecystitis/sepsis) within 60 min of incision.",
+    "incisionOrPorts": "4-port setup: 10–12 mm umbilical camera port (Hasson or Veress/Optiview), 10–12 mm epigastric working port (enters right of falciform ligament), and two 5 mm right subcostal ports (midclavicular line for infundibulum traction, anterior axillary line for fundus traction).",
+    "keySteps": [
+      {
+        "step": "1. Access & Retraction",
+        "detail": "Establish pneumoperitoneum (15 mmHg), insert ports under direct visualization, retract fundus cephalad over liver and infundibulum INFEROLATERALLY."
+      },
+      {
+        "step": "2. Establish Critical View of Safety (CVS)",
+        "detail": "Incise anterior & posterior peritoneum high on the gallbladder neck (staying above Rouviere's sulcus), clear all fat/fibrous tissue in the hepatocystic triangle, and mobilize lower 1/3 of gallbladder off the cystic plate until ONLY 2 structures enter the gallbladder."
+      },
+      {
+        "step": "3. Clip & Divide Cystic Duct and Artery",
+        "detail": "Perform 'time-out' confirming CVS, place clips (2 proximal, 1 distal) on the cystic duct and cystic artery, and divide with laparoscopic scissors (avoid electrocautery near clips)."
+      },
+      {
+        "step": "4. Dissect Gallbladder Off Liver Bed",
+        "detail": "Use hook electrocautery in the avascular plane between gallbladder wall and cystic plate; maintain hemostasis and watch for Ducts of Luschka."
+      },
+      {
+        "step": "5. Extraction & Closure",
+        "detail": "Place specimen in EndoCatch bag, inspect clips and liver bed for bile/bleeding, remove ports under direct vision, close ≥10 mm fascial defects to prevent port-site hernia."
+      }
+    ],
+    "structuresAtRisk": [
+      {
+        "structure": "Common Bile Duct (CBD)",
+        "deficit": "Most feared injury (0.3–0.5%). Misidentified as cystic duct → bile leak, peritonitis, or stricture requiring Roux-en-Y hepaticojejunostomy."
+      },
+      {
+        "structure": "Right Hepatic Artery (RHA)",
+        "deficit": "Often injured with CBD or via Moynihan's hump → brisk hemorrhage, right hepatic lobe ischemia, or late biliary stricture."
+      },
+      {
+        "structure": "Duodenum & Hepatic Flexure of Colon",
+        "deficit": "Thermal injury from stray electrocautery or retraction → delayed perforation and peritonitis (presents POD 3–7)."
+      },
+      {
+        "structure": "Ducts of Luschka (Subvesical Bile Ducts)",
+        "deficit": "Small aberrant ducts in the liver bed → persistent post-op biloma / bile leak (Strasberg Type A)."
+      }
+    ]
+  },
+  "pimpingDeck": [
+    {
+      "id": "or-lc-1",
+      "question": "What are the 3 mandatory criteria of Strasberg's Critical View of Safety (CVS)?",
+      "answer": "1) The hepatocystic triangle is cleared of all fat and fibrous tissue. 2) The lower one-third of the gallbladder is separated from the liver (cystic plate). 3) Two and ONLY two structures (cystic duct and cystic artery) are seen entering the gallbladder.",
+      "topicTag": "Critical_View_of_Safety",
+      "highYieldRule": "If you cannot achieve CVS, do NOT clip—perform an intraoperative cholangiogram, bail-out subtotal cholecystectomy, or convert to open."
+    },
+    {
+      "id": "or-lc-2",
+      "question": "What is the anatomical difference between the classic Triangle of Calot and the modern Hepatocystic Triangle?",
+      "answer": "Both share the cystic duct (inferior) and common hepatic duct (medial). The classic Triangle of Calot uses the CYSTIC ARTERY as its superior border, whereas the modern Hepatocystic Triangle uses the INFERIOR EDGE OF THE LIVER as its superior border.",
+      "topicTag": "Calot_vs_Hepatocystic",
+      "highYieldRule": "Calot's lymph node (Lund's node) sits right over the cystic artery."
+    },
+    {
+      "id": "or-lc-3",
+      "question": "Which direction should you retract the gallbladder infundibulum (Hartmann's pouch), and why?",
+      "answer": "Retract INFEROLATERALLY (down and to the patient's right). Pulling it straight upward (cephalad) aligns the cystic duct parallel with the common bile duct, creating the classic optical illusion that leads to clipping the CBD.",
+      "topicTag": "Infundibular_Retraction"
+    },
+    {
+      "id": "or-lc-4",
+      "question": "What is Rouviere's sulcus, and why is it a key laparoscopic landmark?",
+      "answer": "Rouviere's sulcus is a 2–5 cm cleft on the right inferior surface of the liver containing the right portal pedicle (present in ~80% of patients). Staying ANTERIOR and SUPERIOR to the plane of Rouviere's sulcus keeps your dissection safely above the common bile duct.",
+      "topicTag": "Rouvieres_Sulcus",
+      "highYieldRule": "Never dissect below the plane of Rouviere's sulcus."
+    },
+    {
+      "id": "or-lc-5",
+      "question": "What is Moynihan's hump (caterpillar turn), and why does it matter?",
+      "answer": "An anatomic variant (~5–15%) where a tortuous Right Hepatic Artery loops close to the gallbladder neck/infundibulum, giving off a very short cystic artery. It can easily be mistaken for the cystic artery and inadvertently ligated.",
+      "topicTag": "Moynihans_Hump"
+    },
+    {
+      "id": "or-lc-6",
+      "question": "On POD 4 after a lap chole, a patient returns with RUQ pain, low-grade fever, and a fluid collection in the gallbladder fossa (biloma). What is the most likely source and best initial management?",
+      "answer": "Most likely a Strasberg Type A bile leak from a slipped cystic duct clip or an injured Duct of Luschka. Manage with percutaneous drainage of the biloma + ERCP with sphincterotomy and biliary stent placement (lowers intraductal pressure so the leak seals).",
+      "topicTag": "Post_Chole_Bile_Leak"
+    }
+  ]
+}

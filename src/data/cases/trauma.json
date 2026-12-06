@@ -1,0 +1,219 @@
+[
+  {
+    "id": "trauma-blunt-abd",
+    "title": "Blunt Abdominal Trauma",
+    "yieldTier": "High Yield",
+    "nbmeWeight": "Multisystem / Trauma (10–15%)",
+    "organSystem": "Multisystem / Trauma",
+    "siteOfCare": "ED",
+    "estimatedMinutes": 5,
+    "summary": "Unstable vs. stable ATLS branching, FAST vs. CT vs. emergent exploratory laparotomy, and splenic angioembolization.",
+    "ankiTopicTag": "Blunt_Abdominal_Trauma",
+    "nodes": [
+      {
+        "id": "trauma-n1",
+        "stageTitle": "Node 1 · Primary Survey & Resuscitation Trap",
+        "physicianTask": "Management",
+        "vignette": "A 29-year-old unrestrained driver is brought to the trauma bay 20 minutes after a high-speed T-bone motor vehicle collision. Airway is patent with a cervical collar in place, and bilateral breath sounds are equal. He is diaphoretic and agitated. Two large-bore peripheral IVs are placed and balanced blood product resuscitation is initiated.",
+        "vitals": "T 36.4°C · BP 78/46 mmHg · HR 132/min · RR 26/min · SpO2 97% on non-rebreather",
+        "exam": "Ecchymosis across the lower abdomen (seatbelt sign); diffuse abdominal guarding and tenderness; pelvis stable to AP compression.",
+        "labsOrImaging": "Portable CXR: clear lung fields, no widened mediastinum. Pelvic XR: no fracture.",
+        "prompt": "While blood products are infusing, what is the most appropriate immediate diagnostic step?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Perform a bedside eFAST (Focused Assessment with Sonography for Trauma)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! In a hemodynamically unstable blunt trauma patient, bedside eFAST rapidly detects free intraperitoneal fluid (hemoperitoneum) without leaving the trauma bay.",
+            "whenCorrect": "Hemodynamically unstable blunt abdominal trauma during the Circulation / adjuncts phase of ATLS."
+          },
+          {
+            "id": "b",
+            "label": "Obtain an urgent CT of the abdomen and pelvis with IV contrast",
+            "isCorrect": false,
+            "whyDistractor": "Classic 'Donut of Death' NBME trap! Never send a hemodynamically unstable patient (SBP <90, HR 132) to the CT scanner—patients arrest in radiology.",
+            "whenCorrect": "Hemodynamically STABLE blunt abdominal trauma patients to grade solid organ injuries and evaluate retroperitoneum."
+          },
+          {
+            "id": "c",
+            "label": "Perform an immediate diagnostic laparoscopy",
+            "isCorrect": false,
+            "whyDistractor": "Laparoscopy is contraindicated in hemodynamically unstable trauma patients because pneumoperitoneum worsens venous return and delays hemorrhage control.",
+            "whenCorrect": "Hemodynamically stable patient with suspected diaphragmatic injury after penetrating left thoracoabdominal trauma."
+          },
+          {
+            "id": "d",
+            "label": "Order serial abdominal exams and trend hemoglobin every 4 hours",
+            "isCorrect": false,
+            "whyDistractor": "Observation is lethal in an actively hypotensive, tachycardic Class III/IV hemorrhagic shock patient.",
+            "whenCorrect": "Hemodynamically stable patient with low-grade solid organ injury (e.g., Grade I–II splenic or hepatic laceration) without contrast blush."
+          }
+        ],
+        "correctExplanation": "Under ATLS, an unstable blunt trauma patient NEVER goes to CT. Bedside eFAST takes <2 minutes, identifies free intraperitoneal fluid (Morison's pouch, splenorenal recess, pelvis) and pericardial tamponade, and directly dictates operative triage.",
+        "ankiTrigger": "Hemodynamically unstable blunt abdominal trauma (SBP <90, tachycardia) after airway/breathing secured",
+        "ankiAnswer": "Bedside eFAST exam (NEVER CT scan — 'Donut of Death')",
+        "ankiTrapNote": "Never delay resuscitation or send an unstable patient to CT."
+      },
+      {
+        "id": "trauma-n2",
+        "stageTitle": "Node 2 · Positive FAST in Unstable Patient",
+        "physicianTask": "Management",
+        "vignette": "Bedside eFAST demonstrates a large anechoic stripe of free fluid in Morison's pouch (hepatorenal recess) and the splenorenal recess. Pericardial view is negative. Despite 2 units of packed RBCs and 2 units of FFP via rapid infuser, his blood pressure remains 80/48 mmHg and heart rate is 128/min.",
+        "vitals": "BP 80/48 mmHg · HR 128/min · RR 24/min · SpO2 98%",
+        "exam": "Worsening abdominal distension and diffuse involuntary guarding.",
+        "labsOrImaging": "eFAST: Large free intraperitoneal fluid in RUQ and LUQ. Point-of-care lactate: 5.4 mmol/L.",
+        "prompt": "What is the definitive next step in management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Immediate exploratory laparotomy in the operating room",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Hemodynamic instability + positive FAST = immediate midline exploratory laparotomy for surgical hemorrhage control (4-quadrant packing, splenectomy/hepatic packing).",
+            "whenCorrect": "Hemodynamically unstable blunt trauma with positive FAST (or peritonitis/evisceration/free air)."
+          },
+          {
+            "id": "b",
+            "label": "Diagnostic peritoneal lavage (DPL) to confirm gross blood",
+            "isCorrect": false,
+            "whyDistractor": "Redundant and wastes critical minutes when eFAST is already clearly positive.",
+            "whenCorrect": "Unstable blunt trauma patient when eFAST is equivocal or unavailable and you must rule out intraperitoneal hemorrhage."
+          },
+          {
+            "id": "c",
+            "label": "Interventional radiology splenic artery angioembolization",
+            "isCorrect": false,
+            "whyDistractor": "IR embolization requires hemodynamic stability (or transient responder with known CT-localized arterial bleed). Unstable patients with positive FAST go to the OR.",
+            "whenCorrect": "Hemodynamically STABLE patient with CT-confirmed splenic/hepatic injury showing active contrast extravasation ('blush') or pseudoaneurysm."
+          },
+          {
+            "id": "d",
+            "label": "Administer 4 L of isotonic crystalloid before deciding on surgery",
+            "isCorrect": false,
+            "whyDistractor": "Excessive crystalloid causes dilutional coagulopathy, hypothermia, and pops clots ('lethal triad'). Balanced 1:1:1 blood products and rapid OR control are required.",
+            "whenCorrect": "Never in hemorrhagic shock—limit crystalloid to ≤1 L and transition immediately to balanced blood products."
+          }
+        ],
+        "correctExplanation": "Unstable blunt abdominal trauma + positive FAST is an absolute indication for emergent exploratory laparotomy. Continue massive transfusion (1:1:1 pRBC:FFP:platelets) en route to the OR and avoid excessive crystalloids.",
+        "ankiTrigger": "Hemodynamically unstable blunt abdominal trauma + positive FAST (free fluid in Morison's pouch)",
+        "ankiAnswer": "Immediate exploratory laparotomy (with 1:1:1 massive transfusion)"
+      },
+      {
+        "id": "trauma-n3",
+        "stageTitle": "Node 3 · Alternate Branch: Hemodynamically Stable Patient",
+        "physicianTask": "Diagnosis",
+        "vignette": "Now consider a parallel trauma bay scenario: a 34-year-old cyclist struck by a car arrives alert and conversing. He complains of left upper quadrant pain radiating to his left shoulder (Kehr's sign). Bedside eFAST shows a small trace of fluid in the splenorenal recess, and he has no diffuse peritonitis.",
+        "vitals": "T 36.8°C · BP 124/76 mmHg · HR 84/min · RR 16/min · SpO2 99% on room air",
+        "exam": "Localized LUQ tenderness without rebound or diffuse rigidity; left 9th–10th rib tenderness.",
+        "labsOrImaging": "eFAST: Trace perisplenic fluid. Hgb 12.6 g/dL.",
+        "prompt": "What is the best next step in this hemodynamically stable patient?",
+        "options": [
+          {
+            "id": "a",
+            "label": "CT abdomen and pelvis with IV contrast",
+            "isCorrect": true,
+            "whyDistractor": "Correct! In a hemodynamically stable patient without peritonitis, contrast-enhanced CT is the gold standard to grade solid organ injuries and check for active arterial extravasation.",
+            "whenCorrect": "Hemodynamically stable blunt abdominal trauma with abdominal tenderness, rib fractures, seatbelt sign, or positive/equivocal FAST."
+          },
+          {
+            "id": "b",
+            "label": "Immediate exploratory laparotomy for splenectomy",
+            "isCorrect": false,
+            "whyDistractor": "Over-operating! Stable patients with blunt splenic or hepatic injury are managed non-operatively whenever possible to preserve splenic immunity.",
+            "whenCorrect": "Hemodynamic instability, diffuse peritonitis, or failure of non-operative management."
+          },
+          {
+            "id": "c",
+            "label": "Discharge home with oral analgesics and return precautions",
+            "isCorrect": false,
+            "whyDistractor": "Dangerous! Kehr's sign + lower left rib fractures + trace fluid strongly suggest splenic laceration, which can suffer delayed rupture.",
+            "whenCorrect": "Low-energy trauma with normal exam, no distraction injuries, normal vitals, and negative workup."
+          },
+          {
+            "id": "d",
+            "label": "MRCP and abdominal MRI",
+            "isCorrect": false,
+            "whyDistractor": "MRI is far too slow and logistically unsafe in acute trauma evaluation.",
+            "whenCorrect": "Stable non-acute biliary or pancreatic ductal evaluation (e.g., suspected choledocholithiasis or pancreatic duct injury later in admission)."
+          }
+        ],
+        "correctExplanation": "Because the patient is hemodynamically stable without peritonitis, CT abdomen/pelvis with IV contrast is the gold standard. It quantifies injury grade (AAST), detects arterial contrast blush, and evaluates retroperitoneal structures missed by FAST.",
+        "ankiTrigger": "Hemodynamically stable blunt abdominal trauma with LUQ pain / Kehr's sign and trace fluid on FAST",
+        "ankiAnswer": "CT abdomen and pelvis with IV contrast (gold standard in stable patients)"
+      },
+      {
+        "id": "trauma-n4",
+        "stageTitle": "Node 4 · Splenic Injury with Active Arterial Blush",
+        "physicianTask": "Management",
+        "vignette": "CT abdomen/pelvis with IV contrast reveals a Grade IV splenic laceration with a focal hyperdense contrast extravasation ('arterial blush') confined to the splenic parenchyma and moderate hemoperitoneum. No hollow viscus injury or free air is seen. He remains hemodynamically normal.",
+        "vitals": "BP 118/72 mmHg · HR 88/min · RR 16/min · SpO2 99%",
+        "exam": "Soft abdomen with localized LUQ tenderness; no diffuse guarding.",
+        "labsOrImaging": "CT: AAST Grade IV splenic laceration with active contrast blush.",
+        "prompt": "What is the most appropriate management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Interventional radiology splenic artery angioembolization + ICU monitoring",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Active contrast extravasation ('blush') or pseudoaneurysm in a hemodynamically stable splenic injury is an indication for IR angioembolization to prevent non-operative failure while salvaging the spleen.",
+            "whenCorrect": "Hemodynamically stable blunt splenic injury with active contrast blush, pseudoaneurysm, or high-grade (Grade IV–V) laceration."
+          },
+          {
+            "id": "b",
+            "label": "Floor observation alone without intervention",
+            "isCorrect": false,
+            "whyDistractor": "An active arterial contrast blush carries a high rate of delayed bleeding and failure of pure observation.",
+            "whenCorrect": "Hemodynamically stable Grade I–III splenic laceration WITHOUT contrast blush or pseudoaneurysm."
+          },
+          {
+            "id": "c",
+            "label": "Emergent open splenectomy",
+            "isCorrect": false,
+            "whyDistractor": "Over-operating! Spleen preservation via IR embolization avoids laparotomy morbidity and lifelong risk of overwhelming post-splenectomy infection (OPSI).",
+            "whenCorrect": "Patient becomes hemodynamically unstable, develops peritonitis, or continues bleeding despite angioembolization."
+          },
+          {
+            "id": "d",
+            "label": "Repeat CT scan in 24 hours before deciding",
+            "isCorrect": false,
+            "whyDistractor": "Delaying embolization of an active arterial blush risks sudden exsanguination.",
+            "whenCorrect": "Follow-up imaging for suspected delayed pseudoaneurysm in selected high-grade injuries after initial stabilization."
+          }
+        ],
+        "correctExplanation": "Non-operative management with splenic artery angioembolization is the standard of care for hemodynamically stable patients with active contrast blush on CT. If the patient destabilizes at any point, convert immediately to open splenectomy.",
+        "ankiTrigger": "Hemodynamically stable Grade IV splenic laceration with active arterial contrast blush on CT",
+        "ankiAnswer": "IR splenic artery angioembolization + ICU monitoring"
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Young MVC patient with obvious tachycardia (HR >120), hypotension (SBP <90), and diffuse peritonitis.",
+        "Left lower rib fractures (9th–11th) + Kehr's sign (left shoulder pain from diaphragmatic irritation) → splenic injury.",
+        "Immediate positive Morison's pouch fluid on FAST prompting rapid OR triage."
+      ],
+      "atypicalTraps": [
+        "Elderly patient on beta-blockers: blunted tachycardia masks Class III hemorrhagic shock despite falling BP and rising lactate.",
+        "Seatbelt sign across abdomen: normal initial FAST does NOT rule out hollow viscus (small bowel/mesenteric) injury or lumbar Chance fracture—requires CT and serial exams.",
+        "Retroperitoneal hemorrhage (pancreas, duodenum, kidneys, pelvic venous plexus): FAST is often NEGATIVE because ultrasound poorly visualizes the retroperitoneum."
+      ]
+    },
+    "bottomLinePearl": "Hemodynamic stability—not injury grade—dictates the blunt trauma algorithm: Unstable + Positive FAST → Immediate Ex-Lap; Stable → IV-Contrast CT (and IR embolization if active blush is present).",
+    "goldStandardTest": "Bedside eFAST (unstable) | CT Abdomen/Pelvis with IV Contrast (stable)",
+    "definitiveManagement": "Emergent Exploratory Laparotomy (unstable/peritonitis) | Non-operative ± IR Angioembolization (stable)",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-trauma-1",
+        "question": "During an emergent trauma laparotomy for massive hepatic bleeding, the attending asks you to perform a Pringle maneuver. What anatomical structure do you clamp, and what 3 structures are inside it?",
+        "answer": "Clamp the hepatoduodenal ligament (anterior border of the foramen of Winslow) to occlude the Portal Triad: (1) Common Bile Duct (anterior-right), (2) Proper Hepatic Artery (anterior-left), and (3) Portal Vein (posterior). If bleeding persists after Pringle, suspect retrohepatic IVC or hepatic vein injury!",
+        "topicTag": "Pringle_Maneuver",
+        "highYieldRule": "Persistent bleeding after Pringle = hepatic vein or retrohepatic IVC injury."
+      },
+      {
+        "id": "pimp-trauma-2",
+        "question": "If you perform an emergent trauma splenectomy, which encapsulated organisms must you vaccinate against, and WHEN do you give the vaccines?",
+        "answer": "Vaccinate against SHiN organisms: Streptococcus pneumoniae, Haemophilus influenzae type b, and Neisseria meningitidis (plus annual influenza). Give them 2 weeks post-op (or prior to discharge if unreliable follow-up) so the immune response is optimal after acute surgical stress.",
+        "topicTag": "Post_Splenectomy_OPSI",
+        "highYieldRule": "Emergent splenectomy → vaccinate 14 days post-op (Elective → 14 days pre-op)."
+      }
+    ]
+  }
+]

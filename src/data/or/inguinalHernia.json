@@ -1,0 +1,183 @@
+{
+  "id": "or-inguinal-hernia",
+  "name": "Inguinal Hernia Repair (Lichtenstein & TEP/TAPP)",
+  "shortName": "Inguinal Hernia",
+  "approach": "Open Lichtenstein / Lap TEP-TAPP",
+  "category": "Abdominal Wall / General Surgery",
+  "durationEstimate": "45–90 min",
+  "svgType": "inguinalHernia",
+  "svgTitle": "Myopectineal Orifice — Anterior & Laparoscopic Landmarks",
+  "svgSubtitle": "Tap any triangle, vessel, or nerve zone to inspect borders, hernia types, and tacking/dissection danger zones.",
+  "ankiProcedureTag": "Inguinal_Hernia_Repair",
+  "hotspots": [
+    {
+      "id": "hesselbach-triangle",
+      "label": "Hesselbach's Triangle (Direct Hernia Zone)",
+      "shortLabel": "Hesselbach's Δ",
+      "category": "triangle",
+      "borders": "Laterally: Inferior epigastric vessels · Medially: Lateral border of rectus abdominis · Inferiorly: Inguinal ligament (Poupart's ligament).",
+      "functionDesc": "Weakened transversalis fascia floor where DIRECT inguinal hernias protrude (medial to the inferior epigastric vessels).",
+      "pimpReason": "The #1 most frequently pimped anatomy question on General Surgery! Recite all 3 borders cleanly and state: Direct = Medial to inferior epigastric vessels; Indirect = Lateral.",
+      "injuryDeficit": "Incomplete medial mesh overlap over the pubic tubercle leads to direct hernia recurrence."
+    },
+    {
+      "id": "inferior-epigastric",
+      "label": "Inferior Epigastric Vessels",
+      "shortLabel": "Inf. Epigastric",
+      "category": "vessel",
+      "borders": "Arise from the external iliac vessels just above the inguinal ligament and ascend superomedially toward the rectus sheath.",
+      "functionDesc": "THE dividing landmark between Indirect (lateral) and Direct (medial) inguinal hernias.",
+      "pimpReason": "Attendings ask: 'Which side of the inferior epigastric vessels is an indirect hernia?' (Lateral — mnemonic: MDs don't LIe → Medial = Direct, Lateral = Indirect).",
+      "injuryDeficit": "Significant abdominal wall / rectus sheath hematoma if lacerated during dissection or trocar placement."
+    },
+    {
+      "id": "rectus-abdominis",
+      "label": "Rectus Abdominis (Lateral Border)",
+      "shortLabel": "Rectus Border",
+      "category": "landmark",
+      "borders": "Forms the medial border of Hesselbach's triangle, inserting inferiorly onto the pubic crest and symphysis.",
+      "functionDesc": "Medial anchor point for mesh overlap (Lichtenstein mesh must overlap the pubic tubercle by 1–2 cm medially).",
+      "pimpReason": "Never suture mesh directly into the periosteum of the pubic tubercle—it causes severe chronic osteitis pubis / groin pain! Anchor to the aponeurotic tissue overlying it.",
+      "injuryDeficit": "Periosteal stitch → chronic postoperative groin pain."
+    },
+    {
+      "id": "inguinal-ligament",
+      "label": "Inguinal Ligament (Poupart's Ligament)",
+      "shortLabel": "Inguinal Lig.",
+      "category": "landmark",
+      "borders": "Rolled inferior edge of the external oblique aponeurosis running from the ASIS to the pubic tubercle; forms the inferior border of Hesselbach's triangle.",
+      "functionDesc": "Forms the floor of the inguinal canal; the shelving edge is used to suture the inferior edge of the Lichtenstein mesh. Separates inguinal hernias (above) from femoral hernias (below).",
+      "pimpReason": "Know what forms the inguinal ligament (External Oblique aponeurosis) and that the Iliopubic Tract is its laparoscopic posterior counterpart (never place tacks BELOW the iliopubic tract!).",
+      "injuryDeficit": "Deep bites or tacks below the inguinal ligament/iliopubic tract risk injuring the femoral vessels or lateral femoral cutaneous nerve."
+    },
+    {
+      "id": "internal-ring",
+      "label": "Internal (Deep) Inguinal Ring",
+      "shortLabel": "Internal Ring",
+      "category": "landmark",
+      "borders": "Defect in the transversalis fascia located LATERAL to the inferior epigastric vessels and superior to the inguinal ligament.",
+      "functionDesc": "Site where the spermatic cord (or round ligament) enters the inguinal canal—and where INDIRECT inguinal hernias originate (patent processus vaginalis).",
+      "pimpReason": "Where does an indirect hernia sac lie relative to the spermatic cord? Anteromedial to the cord structures, inside the cremasteric fibers!",
+      "injuryDeficit": "Over-tightening the mesh tails around the internal ring can strangulate the spermatic cord → ischemic orchitis."
+    },
+    {
+      "id": "femoral-canal",
+      "label": "Femoral Canal (Femoral Hernia Zone)",
+      "shortLabel": "Femoral Canal",
+      "category": "landmark",
+      "borders": "Anteriorly: Inguinal ligament · Posteriorly: Cooper's ligament · Medially: Lacunar ligament · Laterally: Femoral vein (NAVEL medial-to-lateral: empty space/canal, Vein, Artery, Nerve).",
+      "functionDesc": "Medial-most compartment of the femoral sheath below the inguinal ligament. Site of femoral hernias (more common in women, highest risk of incarceration/strangulation).",
+      "pimpReason": "Attendings ask: 'Why must you repair a femoral hernia promptly?' Because its narrow, rigid ring (lacunar + Cooper's + inguinal ligaments) carries a ~30–40% strangulation risk! Also know the Corona Mortis (aberrant obturator artery) crossing Cooper's ligament.",
+      "injuryDeficit": "Femoral vein laceration laterally, or brisk Corona Mortis hemorrhage over Cooper's ligament."
+    },
+    {
+      "id": "triangle-of-doom",
+      "label": "Triangle of Doom (Laparoscopic TEP/TAPP)",
+      "shortLabel": "Triangle of Doom",
+      "category": "vessel",
+      "borders": "Medially: Vas deferens · Laterally: Gonadal (testicular) vessels · Inferiorly: Peritoneal reflection. Apex points to the internal inguinal ring.",
+      "functionDesc": "Posterior laparoscopic danger zone directly overlying the EXTERNAL ILIAC ARTERY AND VEIN.",
+      "pimpReason": "ABSOLUTE NO-TACK, NO-CAUTERY ZONE in laparoscopic TEP/TAPP! Attendings will always ask its borders (vas medially, gonadal vessels laterally) and contents (external iliac artery & vein).",
+      "injuryDeficit": "Catastrophic, life-threatening external iliac artery or vein hemorrhage requiring immediate conversion to open vascular control."
+    },
+    {
+      "id": "triangle-of-pain",
+      "label": "Triangle of Pain (Laparoscopic TEP/TAPP)",
+      "shortLabel": "Triangle of Pain",
+      "category": "nerve",
+      "borders": "Medially: Gonadal (testicular) vessels · Superiorly: Iliopubic tract · Laterally/Inferiorly: Peritoneal reflection.",
+      "functionDesc": "Posterior laparoscopic nerve danger zone containing the LATERAL FEMORAL CUTANEOUS NERVE, femoral branch of the genitofemoral nerve, and femoral nerve.",
+      "pimpReason": "NO TACKS BELOW THE ILIOPUBIC TRACT LATERALLY! Tacking here causes debilitating postoperative neuralgia (meralgia paresthetica or anterior thigh pain).",
+      "injuryDeficit": "Lateral femoral cutaneous nerve entrapment → burning pain/numbness over anterolateral thigh (meralgia paresthetica); genitofemoral injury → groin/anterior thigh pain."
+    }
+  ],
+  "blueprint": {
+    "positioning": "Supine with both arms tucked (for laparoscopic TEP/TAPP) or arms out (for open Lichtenstein). Trendelenburg tilt (~15°) during laparoscopic repair helps bowel fall cephalad. Have patient void immediately pre-op (or place Foley if prolonged/bilateral).",
+    "antibiotics": "Clean open inguinal hernia repair without risk factors: optional/institutional (Cefazolin 2g IV commonly given when prosthetic mesh is implanted, especially in high-risk patients).",
+    "incisionOrPorts": "Open Lichtenstein: 5–6 cm oblique/transverse incision 1–2 cm above the inguinal ligament from pubic tubercle toward ASIS. Laparoscopic TEP/TAPP: 10–12 mm infraumbilical camera port + two 5 mm midline ports between umbilicus and pubis (or triangulated for TAPP).",
+    "keySteps": [
+      {
+        "step": "1. Exposure & Cord/Space Mobilization",
+        "detail": "Open: incise external oblique aponeurosis along fibers, identify & protect ilioinguinal nerve, encircle spermatic cord at pubic tubercle. Lap: develop preperitoneal space of Retzius (medial) and Bogros (lateral) exposing Cooper's ligament and inferior epigastric vessels."
+      },
+      {
+        "step": "2. Identify & Reduce Hernia Sac",
+        "detail": "Indirect sac lies anteromedial to cord (dissect off vas & gonadal vessels and invert/high-ligate); Direct sac bulges through Hesselbach's floor (reduce into preperitoneal space)."
+      },
+      {
+        "step": "3. Critical View of the Myopectineal Orifice (Lap)",
+        "detail": "Clear Cooper's ligament, pubic symphysis, Hesselbach's triangle, internal ring, and femoral canal; parietalize cord structures (peel peritoneum back until vas and vessels diverge)."
+      },
+      {
+        "step": "4. Tension-Free Mesh Placement",
+        "detail": "Open Lichtenstein: anchor polypropylene mesh medially (overlapping pubic tubercle by 1–2 cm, avoiding periosteum), suture inferior edge to shelving edge of inguinal ligament, slit tails laterally around internal ring. Lap: lay large ≥10×15 cm mesh covering direct, indirect, AND femoral spaces; avoid tacks in Triangles of Doom & Pain."
+      },
+      {
+        "step": "5. Closure & Cord Check",
+        "detail": "Open: re-approximate external oblique aponeurosis (don't entrap ilioinguinal nerve), Scarpa's fascia, and skin. Confirm testes are positioned down in the scrotum before leaving OR."
+      }
+    ],
+    "structuresAtRisk": [
+      {
+        "structure": "Ilioinguinal Nerve (Open Repair — Most Common)",
+        "deficit": "Runs anterior to spermatic cord under external oblique → numbness or chronic burning pain over upper medial thigh, base of penis/scrotum, or labia majora."
+      },
+      {
+        "structure": "Genital Branch of Genitofemoral Nerve",
+        "deficit": "Runs with cremasteric vessels ('blue line') on posterior cord → loss of cremasteric reflex and scrotal/labial sensory deficit or neuralgia."
+      },
+      {
+        "structure": "External Iliac Vessels (Triangle of Doom — Lap)",
+        "deficit": "Between vas deferens and gonadal vessels → catastrophic hemorrhage if tacked or injured."
+      },
+      {
+        "structure": "Lateral Femoral Cutaneous Nerve (Triangle of Pain — Lap)",
+        "deficit": "Lateral to gonadal vessels, below iliopubic tract → meralgia paresthetica (anterolateral thigh burning/numbness)."
+      },
+      {
+        "structure": "Vas Deferens & Testicular Artery",
+        "deficit": "Infertility (if bilateral vas injury) or ischemic orchitis / testicular atrophy (testicular artery or pampiniform plexus thrombosis)."
+      }
+    ]
+  },
+  "pimpingDeck": [
+    {
+      "id": "or-ih-1",
+      "question": "What are the 3 borders of Hesselbach's triangle, and which type of hernia protrudes through it?",
+      "answer": "Borders: Inferior epigastric vessels (lateral), lateral border of the rectus abdominis (medial), and inguinal ligament (inferior). DIRECT inguinal hernias protrude through Hesselbach's triangle (medial to the inferior epigastric vessels). Mnemonic: 'MDs don't LIe' (Medial = Direct, Lateral = Indirect).",
+      "topicTag": "Hesselbachs_Triangle",
+      "highYieldRule": "Direct = acquired transversalis fascia weakness; Indirect = congenital patent processus vaginalis."
+    },
+    {
+      "id": "or-ih-2",
+      "question": "In laparoscopic TEP/TAPP, name the borders and contents of the Triangle of Doom and the Triangle of Pain.",
+      "answer": "Triangle of Doom: bordered by vas deferens (medial) and gonadal vessels (lateral) → contains External Iliac Artery & Vein. Triangle of Pain: bordered by gonadal vessels (medial) and iliopubic tract (superior) → contains Lateral Femoral Cutaneous Nerve, femoral branch of genitofemoral nerve, and femoral nerve. NEVER place tacks in either triangle!",
+      "topicTag": "Triangles_Doom_and_Pain",
+      "highYieldRule": "Rule of thumb: No tacks below the iliopubic tract!"
+    },
+    {
+      "id": "or-ih-3",
+      "question": "When is a laparoscopic approach (TEP/TAPP) specifically preferred over an open Lichtenstein repair?",
+      "answer": "1) Bilateral inguinal hernias (repair both through the same 3 small ports), 2) Recurrent hernia after a prior OPEN anterior repair (enter virgin posterior plane and avoid scar/nerves), and 3) Women (to simultaneously inspect and cover the femoral canal, as occult femoral hernias are much more common in females).",
+      "topicTag": "Lap_vs_Open_Indications"
+    },
+    {
+      "id": "or-ih-4",
+      "question": "Which nerve is most commonly injured during an OPEN Lichtenstein inguinal hernia repair, and what is the resulting sensory deficit?",
+      "answer": "The Ilioinguinal nerve (runs on the anterior surface of the spermatic cord right beneath the external oblique aponeurosis). Injury/entrapment causes numbness or burning neuralgia over the upper medial thigh and base of the scrotum/penis (or labia majora).",
+      "topicTag": "Ilioinguinal_Nerve"
+    },
+    {
+      "id": "or-ih-5",
+      "question": "What is the 'Corona Mortis' (Crown of Death) encountered during preperitoneal hernia dissection?",
+      "answer": "An anomalous vascular anastomosis (present in ~25–30% of patients) between the obturator artery/vein and the external iliac or inferior epigastric vessels that crosses directly over the superior pubic ramus / Cooper's ligament. Lacerating it causes profuse, difficult-to-control pelvic bleeding.",
+      "topicTag": "Corona_Mortis"
+    },
+    {
+      "id": "or-ih-6",
+      "question": "What are the 3 layers of the spermatic cord fascia and what abdominal wall layers do they derive from?",
+      "answer": "From outside to inside: 1) External spermatic fascia ← External oblique aponeurosis, 2) Cremasteric muscle & fascia ← Internal oblique muscle, 3) Internal spermatic fascia ← Transversalis fascia.",
+      "topicTag": "Spermatic_Cord_Layers"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0f172a" />
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#1e293b" stroke-width="12" />
+  <!-- Scalpel + Pulse emblem -->
+  <path d="M132 364 L296 200 L348 148 C362 134 384 134 394 146 C404 158 398 180 378 200 L316 262 L276 222" fill="none" stroke="#38bdf8" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M112 384 L168 328 L194 354 L138 392 Z" fill="#f43f5e" />
+  <path d="M116 220 H176 L204 156 L242 284 L274 220 H396" fill="none" stroke="#818cf8" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" opacity="0.9" />
+</svg>

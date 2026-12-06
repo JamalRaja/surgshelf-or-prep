@@ -1,0 +1,219 @@
+[
+  {
+    "id": "gi-ascending-cholangitis",
+    "title": "Ascending Cholangitis",
+    "yieldTier": "High Yield",
+    "nbmeWeight": "Gastrointestinal (20–25%)",
+    "organSystem": "Gastrointestinal",
+    "siteOfCare": "Inpatient",
+    "estimatedMinutes": 5,
+    "summary": "Distinguishing biliary colic, acute cholecystitis, and ascending cholangitis—including an atypical elderly presentation without full Charcot triad.",
+    "ankiTopicTag": "Ascending_Cholangitis",
+    "nodes": [
+      {
+        "id": "gi-n1",
+        "stageTitle": "Node 1 · Atypical Elderly Sepsis Recognition",
+        "physicianTask": "Management",
+        "vignette": "An 81-year-old man admitted 1 day ago for generalized weakness becomes acutely confused and somnolent on the medicine floor. He has a history of gallstones but denies severe abdominal pain. On exam, he has mild scleral icterus and vague epigastric/RUQ discomfort without Murphy's sign.",
+        "vitals": "T 37.9°C · BP 84/52 mmHg · HR 118/min · RR 24/min · SpO2 95% on 2L NC",
+        "exam": "Disoriented to place and time; mild scleral icterus; soft abdomen with subtle RUQ tenderness and no rebound.",
+        "labsOrImaging": "WBC 18.4 × 10⁹/L (88% PMNs) · Total Bilirubin 4.8 mg/dL (Direct 3.9) · Alk Phos 368 U/L · AST 112 / ALT 128 U/L · Lipase 42 U/L · Lactate 3.8 mmol/L",
+        "prompt": "Despite the lack of high fever or severe RUQ pain, you suspect severe ascending cholangitis (Reynolds pentad). What is the immediate first step in management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "IV crystalloid resuscitation, blood cultures, and empiric broad-spectrum IV antibiotics (e.g., piperacillin-tazobactam)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Severe ascending cholangitis is a life-threatening septic emergency. Immediate IV fluids, blood cultures, and broad-spectrum gram-negative/anaerobic IV antibiotics come BEFORE imaging or procedures.",
+            "whenCorrect": "Suspected ascending cholangitis—always resuscitate and start IV antibiotics immediately while arranging biliary imaging/decompression."
+          },
+          {
+            "id": "b",
+            "label": "Hold antibiotics until MRCP confirms choledocholithiasis",
+            "isCorrect": false,
+            "whyDistractor": "Fatal delay! Never withhold empiric IV antibiotics in septic shock while waiting for advanced imaging.",
+            "whenCorrect": "Never in sepsis or suspected cholangitis. MRCP is used only in stable patients with intermediate probability of CBD stones."
+          },
+          {
+            "id": "c",
+            "label": "Schedule an urgent laparoscopic cholecystectomy within 4 hours",
+            "isCorrect": false,
+            "whyDistractor": "Wrong sequence & over-operating! Operating on an unstable, septic cholangitis patient without decompressing the infected CBD carries prohibitive mortality.",
+            "whenCorrect": "Uncomplicated acute cholecystitis (RUQ pain, fever, positive Murphy's sign, normal/mildly elevated bilirubin, NO CBD obstruction or sepsis)."
+          },
+          {
+            "id": "d",
+            "label": "Start oral ursodeoxycholic acid and consult outpatient gastroenterology",
+            "isCorrect": false,
+            "whyDistractor": "Completely inadequate for biliary sepsis; oral bile acids take months and do not treat acute obstruction or infection.",
+            "whenCorrect": "Non-surgical dissolution of small, non-calcified cholesterol gallstones in symptomatic biliary colic patients who cannot tolerate surgery."
+          }
+        ],
+        "correctExplanation": "Elderly patients frequently lack full Charcot triad (fever, RUQ pain, jaundice) and instead present with altered mental status and hypotension (Reynolds pentad) plus cholestatic LFTs (↑direct bilirubin, ↑alk phos). Immediate resuscitation + blood cultures + broad-spectrum IV antibiotics covering enteric gram-negatives and anaerobes is mandatory.",
+        "ankiTrigger": "Elderly patient with confusion, hypotension, mild icterus, leukocytosis, and cholestatic LFTs (↑direct bili, ↑alk phos) — even without high fever or severe RUQ pain",
+        "ankiAnswer": "Severe ascending cholangitis → Immediate IV fluids, blood cultures, and broad-spectrum IV antibiotics (e.g., piperacillin-tazobactam)",
+        "ankiTrapNote": "Full Charcot triad is present in <50% of patients; elderly patients often present with delirium + sepsis."
+      },
+      {
+        "id": "gi-n2",
+        "stageTitle": "Node 2 · Initial Biliary Imaging",
+        "physicianTask": "Diagnosis",
+        "vignette": "IV crystalloids, norepinephrine infusion, and IV piperacillin-tazobactam are underway. Blood cultures have been drawn. You need rapid bedside confirmation of biliary obstruction.",
+        "vitals": "T 38.1°C · BP 96/60 mmHg (on norepinephrine) · HR 110/min · RR 22/min",
+        "exam": "Remains drowsy; abdomen soft with mild RUQ tenderness.",
+        "labsOrImaging": "Pending blood cultures; repeat lactate 3.4 mmol/L.",
+        "prompt": "What is the most appropriate initial imaging study?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Right upper quadrant (RUQ) ultrasound",
+            "isCorrect": true,
+            "whyDistractor": "Correct! RUQ ultrasound is fast, portable, bedside-capable, and detects intrahepatic/extrahepatic biliary ductal dilation (CBD >6–8 mm) and gallstones.",
+            "whenCorrect": "First-line imaging for virtually all acute biliary pathology (biliary colic, acute cholecystitis, choledocholithiasis, ascending cholangitis)."
+          },
+          {
+            "id": "b",
+            "label": "HIDA scan (cholescintigraphy)",
+            "isCorrect": false,
+            "whyDistractor": "HIDA evaluates cystic duct patency for acute cholecystitis—it is slow, unreliable when bilirubin is high, and does NOT visualize CBD stones.",
+            "whenCorrect": "Suspected acute cholecystitis when RUQ ultrasound is equivocal."
+          },
+          {
+            "id": "c",
+            "label": "Diagnostic MRCP before calling GI",
+            "isCorrect": false,
+            "whyDistractor": "Unstable patient on pressors should not be delayed in an MRI suite when bedside RUQ US + emergent ERCP are indicated.",
+            "whenCorrect": "Hemodynamically stable patient with intermediate suspicion for choledocholithiasis and non-diagnostic RUQ ultrasound."
+          },
+          {
+            "id": "d",
+            "label": "Upright abdominal X-ray (KUB)",
+            "isCorrect": false,
+            "whyDistractor": "Only ~10–15% of gallstones are radiopaque on plain X-ray; KUB cannot evaluate biliary duct dilation.",
+            "whenCorrect": "Initial screen for bowel obstruction, free air under the diaphragm, or pneumobilia in gallstone ileus."
+          }
+        ],
+        "correctExplanation": "Bedside RUQ ultrasound is the gold-standard initial imaging study for suspected ascending cholangitis—it rapidly identifies CBD dilation (>6 mm, or >8–10 mm post-cholecystectomy/elderly) without transporting an unstable patient.",
+        "ankiTrigger": "Initial imaging study in suspected ascending cholangitis after IV fluids and antibiotics are started",
+        "ankiAnswer": "Bedside RUQ ultrasound (looks for CBD dilation >6–8 mm and cholelithiasis)"
+      },
+      {
+        "id": "gi-n3",
+        "stageTitle": "Node 3 · Emergent Biliary Decompression",
+        "physicianTask": "Management",
+        "vignette": "Bedside RUQ ultrasound reveals cholelithiasis, a 13 mm dilated common bile duct, intrahepatic biliary dilation, and a shadowing stone impacted at the distal CBD. Despite antibiotics and fluids, the patient still requires norepinephrine to maintain MAP >65 mmHg.",
+        "vitals": "T 38.4°C · BP 92/56 mmHg (on norepinephrine) · HR 112/min",
+        "exam": "Scleral icterus; drowsy but arousable.",
+        "labsOrImaging": "RUQ US: 13 mm CBD with distal obstructing stone; normal gallbladder wall thickness (2 mm).",
+        "prompt": "What is the definitive next step to achieve source control?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Emergent ERCP with sphincterotomy, stone extraction, and/or biliary stenting",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Antibiotics alone cannot penetrate an obstructed, pressurized biliary tree. Emergent ERCP is both diagnostic and therapeutic for source control.",
+            "whenCorrect": "Severe ascending cholangitis (vasopressors, organ dysfunction, persistent sepsis) → emergent ERCP (<24h, ideally immediately once stabilized)."
+          },
+          {
+            "id": "b",
+            "label": "Continue IV antibiotics alone for 72 hours and reassess",
+            "isCorrect": false,
+            "whyDistractor": "Failure to decompress an obstructed infected biliary system in a patient on vasopressors leads to worsening septic shock and death.",
+            "whenCorrect": "Mild (Grade I) cholangitis that rapidly responds to antibiotics can undergo urgent/early ERCP within 24–48h, but severe cholangitis needs emergent decompression."
+          },
+          {
+            "id": "c",
+            "label": "Percutaneous cholecystostomy tube",
+            "isCorrect": false,
+            "whyDistractor": "A cholecystostomy tube drains the GALLBLADDER, not an obstructed common bile duct—it is for acalculous or severe acute cholecystitis in non-operative candidates.",
+            "whenCorrect": "Critically ill, non-operative patient with acute cholecystitis (not ascending cholangitis)."
+          },
+          {
+            "id": "d",
+            "label": "Open common bile duct exploration",
+            "isCorrect": false,
+            "whyDistractor": "Surgical CBD exploration has much higher morbidity/mortality than ERCP and is reserved only if both ERCP and percutaneous transhepatic biliary drainage (PTBD) fail.",
+            "whenCorrect": "Refractory biliary obstruction when ERCP and PTBD are technically unsuccessful or unavailable."
+          }
+        ],
+        "correctExplanation": "Emergent ERCP with endoscopic sphincterotomy and stone extraction (or temporary stent placement if too unstable for prolonged extraction) provides definitive biliary decompression. If ERCP fails or anatomy precludes it (e.g., Roux-en-Y gastric bypass), percutaneous transhepatic biliary drainage (PTBD) is second-line.",
+        "ankiTrigger": "Ascending cholangitis with 13 mm dilated CBD and ongoing septic shock despite IV antibiotics",
+        "ankiAnswer": "Emergent ERCP with sphincterotomy and stone extraction / stent decompression (PTBD if ERCP fails)"
+      },
+      {
+        "id": "gi-n4",
+        "stageTitle": "Node 4 · Preventing Recurrence After Stabilization",
+        "physicianTask": "Management",
+        "vignette": "Emergent ERCP extracts a 9 mm pigmented stone with copious purulent bile drainage. Over the next 48 hours, the patient is weaned off vasopressors, mental status returns to baseline, fever resolves, and total bilirubin drops to 1.4 mg/dL. He is medically cleared for general anesthesia.",
+        "vitals": "T 36.7°C · BP 126/74 mmHg · HR 74/min · SpO2 98% on room air",
+        "exam": "Alert and oriented ×3; abdomen soft, non-tender.",
+        "labsOrImaging": "WBC 8.6 × 10⁹/L · Total Bilirubin 1.4 mg/dL · Alk Phos 140 U/L",
+        "prompt": "What is the most appropriate next step before or shortly after discharge?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Interval laparoscopic cholecystectomy (ideally during the same admission)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Removing the gallbladder eliminates the source of stones and dramatically lowers the risk of recurrent cholangitis, cholecystitis, and gallstone pancreatitis.",
+            "whenCorrect": "All surgical candidates after recovery from gallstone-induced ascending cholangitis or gallstone pancreatitis."
+          },
+          {
+            "id": "b",
+            "label": "No further surgery needed because sphincterotomy prevents all future biliary events",
+            "isCorrect": false,
+            "whyDistractor": "Classic shelf trap! Even with a sphincterotomy, leaving a stone-filled gallbladder carries a ~20–30% risk of recurrent biliary complications.",
+            "whenCorrect": "Patients who are prohibitive surgical candidates due to severe comorbidities/frailty."
+          },
+          {
+            "id": "c",
+            "label": "Lifelong suppressive oral ciprofloxacin",
+            "isCorrect": false,
+            "whyDistractor": "Chronic antibiotics do not fix the underlying cholelithiasis and promote resistant organisms and C. difficile.",
+            "whenCorrect": "Not indicated for routine gallstone cholangitis."
+          },
+          {
+            "id": "d",
+            "label": "Routine repeat ERCP in 2 weeks",
+            "isCorrect": false,
+            "whyDistractor": "Unnecessary if the duct was completely cleared and no temporary plastic stent was left behind.",
+            "whenCorrect": "Planned stent removal (typically 4–6 weeks) if a biliary stent was placed during index ERCP."
+          }
+        ],
+        "correctExplanation": "Once sepsis has resolved and the patient is medically optimized, laparoscopic cholecystectomy (ideally during the index hospitalization) is recommended to prevent recurrent gallstone-related morbidity.",
+        "ankiTrigger": "Definitive management after ERCP clearance and resolution of sepsis in gallstone ascending cholangitis",
+        "ankiAnswer": "Laparoscopic cholecystectomy (ideally during the same index admission)"
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Charcot Triad: Fever + RUQ pain + Jaundice (classic, but full triad appears in only ~25–50% of cases).",
+        "Reynolds Pentad: Charcot Triad + Hypotension + Altered Mental Status (signals severe suppurative cholangitis).",
+        "Cholestatic labs: ↑Direct bilirubin, ↑Alkaline phosphatase, ↑GGT, leukocytosis."
+      ],
+      "atypicalTraps": [
+        "Elderly or immunosuppressed patients may present ONLY with confusion, lethargy, and hypotension—NO fever and minimal abdominal pain.",
+        "Biliary colic vs. Acute cholecystitis vs. Cholangitis: Biliary colic = transient postprandial pain, normal labs; Cholecystitis = persistent pain + fever + Murphy's sign + normal/mild bili; Cholangitis = CBD obstruction (↑direct bili/alk phos) + sepsis.",
+        "Painlessly jaundiced patient with palpable non-tender gallbladder (Courvoisier sign) → think pancreatic head / periampullary malignancy rather than gallstones."
+      ]
+    },
+    "bottomLinePearl": "Ascending cholangitis demands immediate IV fluids + broad-spectrum IV antibiotics BEFORE imaging, followed by RUQ ultrasound and emergent ERCP for biliary decompression—never rush straight to cholecystectomy while septic.",
+    "goldStandardTest": "RUQ Ultrasound (initial) | ERCP (gold standard diagnostic & therapeutic)",
+    "definitiveManagement": "Resuscitation + Broad-Spectrum IV Antibiotics → Emergent ERCP → Interval Laparoscopic Cholecystectomy",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-gi-1",
+        "question": "What are the 4 most common pathogens isolated in ascending cholangitis?",
+        "answer": "Gram-negative enteric rods and Enterococcus—remember 'KEEE': Klebsiella, E. coli (most common overall), Enterobacter, and Enterococcus (plus anaerobes like Bacteroides fragilis in elderly/prior biliary instrumentation).",
+        "topicTag": "Cholangitis_Microbiology",
+        "highYieldRule": "E. coli is #1; add anaerobic coverage in severe disease or prior biliary-enteric anastomosis."
+      },
+      {
+        "id": "pimp-gi-2",
+        "question": "What is Mirizzi syndrome, and why do surgeons dread encountering it during a laparoscopic cholecystectomy?",
+        "answer": "Mirizzi syndrome is extrinsic compression of the common hepatic duct (CHD) by a large stone impacted in the gallbladder neck (Hartmann's pouch) or cystic duct, causing obstructive jaundice. It obliterates the hepatocystic triangle and predisposes to a cholecystobiliary fistula—dramatically increasing the risk of catastrophic common bile duct injury!",
+        "topicTag": "Mirizzi_Syndrome",
+        "highYieldRule": "Suspect Mirizzi if obstructive jaundice + dilated CHD/intrahepatic ducts + NORMAL distal CBD."
+      }
+    ]
+  }
+]

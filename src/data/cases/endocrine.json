@@ -1,0 +1,219 @@
+[
+  {
+    "id": "endo-thyroid-nodule",
+    "title": "Solitary Thyroid Nodule",
+    "yieldTier": "Medium Yield",
+    "nbmeWeight": "Endocrine (3–7%)",
+    "organSystem": "Endocrine",
+    "siteOfCare": "Ambulatory",
+    "estimatedMinutes": 5,
+    "summary": "TSH-first workup, thyroid ultrasound risk stratification, FNA criteria, 'when NOT to operate' on a hot nodule, and Bethesda VI surgical management.",
+    "ankiTopicTag": "Solitary_Thyroid_Nodule",
+    "nodes": [
+      {
+        "id": "endo-n1",
+        "stageTitle": "Node 1 · Initial Ambulatory Workup",
+        "physicianTask": "Diagnosis",
+        "vignette": "A 42-year-old woman presents to surgery clinic after her primary care physician palpated a painless, firm 1.8 cm right-sided thyroid nodule during a routine physical exam. She has no history of head/neck radiation, no family history of thyroid cancer, and no compressive symptoms (dysphagia, hoarseness, or dyspnea).",
+        "vitals": "T 36.8°C · BP 122/76 mmHg · HR 78/min · BMI 24 kg/m²",
+        "exam": "Firm, non-tender 1.8 cm right thyroid lobe nodule that moves with swallowing; no cervical lymphadenopathy.",
+        "labsOrImaging": "None obtained yet.",
+        "prompt": "What is the most appropriate initial diagnostic workup?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Serum TSH and high-resolution thyroid/neck ultrasound",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Every solitary thyroid nodule starts with serum TSH (to assess function) and high-resolution thyroid/cervical lymph node ultrasound (to assess size and malignancy features).",
+            "whenCorrect": "Initial evaluation of any palpable or incidental thyroid nodule."
+          },
+          {
+            "id": "b",
+            "label": "Immediate fine-needle aspiration (FNA) biopsy today in clinic",
+            "isCorrect": false,
+            "whyDistractor": "Wrong sequence! You must check TSH and ultrasound FIRST—if TSH is suppressed and the nodule is 'hot' on I-123 scan, FNA is NOT indicated because hyperfunctioning nodules are almost always benign.",
+            "whenCorrect": "Normal or elevated TSH with a ≥1 cm nodule having suspicious ultrasound features (or ≥1.5 cm low-suspicion)."
+          },
+          {
+            "id": "c",
+            "label": "CT neck with IV iodinated contrast",
+            "isCorrect": false,
+            "whyDistractor": "Shelf trap! Iodinated contrast saturates the thyroid and delays radioactive iodine (I-123/I-131) imaging or ablation for months; ultrasound also has superior parenchymal resolution.",
+            "whenCorrect": "Evaluating substernal/retrosternal extension or tracheal invasion in large goiters or locally invasive cancer (often non-contrast first)."
+          },
+          {
+            "id": "d",
+            "label": "Serum thyroglobulin and calcitonin levels",
+            "isCorrect": false,
+            "whyDistractor": "Serum thyroglobulin is a tumor marker for recurrence AFTER total thyroidectomy—it cannot distinguish benign from malignant nodules. Routine calcitonin is not indicated without MEN2/medullary family history.",
+            "whenCorrect": "Thyroglobulin: post-thyroidectomy surveillance for differentiated thyroid cancer. Calcitonin: suspected medullary thyroid cancer or MEN2 family history."
+          }
+        ],
+        "correctExplanation": "The universal first step for any thyroid nodule is serum TSH + high-resolution thyroid and neck ultrasound. TSH separates hyperfunctioning nodules (which skip FNA and go to I-123 scan) from euthyroid/hypothyroid nodules.",
+        "ankiTrigger": "Initial diagnostic workup for a newly discovered solitary thyroid nodule",
+        "ankiAnswer": "Serum TSH + high-resolution thyroid/neck ultrasound (NEVER immediate FNA or contrast CT)"
+      },
+      {
+        "id": "endo-n2",
+        "stageTitle": "Node 2 · 'When NOT to Operate / Biopsy' — Suppressed TSH Branch",
+        "physicianTask": "Diagnosis",
+        "vignette": "Suppose her initial serum TSH returns suppressed at 0.04 mIU/L (normal 0.4–4.0 mIU/L), with mildly elevated free T4 (2.1 ng/dL). Thyroid ultrasound confirms a 1.8 cm solid right thyroid nodule with no suspicious cervical lymph nodes.",
+        "vitals": "BP 128/74 mmHg · HR 96/min · Mild fine hand tremor",
+        "exam": "1.8 cm right thyroid nodule; no exophthalmos or pretibial myxedema.",
+        "labsOrImaging": "TSH 0.04 mIU/L (low) · Free T4 2.1 ng/dL (high).",
+        "prompt": "What is the most appropriate next step?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Radioactive iodine (I-123) thyroid uptake and scan",
+            "isCorrect": true,
+            "whyDistractor": "Correct! A suppressed TSH requires an I-123 scintigraphy scan to determine if the nodule is hyperfunctioning ('hot'). Hot nodules have <1% malignancy risk and do NOT require FNA!",
+            "whenCorrect": "Thyroid nodule with a LOW (suppressed) serum TSH."
+          },
+          {
+            "id": "b",
+            "label": "Ultrasound-guided FNA biopsy of the 1.8 cm nodule",
+            "isCorrect": false,
+            "whyDistractor": "Over-testing / classic NBME trap! Performing FNA on a hot autonomous nodule often yields misleading follicular atypia and leads to unnecessary cancer surgery when malignancy risk is <1%.",
+            "whenCorrect": "Normal or elevated TSH, OR a 'cold' (non-functioning) nodule on I-123 scan."
+          },
+          {
+            "id": "c",
+            "label": "Immediate total thyroidectomy",
+            "isCorrect": false,
+            "whyDistractor": "Over-operating! First confirm whether it is a hot toxic adenoma, which is treated medically/with I-131 ablation or unilateral lobectomy—not blind cancer surgery.",
+            "whenCorrect": "Confirmed thyroid malignancy (e.g., Bethesda VI papillary cancer >4 cm or with nodal mets) or symptomatic bilateral toxic multinodular goiter."
+          },
+          {
+            "id": "d",
+            "label": "Start levothyroxine suppression therapy",
+            "isCorrect": false,
+            "whyDistractor": "Dangerous! Her TSH is already suppressed and free T4 is elevated—giving levothyroxine would precipitate thyroid storm/arrhythmia.",
+            "whenCorrect": "Post-thyroidectomy TSH suppression in high-risk differentiated thyroid cancer."
+          }
+        ],
+        "correctExplanation": "When TSH is LOW, obtain an I-123 uptake and scan. If the nodule is 'hot' (autonomous toxic adenoma), skip FNA—treat the hyperthyroidism (radioactive iodine I-131, antithyroid drugs, or lobectomy if large/compressive). Only 'cold' nodules require FNA.",
+        "ankiTrigger": "Solitary thyroid nodule with suppressed TSH (<0.4 mIU/L)",
+        "ankiAnswer": "I-123 thyroid uptake and scan (if 'hot', NO FNA — <1% malignancy risk)",
+        "ankiTrapNote": "Do NOT biopsy a hyperfunctioning ('hot') thyroid nodule."
+      },
+      {
+        "id": "endo-n3",
+        "stageTitle": "Node 3 · Euthyroid Nodule with Suspicious Ultrasound Features",
+        "physicianTask": "Diagnosis",
+        "vignette": "Returning to our main patient: her actual serum TSH is normal at 1.9 mIU/L. High-resolution ultrasound shows a 2.4 cm solid, markedly hypoechoic right thyroid nodule with punctate microcalcifications, irregular margins, and a taller-than-wide shape, plus two enlarged right central/lateral cervical lymph nodes with loss of fatty hilum.",
+        "vitals": "BP 120/76 mmHg · HR 74/min",
+        "exam": "Firm 2.4 cm right thyroid nodule.",
+        "labsOrImaging": "TSH 1.9 mIU/L (normal) · US: 2.4 cm solid hypoechoic nodule with microcalcifications, irregular margins, taller-than-wide + suspicious ipsilateral lymph nodes.",
+        "prompt": "What is the most appropriate next step?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Ultrasound-guided Fine-Needle Aspiration (FNA) of the thyroid nodule (and suspicious lymph node)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! A euthyroid patient with a ≥1 cm nodule displaying high-suspicion sonographic features (microcalcifications, hypoechoic, taller-than-wide, irregular margins) requires US-guided FNA.",
+            "whenCorrect": "Normal/high TSH + nodule ≥1 cm with high/intermediate suspicion US features (or ≥1.5 cm low-suspicion)."
+          },
+          {
+            "id": "b",
+            "label": "Radioiodine (I-123) thyroid scan",
+            "isCorrect": false,
+            "whyDistractor": "Wrong test! Radionuclide scans are NOT indicated when serum TSH is normal or elevated—most euthyroid nodules are 'cold' regardless of benign vs. malignant status.",
+            "whenCorrect": "Only when serum TSH is suppressed (low)."
+          },
+          {
+            "id": "c",
+            "label": "Repeat thyroid ultrasound in 12 months",
+            "isCorrect": false,
+            "whyDistractor": "Delaying diagnosis of a highly suspicious 2.4 cm lesion with abnormal lymph nodes is inappropriate.",
+            "whenCorrect": "Purely cystic benign nodules, spongiform nodules, or sub-centimeter (<1 cm) nodules without high-risk features."
+          },
+          {
+            "id": "d",
+            "label": "Excisional biopsy (enucleation) of the nodule",
+            "isCorrect": false,
+            "whyDistractor": "Never enucleate or perform an open incisional biopsy of a thyroid nodule—it risks tumor seeding and makes re-operative thyroidectomy dangerous for the RLN.",
+            "whenCorrect": "Never for thyroid nodules; surgical minimum is an anatomic thyroid lobectomy + isthmusectomy."
+          }
+        ],
+        "correctExplanation": "Microcalcifications (psammoma bodies), hypoechogenicity, irregular margins, and taller-than-wide geometry are classic high-suspicion ultrasound features of Papillary Thyroid Carcinoma. US-guided FNA is the gold-standard diagnostic test.",
+        "ankiTrigger": "Euthyroid patient (normal TSH) with ≥1 cm solid hypoechoic thyroid nodule showing microcalcifications and taller-than-wide shape",
+        "ankiAnswer": "Ultrasound-guided Fine-Needle Aspiration (FNA) biopsy"
+      },
+      {
+        "id": "endo-n4",
+        "stageTitle": "Node 4 · Bethesda VI Management",
+        "physicianTask": "Management",
+        "vignette": "Ultrasound-guided FNA of the 2.4 cm nodule demonstrates nuclear grooves, intranuclear cytoplasmic pseudoinclusions ('Orphan Annie eye' nuclei), and psammoma bodies—Bethesda Category VI (Papillary Thyroid Carcinoma). FNA of the right cervical lymph node confirms metastatic papillary thyroid carcinoma.",
+        "vitals": "BP 118/74 mmHg · HR 72/min",
+        "exam": "Normal voice; vocal cords mobile bilaterally on preoperative laryngoscopy.",
+        "labsOrImaging": "Cytology: Bethesda VI (Papillary Thyroid Carcinoma) + positive ipsilateral cervical lymph node.",
+        "prompt": "What is the definitive surgical management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Total thyroidectomy with therapeutic neck dissection (followed by adjuvant I-131 as indicated)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Presence of clinically positive cervical lymph node metastases mandates total thyroidectomy + therapeutic compartment-oriented neck dissection, enabling post-op radioactive iodine ablation and thyroglobulin surveillance.",
+            "whenCorrect": "Papillary thyroid cancer >4 cm, extrathyroidal extension, distant mets, OR clinically positive lymph nodes (any size)."
+          },
+          {
+            "id": "b",
+            "label": "Unilateral thyroid lobectomy alone",
+            "isCorrect": false,
+            "whyDistractor": "Lobectomy is only an option for low-risk 1–4 cm intrathyroidal PTC WITHOUT extrathyroidal extension or nodal metastases. Positive lymph nodes require total thyroidectomy.",
+            "whenCorrect": "Low-risk, unifocal 1–4 cm papillary thyroid cancer confined to the thyroid with NO lymph node involvement or prior neck radiation."
+          },
+          {
+            "id": "c",
+            "label": "Primary radioactive iodine (I-131) ablation without surgery",
+            "isCorrect": false,
+            "whyDistractor": "I-131 is an ADJUVANT therapy after total thyroidectomy—it cannot replace surgical resection of gross tumor and nodal disease.",
+            "whenCorrect": "Post-thyroidectomy adjuvant ablation for intermediate/high-risk differentiated thyroid cancer, or primary treatment of benign Graves/toxic adenoma."
+          },
+          {
+            "id": "d",
+            "label": "Active surveillance with serial ultrasounds",
+            "isCorrect": false,
+            "whyDistractor": "Unsafe for a 2.4 cm tumor with confirmed nodal metastases.",
+            "whenCorrect": "Selected low-risk papillary microcarcinomas (<1 cm) confined strictly within the thyroid without nodal disease."
+          }
+        ],
+        "correctExplanation": "Papillary thyroid carcinoma (80–85% of thyroid cancers) spreads via lymphatics. While isolated low-risk 1–4 cm tumors can be treated with lobectomy, clinically positive cervical lymph nodes require total thyroidectomy + therapeutic compartment neck dissection.",
+        "ankiTrigger": "Bethesda VI Papillary Thyroid Carcinoma (2.4 cm) with positive ipsilateral cervical lymph nodes",
+        "ankiAnswer": "Total thyroidectomy + therapeutic compartment neck dissection (followed by adjuvant I-131)"
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Asymptomatic, painless, firm solitary thyroid nodule in a euthyroid young-to-middle-aged woman.",
+        "Papillary thyroid cancer: lymphatic spread, Orphan Annie eye nuclei, psammoma bodies, excellent prognosis.",
+        "Follicular thyroid cancer: hematogenous spread (bone/lung); FNA CANNOT distinguish benign follicular adenoma from carcinoma—requires lobectomy to assess capsular/vascular invasion!"
+      ],
+      "atypicalTraps": [
+        "Suppressed TSH + 'Hot' nodule on I-123 scan → DO NOT FNA (<1% cancer risk); manage hyperthyroidism instead.",
+        "Rapidly enlarging, rock-hard neck mass in an elderly patient with hoarseness/stridor → Anaplastic thyroid carcinoma (protect airway; rarely resectable).",
+        "Diarrhea, flushing, elevated serum calcitonin, or family history of pheochromocytoma/hyperparathyroidism → Medullary thyroid carcinoma (MEN2A/2B): ALWAYS rule out pheochromocytoma (plasma metanephrines) BEFORE thyroidectomy!"
+      ]
+    },
+    "bottomLinePearl": "Always start thyroid nodule workup with TSH + Neck Ultrasound: Low TSH → I-123 scan (skip FNA if 'hot'); Normal/High TSH + suspicious US features (≥1 cm) → US-guided FNA. Remember: FNA cannot diagnose follicular carcinoma (requires lobectomy for capsular invasion).",
+    "goldStandardTest": "Serum TSH + Thyroid US (initial) | US-Guided FNA (euthyroid suspicious nodule) | I-123 Scan (low TSH)",
+    "definitiveManagement": "Hot Nodule: Medical/I-131/Lobectomy (no FNA) | PTC with nodal mets or >4 cm: Total Thyroidectomy + Neck Dissection",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-endo-1",
+        "question": "During thyroidectomy, what is the clinical deficit of injuring the Recurrent Laryngeal Nerve (RLN) vs. the External Branch of the Superior Laryngeal Nerve (EBSLN)?",
+        "answer": "Unilateral RLN injury → hoarseness (ipsilateral vocal cord paralyzed in paramedian position); Bilateral RLN injury → airway obstruction/stridor requiring emergent re-intubation/tracheostomy. EBSLN injury (runs with superior thyroid artery) → cricothyroid muscle paralysis causing inability to hit high-pitched notes / voice fatigue (classic 'opera singer' question).",
+        "topicTag": "Thyroid_Nerves_RLN_EBSLN",
+        "highYieldRule": "Ligate superior thyroid vessels close to the gland (preserve EBSLN) and inferior thyroid artery branches close to the capsule (preserve RLN & parathyroid blood supply)."
+      },
+      {
+        "id": "pimp-endo-2",
+        "question": "A post-op total thyroidectomy patient develops acute neck swelling, stridor, and respiratory distress in the PACU. What is the IMMEDIATE bedside step?",
+        "answer": "Open the neck incision at the bedside immediately (cut skin and strap muscle sutures) to evacuate the expanding neck hematoma and relieve tracheal compression—do NOT wait for the OR or imaging—then secure the airway and return to the OR for hemostasis!",
+        "topicTag": "Post_Thyroidectomy_Hematoma",
+        "highYieldRule": "Expanding neck hematoma + stridor = open the wound at the bedside FIRST."
+      }
+    ]
+  }
+]
