@@ -215,5 +215,875 @@
         "highYieldRule": "Suspect Mirizzi if obstructive jaundice + dilated CHD/intrahepatic ducts + NORMAL distal CBD."
       }
     ]
+  },
+  {
+    "id": "gi-acute-appendicitis",
+    "title": "Acute Appendicitis",
+    "yieldTier": "High Yield",
+    "nbmeWeight": "Gastrointestinal (20–25%)",
+    "organSystem": "Gastrointestinal",
+    "siteOfCare": "ED",
+    "estimatedMinutes": 5,
+    "summary": "Classic migratory RLQ pain, pregnancy/pediatric imaging branching (US → MRI vs. CT), uncomplicated appendectomy, and the 'when NOT to operate immediately' periappendiceal abscess trap.",
+    "ankiTopicTag": "Acute_Appendicitis",
+    "nodes": [
+      {
+        "id": "appy-n1",
+        "stageTitle": "Node 1 · Initial Workup in a Reproductive-Age Adult",
+        "physicianTask": "Diagnosis",
+        "vignette": "A 24-year-old woman presents to the ED with 18 hours of vague periumbilical abdominal pain that migrated to the right lower quadrant 6 hours ago. She has anorexia and one episode of non-bilious emesis. Her last menstrual period was 5 weeks ago.",
+        "vitals": "T 38.0°C · BP 118/74 mmHg · HR 96/min · RR 16/min · SpO2 99% on room air",
+        "exam": "Focal tenderness and voluntary guarding at McBurney's point; positive Rovsing's sign (RLQ pain with LLQ palpation).",
+        "labsOrImaging": "WBC 14.2 × 10⁹/L (82% PMNs). No imaging or pregnancy test yet.",
+        "prompt": "What is the most appropriate immediate step before ordering cross-sectional imaging?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Obtain a urine/serum β-hCG pregnancy test (and pelvic exam/US if indicated) before CT",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Every reproductive-age female with lower abdominal pain MUST get a pregnancy test FIRST to rule out ruptured ectopic pregnancy and prevent fetal radiation exposure from CT.",
+            "whenCorrect": "All reproductive-age females presenting with abdominal/pelvic pain before CT imaging or surgery."
+          },
+          {
+            "id": "b",
+            "label": "Immediate CT abdomen and pelvis with IV contrast",
+            "isCorrect": false,
+            "whyDistractor": "Classic NBME trap! Never send a reproductive-age woman with a missed period (LMP 5 weeks ago) to CT before checking β-hCG.",
+            "whenCorrect": "Non-pregnant adults with suspected acute appendicitis (CT with IV contrast is the gold standard in non-pregnant adults)."
+          },
+          {
+            "id": "c",
+            "label": "Immediate diagnostic laparoscopy without labs or imaging",
+            "isCorrect": false,
+            "whyDistractor": "Unnecessary negative appendectomy risk and misses gynecologic emergencies (ectopic pregnancy, ovarian torsion, tubo-ovarian abscess).",
+            "whenCorrect": "Rarely without imaging today; reserved for unstable patients with diffuse peritonitis."
+          },
+          {
+            "id": "d",
+            "label": "Discharge home with oral ciprofloxacin and follow-up in 48 hours",
+            "isCorrect": false,
+            "whyDistractor": "Dangerous! Untreated appendicitis risks perforation, abscess, and diffuse peritonitis; ectopic pregnancy has not been ruled out.",
+            "whenCorrect": "Never for undiagnosed RLQ pain with leukocytosis and fever."
+          }
+        ],
+        "correctExplanation": "Always check a pregnancy test (β-hCG) first in any reproductive-age female with RLQ pain. It simultaneously screens for ectopic pregnancy and dictates the safe imaging pathway (Ultrasound → MRI without gadolinium if pregnant vs. CT with IV contrast if non-pregnant).",
+        "ankiTrigger": "24-year-old woman with migratory RLQ pain, fever, leukocytosis, and LMP 5 weeks ago — FIRST step before CT",
+        "ankiAnswer": "Urine/serum β-hCG pregnancy test (rules out ectopic pregnancy and guides radiation-free imaging)",
+        "ankiTrapNote": "Never order a CT abdomen/pelvis in a reproductive-age female without checking β-hCG first."
+      },
+      {
+        "id": "appy-n2",
+        "stageTitle": "Node 2 · Imaging Branch: Pregnant Patient",
+        "physicianTask": "Diagnosis",
+        "vignette": "Her urine β-hCG returns positive, and bedside obstetric ultrasound confirms a live 18-week intrauterine pregnancy (ruling out ectopic pregnancy). She continues to have worsening right mid-to-lower abdominal tenderness and leukocytosis.",
+        "vitals": "T 38.2°C · BP 114/70 mmHg · HR 102/min · RR 18/min",
+        "exam": "Tender slightly superior to McBurney's point due to gravid uterus displacing the cecum cephalad.",
+        "labsOrImaging": "WBC 15.6 × 10⁹/L. Live 18-week IUP confirmed.",
+        "prompt": "What is the most appropriate imaging sequence to evaluate for acute appendicitis in this pregnant patient?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Graded-compression RLQ ultrasound first; if non-diagnostic, MRI abdomen/pelvis without gadolinium",
+            "isCorrect": true,
+            "whyDistractor": "Correct! In pregnancy (and children), graded-compression ultrasound is first-line (zero ionizing radiation). If the appendix is not visualized or equivocal, non-contrast MRI is second-line.",
+            "whenCorrect": "Suspected acute appendicitis in pregnant patients or pediatric patients."
+          },
+          {
+            "id": "b",
+            "label": "CT abdomen and pelvis with IV and oral contrast",
+            "isCorrect": false,
+            "whyDistractor": "Avoid ionizing radiation in pregnancy when radiation-free US and non-contrast MRI are available.",
+            "whenCorrect": "Non-pregnant adults, or pregnant patients ONLY if MRI is unavailable and diagnosis remains life-threateningly uncertain."
+          },
+          {
+            "id": "c",
+            "label": "MRI abdomen and pelvis with IV gadolinium contrast",
+            "isCorrect": false,
+            "whyDistractor": "Subtle NBME trap! Gadolinium crosses the placenta and is generally avoided in pregnancy—order MRI WITHOUT gadolinium.",
+            "whenCorrect": "Non-pregnant patients needing contrast-enhanced hepatobiliary or pelvic MRI."
+          },
+          {
+            "id": "d",
+            "label": "Upright abdominal X-ray (KUB)",
+            "isCorrect": false,
+            "whyDistractor": "Exposes fetus to ionizing radiation and has poor sensitivity for appendicitis (fecalith seen in <10%).",
+            "whenCorrect": "Suspected bowel obstruction or pneumoperitoneum in non-pregnant patients."
+          }
+        ],
+        "correctExplanation": "Appendicitis is the most common non-obstetric surgical emergency in pregnancy. Use graded-compression ultrasound first, followed by MRI WITHOUT gadolinium if equivocal. Note that the gravid uterus displaces the appendix superiorly (often toward the right flank/RUQ in the 3rd trimester).",
+        "ankiTrigger": "Imaging algorithm for suspected acute appendicitis in a pregnant patient",
+        "ankiAnswer": "Graded-compression RLQ ultrasound first → MRI WITHOUT gadolinium if equivocal"
+      },
+      {
+        "id": "appy-n3",
+        "stageTitle": "Node 3 · Definitive Management of Uncomplicated Appendicitis",
+        "physicianTask": "Management",
+        "vignette": "Now consider a non-pregnant 28-year-old man whose IV-contrast CT abdomen/pelvis shows a 10 mm dilated, fluid-filled, non-compressible appendix with wall thickening, periappendiceal fat stranding, and an obstructing appendicolith. There is no free air, phlegmon, or abscess.",
+        "vitals": "T 38.1°C · BP 124/76 mmHg · HR 92/min · RR 16/min",
+        "exam": "Localized RLQ tenderness at McBurney's point; no diffuse rigidity.",
+        "labsOrImaging": "CT: 10 mm acute uncomplicated appendicitis with appendicolith; no abscess or perforation.",
+        "prompt": "What is the definitive management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "IV fluids, broad-spectrum perioperative IV antibiotics (covering gram-negatives & anaerobes), and laparoscopic appendectomy",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Prompt laparoscopic appendectomy with perioperative antibiotics (e.g., cefoxitin, or ceftriaxone + metronidazole) is the gold standard, especially when an appendicolith is present (high failure rate with antibiotics-only).",
+            "whenCorrect": "Uncomplicated acute appendicitis—especially with an appendicolith."
+          },
+          {
+            "id": "b",
+            "label": "Oral antibiotics alone and outpatient discharge",
+            "isCorrect": false,
+            "whyDistractor": "An obstructing appendicolith significantly increases the risk of perforation and failure of non-operative antibiotic therapy.",
+            "whenCorrect": "Selected patients WITHOUT an appendicolith who strongly prefer non-operative management (usually started with IV antibiotics first)."
+          },
+          {
+            "id": "c",
+            "label": "Percutaneous CT-guided drainage without surgery",
+            "isCorrect": false,
+            "whyDistractor": "There is no drainable fluid collection/abscess here—percutaneous drainage is only for perforated appendicitis with a well-formed abscess.",
+            "whenCorrect": "Delayed perforated appendicitis with a contained periappendiceal abscess (>3–4 cm)."
+          },
+          {
+            "id": "d",
+            "label": "Emergent right hemicolectomy",
+            "isCorrect": false,
+            "whyDistractor": "Massive over-operation for uncomplicated appendicitis.",
+            "whenCorrect": "Appendiceal adenocarcinoma, or appendiceal neuroendocrine (carcinoid) tumor >2 cm (or invading mesoappendix/base)."
+          }
+        ],
+        "correctExplanation": "IV resuscitation + perioperative gram-negative/anaerobic antibiotics + laparoscopic appendectomy is definitive management for acute uncomplicated appendicitis. Presence of an appendicolith predicts higher perforation and recurrence rates with non-operative therapy.",
+        "ankiTrigger": "CT-confirmed uncomplicated acute appendicitis (10 mm appendix + appendicolith, no abscess)",
+        "ankiAnswer": "IV fluids + broad-spectrum perioperative IV antibiotics + laparoscopic appendectomy"
+      },
+      {
+        "id": "appy-n4",
+        "stageTitle": "Node 4 · 'When NOT to Operate Immediately' — Delayed Periappendiceal Abscess",
+        "physicianTask": "Management",
+        "vignette": "A 52-year-old man presents after 7 days of waxing and waning RLQ pain. He is hemodynamically stable and has a palpable, tender fullness in the RLQ without diffuse peritonitis. CT abdomen/pelvis reveals a perforated appendix walled off into a well-circumscribed 5.5 cm RLQ periappendiceal abscess with surrounding phlegmon.",
+        "vitals": "T 38.3°C · BP 128/78 mmHg · HR 94/min · RR 16/min",
+        "exam": "Localized tender RLQ mass; remainder of abdomen soft and non-tender.",
+        "labsOrImaging": "WBC 16.1 × 10⁹/L · CT: 5.5 cm contained periappendiceal abscess + phlegmon; no free intraperitoneal air.",
+        "prompt": "What is the most appropriate management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "IV broad-spectrum antibiotics, percutaneous CT-guided abscess drainage, and interval appendectomy in 6–8 weeks (plus colonoscopy in patients ≥40)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Operating immediately into a dense 7-day phlegmon/abscess dramatically increases the risk of bowel injury and unintended ileocecectomy/right hemicolectomy. Drain + antibiotics + interval appendectomy is the shelf gold standard!",
+            "whenCorrect": "Hemodynamically stable patient with delayed (>5 days) perforated appendicitis forming a contained abscess/phlegmon."
+          },
+          {
+            "id": "b",
+            "label": "Immediate emergent exploratory laparotomy and appendectomy",
+            "isCorrect": false,
+            "whyDistractor": "Classic 'over-operating' NBME trap! Dissecting an inflamed 7-day phlegmon in a stable patient often tears the cecum/ileum and forces an unnecessary right hemicolectomy.",
+            "whenCorrect": "Free perforation with diffuse peritonitis, hemodynamic instability, or failure to improve after antibiotics + percutaneous drainage."
+          },
+          {
+            "id": "c",
+            "label": "Immediate colonoscopy to biopsy the cecum",
+            "isCorrect": false,
+            "whyDistractor": "Never perform a colonoscopy during acute perforated intra-abdominal inflammation—insufflation worsens perforation!",
+            "whenCorrect": "6–8 weeks AFTER acute inflammation resolves in patients ≥40 years old to rule out an occult cecal/appendiceal neoplasm."
+          },
+          {
+            "id": "d",
+            "label": "Observation without antibiotics or drainage",
+            "isCorrect": false,
+            "whyDistractor": "A 5.5 cm intra-abdominal abscess will not resolve without IV antibiotics and source control drainage.",
+            "whenCorrect": "Never for a 5.5 cm purulent intra-abdominal abscess."
+          }
+        ],
+        "correctExplanation": "In a stable patient with a delayed (>5 days) contained periappendiceal abscess (>3–4 cm) and no diffuse peritonitis, treat non-operatively with IV antibiotics + percutaneous CT-guided drainage, then perform an interval appendectomy in 6–8 weeks. In patients ≥40 years old, also perform a colonoscopy after resolution to exclude an underlying cecal/appendiceal malignancy!",
+        "ankiTrigger": "Hemodynamically stable patient with 7 days of RLQ pain and a contained 5.5 cm periappendiceal abscess/phlegmon on CT (no diffuse peritonitis)",
+        "ankiAnswer": "IV antibiotics + percutaneous CT-guided drainage + interval appendectomy in 6–8 weeks (plus colonoscopy if ≥40 y/o)",
+        "ankiTrapNote": "Do NOT operate immediately on a walled-off periappendiceal abscess/phlegmon in a stable patient."
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Periumbilical visceral pain migrating to McBurney's point (somatic parietal peritoneum irritation) + anorexia, nausea, low-grade fever, and leukocytosis.",
+        "Positive Rovsing's sign (LLQ palpation causes RLQ pain) and focal RLQ rebound/guarding.",
+        "CT abdomen/pelvis with IV contrast: >6 mm dilated non-compressible appendix with wall thickening and fat stranding."
+      ],
+      "atypicalTraps": [
+        "Retrocecal appendix: minimal anterior RLQ tenderness; presents with flank/back pain and positive Psoas sign (pain on right hip extension).",
+        "Pelvic appendix: suprapubic discomfort, dysuria/frequency (sterile pyuria mimicking UTI), diarrhea, and positive Obturator sign (pain on internal rotation of flexed hip).",
+        "Pregnant patient: gravid uterus pushes appendix cephalad into the right mid-abdomen/RUQ—always check β-hCG first and use US → non-contrast MRI.",
+        "Delayed (>5 days) contained abscess/phlegmon in a stable patient: DO NOT rush to OR—give IV antibiotics + percutaneous drainage + interval appendectomy."
+      ]
+    },
+    "bottomLinePearl": "Always check β-hCG first in reproductive-age females (US → non-contrast MRI if pregnant; IV-contrast CT if non-pregnant). Uncomplicated appendicitis gets prompt laparoscopic appendectomy, whereas a stable delayed periappendiceal abscess gets IV antibiotics + percutaneous drainage + interval appendectomy.",
+    "goldStandardTest": "CT Abdomen/Pelvis with IV Contrast (non-pregnant adults) | RLQ US → Non-Contrast MRI (pregnant/pediatric)",
+    "definitiveManagement": "Laparoscopic Appendectomy (uncomplicated) | IV Antibiotics + Percutaneous Drainage + Interval Appendectomy (contained abscess)",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-appy-1",
+        "question": "What artery supplies the appendix, what vessel does it branch from, and what landmark do you follow along the cecum to always locate the base of the appendix?",
+        "answer": "The appendiceal artery (an end-artery running in the mesoappendix) branches from the ILEOCOLIC artery (a branch of the SMA). To find the base of the appendix intraoperatively, follow the convergence of the 3 TAENIAE COLI down to the base of the cecum.",
+        "topicTag": "Appendiceal_Anatomy",
+        "highYieldRule": "Taeniae coli always converge at the base of the appendix."
+      },
+      {
+        "id": "pimp-appy-2",
+        "question": "You open/scope a patient for suspected appendicitis and find a completely normal-appearing appendix. What structure must you inspect next, and what is its 'Rule of 2s'?",
+        "answer": "Run the terminal ileum for 2 feet (60 cm) proximal to the ileocecal valve to look for a MECKEL'S DIVERTICULUM (plus inspect ovaries/tubes in females and check for Crohn's terminal ileitis). Meckel's Rule of 2s: 2% of population, within 2 feet of ileocecal valve, 2 inches long, 2 types of ectopic mucosa (gastric & pancreatic), often presents before age 2 (most common cause of painless lower GI bleed in kids via ectopic gastric acid ulceration).",
+        "topicTag": "Meckels_Diverticulum",
+        "highYieldRule": "Normal appendix in OR → run the distal 2 feet of ileum for Meckel's diverticulum!"
+      }
+    ]
+  },
+  {
+    "id": "gi-strangulated-sbo",
+    "title": "Strangulated Small Bowel Obstruction",
+    "yieldTier": "High Yield",
+    "nbmeWeight": "Gastrointestinal (20–25%)",
+    "organSystem": "Gastrointestinal",
+    "siteOfCare": "ED",
+    "estimatedMinutes": 5,
+    "summary": "Initial resuscitation & NG decompression for adhesive SBO, CT transition-point staging, recognizing strangulation/closed-loop ischemia, and emergent laparotomy with bowel resection.",
+    "ankiTopicTag": "Strangulated_SBO",
+    "nodes": [
+      {
+        "id": "sbo-n1",
+        "stageTitle": "Node 1 · Initial Stabilization of Adhesive SBO",
+        "physicianTask": "Management",
+        "vignette": "A 66-year-old man with a history of an open perforated ulcer repair 10 years ago presents with 24 hours of crampy periumbilical pain, progressive abdominal distension, bilious vomiting, and inability to pass flatus or stool. He is afebrile and hemodynamically stable without peritoneal signs.",
+        "vitals": "T 36.9°C · BP 116/74 mmHg · HR 96/min · RR 18/min · SpO2 98%",
+        "exam": "Midline laparotomy scar; distended, tympanitic abdomen with high-pitched ('tinkling') bowel sounds; mild diffuse tenderness without guarding or rebound; no groin hernias.",
+        "labsOrImaging": "K+ 3.1 mEq/L · Cl− 94 mEq/L · HCO3− 30 mEq/L · Cr 1.4 mg/dL · WBC 10.2 × 10⁹/L · Lactate 1.4 mmol/L. Upright AXR: multiple dilated central small bowel loops (>3 cm) with air-fluid levels and valvulae conniventes.",
+        "prompt": "What is the most appropriate initial management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "NPO, aggressive IV isotonic crystalloid resuscitation with KCl repletion, and nasogastric (NG) tube decompression",
+            "isCorrect": true,
+            "whyDistractor": "Correct! For a hemodynamically stable adhesive SBO WITHOUT signs of strangulation or peritonitis, 'drip and suck' (NPO, IV fluids + electrolyte repletion, NG decompression) resolves ~70–80% of partial/adhesive SBOs.",
+            "whenCorrect": "Hemodynamically stable, uncomplicated adhesive SBO without fever, marked leukocytosis, lactic acidosis, or peritoneal signs."
+          },
+          {
+            "id": "b",
+            "label": "Immediate emergent exploratory laparotomy",
+            "isCorrect": false,
+            "whyDistractor": "Over-operating! Stable adhesive SBO without strangulation signs should be trialed non-operatively first—operating unnecessarily creates more adhesions.",
+            "whenCorrect": "Signs of strangulation/ischemia (fever, tachycardia, worsening constant pain, peritonitis, lactic acidosis), closed-loop obstruction, or failure of non-operative management (>48–72h)."
+          },
+          {
+            "id": "c",
+            "label": "Administer oral polyethylene glycol and IV metoclopramide to stimulate motility",
+            "isCorrect": false,
+            "whyDistractor": "Dangerous! Promotility agents and osmotic laxatives against a mechanical obstruction worsen pain, vomiting, aspiration risk, and risk bowel perforation.",
+            "whenCorrect": "Never in mechanical bowel obstruction (metoclopramide is for gastroparesis; neostigmine is for acute colonic pseudo-obstruction / Ogilvie syndrome)."
+          },
+          {
+            "id": "d",
+            "label": "Urgent colonoscopy for endoscopic decompression",
+            "isCorrect": false,
+            "whyDistractor": "Colonoscopy cannot reach a small bowel obstruction—it is used for sigmoid volvulus or refractory Ogilvie syndrome.",
+            "whenCorrect": "Stable sigmoid volvulus without peritonitis/ischemia (flexible sigmoidoscopy detorsion)."
+          }
+        ],
+        "correctExplanation": "Uncomplicated adhesive SBO is initially managed non-operatively with NPO, IV crystalloid resuscitation (correcting hypokalemic, hypochloremic metabolic alkalosis from vomiting), and NG tube decompression, followed by serial abdominal exams and CT staging.",
+        "ankiTrigger": "Hemodynamically stable patient with prior laparotomy, colicky pain, bilious vomiting, obstipation, and dilated central bowel loops without peritonitis or fever",
+        "ankiAnswer": "NPO + aggressive IV crystalloids (with K+ repletion) + NG tube decompression ('drip and suck')"
+      },
+      {
+        "id": "sbo-n2",
+        "stageTitle": "Node 2 · Cross-Sectional Imaging for Transition Point & Complications",
+        "physicianTask": "Diagnosis",
+        "vignette": "After IV crystalloids and NG tube placement (draining 700 mL of bilious fluid), you need to confirm complete vs. partial obstruction, localize the transition point, and rule out a closed-loop obstruction or bowel ischemia.",
+        "vitals": "T 37.1°C · BP 122/76 mmHg · HR 90/min",
+        "exam": "Mildly less distended; soft with mild diffuse tenderness.",
+        "labsOrImaging": "Initial AXR showed dilated small bowel loops with air-fluid levels.",
+        "prompt": "What is the gold-standard diagnostic imaging study?",
+        "options": [
+          {
+            "id": "a",
+            "label": "CT abdomen and pelvis with IV contrast",
+            "isCorrect": true,
+            "whyDistractor": "Correct! IV-contrast CT is the gold standard for SBO: it identifies the exact transition point, distinguishes adhesions from masses/internal hernias, and detects ischemia (bowel wall hypoenhancement, pneumatosis, mesenteric edema, swirl sign).",
+            "whenCorrect": "All hemodynamically stable SBO patients to determine etiology, transition point, and presence of closed-loop or ischemia."
+          },
+          {
+            "id": "b",
+            "label": "Barium small bowel follow-through",
+            "isCorrect": false,
+            "whyDistractor": "Avoid barium in suspected high-grade/strangulated obstruction—if the bowel perforates, barium causes catastrophic chemical peritonitis! (Water-soluble Gastrografin is used for adhesive SBO challenge, not barium.)",
+            "whenCorrect": "Non-emergent evaluation of chronic partial strictures or mucosal disease when perforation risk is absent."
+          },
+          {
+            "id": "c",
+            "label": "Abdominal ultrasound",
+            "isCorrect": false,
+            "whyDistractor": "Intraluminal bowel gas severely limits ultrasound visualization of deep transition points and mesenteric perfusion.",
+            "whenCorrect": "Pediatric intussusception ('target sign') or biliary/pelvic pathology."
+          },
+          {
+            "id": "d",
+            "label": "Non-contrast CT abdomen/pelvis",
+            "isCorrect": false,
+            "whyDistractor": "Without IV contrast, you lose the ability to evaluate bowel wall enhancement—the single most sensitive CT sign of mesenteric ischemia/strangulation!",
+            "whenCorrect": "Suspected nephrolithiasis (renal colic) or severe contraindication to IV contrast."
+          }
+        ],
+        "correctExplanation": "CT abdomen/pelvis with IV contrast is essential in SBO because it identifies the transition point, detects closed-loop obstructions ('C-shaped' loop or mesenteric swirl), and assesses bowel wall perfusion.",
+        "ankiTrigger": "Gold-standard imaging test in stable small bowel obstruction to detect transition point, closed-loop obstruction, and bowel ischemia",
+        "ankiAnswer": "CT abdomen and pelvis with IV contrast (evaluates bowel wall enhancement)"
+      },
+      {
+        "id": "sbo-n3",
+        "stageTitle": "Node 3 · Clinical Deterioration — Recognizing Strangulation",
+        "physicianTask": "Management",
+        "vignette": "Six hours later, the patient's pain abruptly changes from intermittent cramps to severe, constant abdominal pain. He becomes febrile and tachycardic. Repeat labs show rising leukocytosis and lactic acidosis. CT reveals a closed-loop small bowel obstruction with mesenteric edema, decreased bowel wall enhancement, and focal pneumatosis intestinalis.",
+        "vitals": "T 38.7°C · BP 98/62 mmHg · HR 126/min · RR 24/min",
+        "exam": "Focal involuntary guarding and rebound tenderness in the mid-abdomen; absent bowel sounds.",
+        "labsOrImaging": "WBC 19.8 × 10⁹/L · Lactate 4.4 mmol/L · CT: closed-loop SBO with pneumatosis intestinalis and hypoenhancing bowel wall.",
+        "prompt": "What is the immediate definitive management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Broad-spectrum IV antibiotics and emergent exploratory laparotomy",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Fever, tachycardia, constant severe pain, peritoneal signs, leukocytosis, lactic acidosis, and CT pneumatosis/closed-loop are classic hallmarks of STRANGULATED SBO—an absolute surgical emergency!",
+            "whenCorrect": "Any SBO with clinical or radiographic signs of strangulation, ischemia, closed-loop obstruction, or free perforation."
+          },
+          {
+            "id": "b",
+            "label": "Perform a water-soluble contrast (Gastrografin) challenge and repeat X-ray in 8 hours",
+            "isCorrect": false,
+            "whyDistractor": "Lethal delay! Gastrografin challenges are ONLY for stable, uncomplicated adhesive SBO without any signs of ischemia or closed-loop obstruction.",
+            "whenCorrect": "Stable adhesive SBO without ischemia/strangulation to predict non-operative resolution (contrast reaching colon within 24h predicts resolution)."
+          },
+          {
+            "id": "c",
+            "label": "Continue NG decompression and IV fluids for another 24 hours",
+            "isCorrect": false,
+            "whyDistractor": "Delaying surgery in strangulated bowel leads rapidly to transmural gangrene, perforation, septic shock, and death.",
+            "whenCorrect": "Stable uncomplicated adhesive SBO showing clinical improvement."
+          },
+          {
+            "id": "d",
+            "label": "IV unfractionated heparin infusion alone",
+            "isCorrect": false,
+            "whyDistractor": "Mechanical strangulation (venous outflow obstruction from a twisting band or hernia ring) requires immediate surgical release—heparin cannot untwist a closed loop.",
+            "whenCorrect": "Isolated mesenteric venous thrombosis (MVT) WITHOUT peritoneal signs or bowel infarction."
+          }
+        ],
+        "correctExplanation": "Strangulated SBO is a surgical emergency: start broad-spectrum IV antibiotics covering enteric gram-negatives and anaerobes and go immediately to the OR for exploratory laparotomy before transmural necrosis causes fecal peritonitis.",
+        "ankiTrigger": "SBO patient developing constant severe pain, fever, tachycardia, rebound tenderness, lactate 4.4, and CT showing closed-loop/pneumatosis intestinalis",
+        "ankiAnswer": "Strangulated SBO → Broad-spectrum IV antibiotics + emergent exploratory laparotomy",
+        "ankiTrapNote": "Never trial Gastrografin or continue conservative management once signs of strangulation appear."
+      },
+      {
+        "id": "sbo-n4",
+        "stageTitle": "Node 4 · Intraoperative Assessment of Bowel Viability",
+        "physicianTask": "Management",
+        "vignette": "At exploratory laparotomy, you divide a tight adhesive band trapping a 45 cm loop of distal ileum. After wrapping the bowel in warm saline-soaked laparotomy pads for 10 minutes on 100% FiO2, the segment remains black-purple, flaccid without peristalsis, and has no audible antimesenteric Doppler arterial signal. The patient is hemodynamically stable on minimal pressors.",
+        "vitals": "BP 114/68 mmHg · HR 98/min (intraoperative)",
+        "exam": "45 cm non-viable ischemic ileal segment; remaining proximal and distal small bowel is pink, warm, and actively peristalsing.",
+        "labsOrImaging": "Intraoperative Doppler: absent signal across the 45 cm dusky segment.",
+        "prompt": "What is the most appropriate intraoperative decision?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Resect the non-viable 45 cm ileal segment back to healthy bleeding edges and perform a primary anastomosis",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Clearly necrotic/gangrenous bowel MUST be resected. Because the patient is hemodynamically stable without gross fecal contamination and the remaining margins are healthy, primary anastomosis is safe.",
+            "whenCorrect": "Clearly non-viable bowel segment in a hemodynamically stable patient without severe shock or gross peritonitis."
+          },
+          {
+            "id": "b",
+            "label": "Close the abdomen without resection and observe with IV antibiotics",
+            "isCorrect": false,
+            "whyDistractor": "Leaving frankly necrotic bowel behind guarantees perforation, overwhelming sepsis, and death.",
+            "whenCorrect": "Only if the bowel fully pinks up, regains peristalsis, and has strong mesenteric/Doppler perfusion after releasing the band."
+          },
+          {
+            "id": "c",
+            "label": "Perform a subtotal colectomy",
+            "isCorrect": false,
+            "whyDistractor": "Wrong organ! The ischemia is localized to 45 cm of distal ileum—the colon is unaffected.",
+            "whenCorrect": "Fulminant C. difficile toxic megacolon or pan-colonic ischemia/necrosis."
+          },
+          {
+            "id": "d",
+            "label": "Create a permanent end-jejunostomy",
+            "isCorrect": false,
+            "whyDistractor": "Unnecessary morbidity (high-output short-bowel stoma) when healthy distal ileum and colon are available for primary anastomosis.",
+            "whenCorrect": "Severe hemodynamic instability / high-dose pressors / gross contamination where anastomosis would leak (temporary discontinuity or stoma, not permanent)."
+          }
+        ],
+        "correctExplanation": "After releasing the obstructing band and warming the bowel, assess viability by color, peristalsis, mesenteric pulsations, and Doppler/ICG fluorescence. Resect all clearly non-viable bowel back to briskly bleeding mucosa; in a stable patient, perform a primary anastomosis (or leave in temporary discontinuity for a 24–48h second-look laparotomy if borderline/unstable).",
+        "ankiTrigger": "Intraoperative finding of 45 cm black, aperistaltic ileum with absent Doppler signal after releasing an adhesive band in a stable patient",
+        "ankiAnswer": "Resect necrotic bowel back to healthy bleeding margins + primary anastomosis"
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Colicky periumbilical pain, bilious vomiting (early in proximal SBO; feculent/late in distal SBO), abdominal distension, and obstipation.",
+        "Prior abdominal surgery → Adhesions (#1 cause overall); Virgin abdomen → Incarcerated Hernia or Malignancy.",
+        "AXR: dilated central small bowel loops (>3 cm) with air-fluid levels and valvulae conniventes crossing the entire lumen."
+      ],
+      "atypicalTraps": [
+        "Closed-loop obstruction: bowel obstructed at TWO points—NG output may be minimal and AXR may look deceptively 'gasless' (fluid-filled loop) while rapidly progressing to strangulation!",
+        "Elderly thin female with SBO, NO prior surgery, and pain radiating down the medial thigh to the knee (Howship-Romberg sign) → Incarcerated Obturator Hernia (needs urgent surgery!).",
+        "Elderly patient with SBO + pneumobilia (air in biliary tree) + ectopic calcified stone in RLQ (Rigler's triad) → Gallstone Ileus (obstructing at ileocecal valve)."
+      ]
+    },
+    "bottomLinePearl": "Simple adhesive SBO starts with 'drip and suck' (NPO, IV fluids/K+, NG tube) + IV-contrast CT; ANY sign of strangulation (fever, tachycardia, constant pain, peritonitis, lactic acidosis, closed-loop/pneumatosis) mandates immediate broad-spectrum IV antibiotics and emergent exploratory laparotomy.",
+    "goldStandardTest": "CT Abdomen/Pelvis with IV Contrast (identifies transition point, closed-loop, and bowel wall ischemia)",
+    "definitiveManagement": "Non-operative NPO/IVF/NG ± Gastrografin (uncomplicated) | Emergent Exploratory Laparotomy + Resection (strangulated)",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-sbo-1",
+        "question": "What are the top 3 causes of SBO in adults in the US, and how does the #1 cause change in a patient with a 'virgin abdomen' (no prior surgery)?",
+        "answer": "Overall top 3: (1) Adhesions (~65–75%), (2) Hernias (~10–15%), (3) Neoplasms (~10%). In a 'virgin abdomen' with NO prior abdominal surgery, ALWAYS examine the groin and femoral canals carefully—an incarcerated HERNIA (inguinal, femoral, umbilical, or obturator) or neoplasm jumps to the top of the differential!",
+        "topicTag": "SBO_Etiology_Virgin_Abdomen",
+        "highYieldRule": "Never finish an SBO physical exam without checking the groin/femoral canals for an incarcerated hernia."
+      },
+      {
+        "id": "pimp-sbo-2",
+        "question": "Intraoperatively, what are the 4 bedside criteria used to determine if an ischemic loop of small bowel is viable?",
+        "answer": "1) Return of pink color after warming with saline pads, 2) Active peristalsis (spontaneous or when gently pinched), 3) Visible/palpable mesenteric arterial pulsations (and briskly bleeding cut edges), and 4) Audible antimesenteric Doppler signal (or IV indocyanine green [ICG] / Wood's lamp fluorescein perfusion).",
+        "topicTag": "Intraop_Bowel_Viability",
+        "highYieldRule": "If bowel viability is borderline after revascularization/detorsion, plan a second-look laparotomy in 24–48 hours."
+      }
+    ]
+  },
+  {
+    "id": "gi-acute-diverticulitis",
+    "title": "Acute Diverticulitis",
+    "yieldTier": "High Yield",
+    "nbmeWeight": "Gastrointestinal (20–25%)",
+    "organSystem": "Gastrointestinal",
+    "siteOfCare": "ED",
+    "estimatedMinutes": 5,
+    "summary": "CT-based Hinchey staging, avoiding acute colonoscopy, percutaneous drainage for Hinchey II abscesses, Hartmann's procedure for Hinchey III/IV peritonitis, and mandatory follow-up colonoscopy.",
+    "ankiTopicTag": "Acute_Diverticulitis",
+    "nodes": [
+      {
+        "id": "divert-n1",
+        "stageTitle": "Node 1 · Diagnostic Confirmation & Avoiding the Colonoscopy Trap",
+        "physicianTask": "Diagnosis",
+        "vignette": "A 64-year-old man with chronic constipation presents to the ED with 2 days of constant left lower quadrant abdominal pain, low-grade fever, and nausea. He has no hematochezia and has never had a screening colonoscopy.",
+        "vitals": "T 38.3°C · BP 132/78 mmHg · HR 94/min · RR 18/min",
+        "exam": "Localized LLQ tenderness with mild voluntary guarding; no diffuse rebound or rigidity.",
+        "labsOrImaging": "WBC 15.2 × 10⁹/L · Hgb 13.8 g/dL · Urinalysis normal.",
+        "prompt": "What is the gold-standard diagnostic test to confirm acute diverticulitis and assess for complications?",
+        "options": [
+          {
+            "id": "a",
+            "label": "CT abdomen and pelvis with IV (and oral) contrast",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Contrast-enhanced CT has >95% sensitivity/specificity for acute diverticulitis (colonic wall thickening, pericolonic fat stranding) and stages complications (abscess, fistula, free air — Hinchey classification).",
+            "whenCorrect": "Suspected acute diverticulitis to confirm diagnosis and guide medical vs. percutaneous vs. surgical management."
+          },
+          {
+            "id": "b",
+            "label": "Urgent diagnostic colonoscopy today",
+            "isCorrect": false,
+            "whyDistractor": "Classic NBME trap! NEVER perform a colonoscopy or barium enema during acute diverticulitis—air insufflation through an inflamed, micro-perforated colon wall causes frank perforation!",
+            "whenCorrect": "6–8 weeks AFTER acute diverticulitis resolves to rule out underlying colorectal malignancy."
+          },
+          {
+            "id": "c",
+            "label": "Barium contrast enema",
+            "isCorrect": false,
+            "whyDistractor": "Contraindicated in acute diverticulitis because extravasation of barium through a micro-perforation causes lethal barium peritonitis.",
+            "whenCorrect": "Rarely used acutely; water-soluble enema is used only in selected non-acute stricture/fistula studies."
+          },
+          {
+            "id": "d",
+            "label": "Diagnostic laparoscopy",
+            "isCorrect": false,
+            "whyDistractor": "Unnecessarily invasive before non-invasive CT staging in a hemodynamically stable patient without diffuse peritonitis.",
+            "whenCorrect": "Not first-line for diagnosis of uncomplicated or localized diverticulitis."
+          }
+        ],
+        "correctExplanation": "CT abdomen/pelvis with IV contrast is the gold-standard diagnostic study for acute diverticulitis. It confirms sigmoid wall thickening and fat stranding while staging complications (Hinchey I–IV). Colonoscopy is strictly CONTRAINDICATED during the acute flare.",
+        "ankiTrigger": "64-year-old with constant LLQ pain, fever, and leukocytosis (suspected acute diverticulitis) — diagnostic test of choice",
+        "ankiAnswer": "CT abdomen/pelvis with IV contrast (NEVER acute colonoscopy — perforation risk)",
+        "ankiTrapNote": "Colonoscopy is contraindicated during acute diverticulitis; wait 6–8 weeks after resolution."
+      },
+      {
+        "id": "divert-n2",
+        "stageTitle": "Node 2 · Complicated Diverticulitis (Hinchey II Abscess)",
+        "physicianTask": "Management",
+        "vignette": "CT abdomen/pelvis reveals severe sigmoid diverticulitis with a well-defined 4.5 cm pelvic/pericolic abscess (Hinchey Stage II). There is no free intraperitoneal air or diffuse fluid. The patient remains hemodynamically stable with localized LLQ tenderness.",
+        "vitals": "T 38.4°C · BP 126/74 mmHg · HR 96/min",
+        "exam": "Localized LLQ tenderness; remainder of abdomen soft.",
+        "labsOrImaging": "CT: Sigmoid diverticulitis + 4.5 cm drainable pericolic/pelvic abscess (Hinchey II); no free air.",
+        "prompt": "What is the most appropriate management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Hospital admission, bowel rest, broad-spectrum IV antibiotics, and percutaneous CT-guided abscess drainage",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Diverticular abscesses ≥3–4 cm (Hinchey II) in stable patients are treated with IV broad-spectrum antibiotics (gram-negatives + anaerobes) plus percutaneous CT-guided drainage—converting an emergency into an elective one-stage operation if needed later.",
+            "whenCorrect": "Hemodynamically stable patient with Hinchey II diverticular abscess ≥3–4 cm."
+          },
+          {
+            "id": "b",
+            "label": "Immediate emergent Hartmann's procedure (sigmoid resection + end colostomy)",
+            "isCorrect": false,
+            "whyDistractor": "Over-operating! Draining a contained abscess percutaneously avoids an emergency colostomy in a stable patient without diffuse peritonitis.",
+            "whenCorrect": "Hinchey III (purulent) or Hinchey IV (fecal) diffuse peritonitis, hemodynamic instability, or failure of percutaneous drainage."
+          },
+          {
+            "id": "c",
+            "label": "Discharge home on oral amoxicillin-clavulanate alone",
+            "isCorrect": false,
+            "whyDistractor": "Inadequate for a 4.5 cm complicated abscess—outpatient management is only for mild, uncomplicated diverticulitis (Hinchey 0/Ia) in immunocompetent patients tolerating PO.",
+            "whenCorrect": "Mild uncomplicated diverticulitis (no abscess, fistula, obstruction, or sepsis) in an immunocompetent patient who can tolerate oral intake."
+          },
+          {
+            "id": "d",
+            "label": "IV antibiotics alone without drainage, regardless of abscess size",
+            "isCorrect": false,
+            "whyDistractor": "Abscesses ≥3–4 cm have high failure rates with antibiotics alone and require percutaneous source control.",
+            "whenCorrect": "Small pericolic abscesses (<3 cm) that are not amenable to percutaneous drainage."
+          }
+        ],
+        "correctExplanation": "Remember the abscess size cutoff (~3–4 cm): <3 cm → IV antibiotics alone; ≥3–4 cm in a stable patient → IV antibiotics + percutaneous CT-guided drainage. This avoids an emergent colostomy.",
+        "ankiTrigger": "Stable acute diverticulitis with a 4.5 cm pericolic/pelvic abscess (Hinchey II) and no free air",
+        "ankiAnswer": "IV broad-spectrum antibiotics + percutaneous CT-guided abscess drainage (≥3–4 cm cutoff)"
+      },
+      {
+        "id": "divert-n3",
+        "stageTitle": "Node 3 · Alternate Branch: Hinchey III/IV Perforated Diverticulitis",
+        "physicianTask": "Management",
+        "vignette": "Now consider a 71-year-old woman who arrives in the ED with sudden severe generalized abdominal pain after 3 days of LLQ discomfort. She is hypotensive and febrile. Her abdomen is board-like and rigid throughout. Upright chest X-ray shows free air under both hemidiaphragms.",
+        "vitals": "T 39.1°C · BP 84/50 mmHg · HR 128/min · RR 26/min",
+        "exam": "Diffuse abdominal rigidity, involuntary guarding, and rebound tenderness in all 4 quadrants.",
+        "labsOrImaging": "WBC 22.4 × 10⁹/L · Lactate 4.6 mmol/L · Upright CXR: bilateral pneumoperitoneum.",
+        "prompt": "Along with aggressive IV fluid resuscitation and broad-spectrum IV antibiotics, what is the definitive next step?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Emergent exploratory laparotomy with sigmoid resection and end colostomy (Hartmann's procedure)",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Free perforation with diffuse peritonitis and septic shock (Hinchey III/IV) requires emergent laparotomy, washout, and sigmoid resection—with Hartmann's procedure (end colostomy + rectal stump) being the safest classic operation in an unstable/fecal peritonitis patient.",
+            "whenCorrect": "Hinchey III/IV perforated diverticulitis with diffuse peritonitis or septic shock."
+          },
+          {
+            "id": "b",
+            "label": "Percutaneous drain placement and ICU observation",
+            "isCorrect": false,
+            "whyDistractor": "Fatal delay! Free perforation with diffuse fecal/purulent peritonitis cannot be controlled by a percutaneous drain.",
+            "whenCorrect": "Contained abscess (Hinchey II) WITHOUT diffuse peritonitis."
+          },
+          {
+            "id": "c",
+            "label": "Sigmoid resection with unprotected primary anastomosis (no diverting ostomy)",
+            "isCorrect": false,
+            "whyDistractor": "High risk of catastrophic anastomotic leak in a hypotensive (BP 84/50), septic patient with diffuse peritonitis!",
+            "whenCorrect": "Elective sigmoidectomy for recurrent/complicated diverticulitis after inflammation resolves (or selected hemodynamically stable Hinchey III patients WITH a diverting loop ileostomy)."
+          },
+          {
+            "id": "d",
+            "label": "Repeat CT scan with oral contrast before calling surgery",
+            "isCorrect": false,
+            "whyDistractor": "Wastes critical time—pneumoperitoneum + diffuse board-like peritonitis + septic shock is already an immediate indication for the OR.",
+            "whenCorrect": "Stable patient with unclear diagnosis and no frank peritonitis."
+          }
+        ],
+        "correctExplanation": "Pneumoperitoneum with diffuse peritonitis and hemodynamic instability (Hinchey III/IV) mandates emergent exploratory laparotomy. In an unstable patient with gross contamination, Hartmann's procedure (sigmoid resection, end colostomy, and stapled rectal stump) avoids anastomotic leak.",
+        "ankiTrigger": "Perforated diverticulitis with pneumoperitoneum, diffuse rigid peritonitis, and hypotension (Hinchey III/IV)",
+        "ankiAnswer": "Resuscitation + broad-spectrum IV antibiotics + emergent exploratory laparotomy (Hartmann's procedure: sigmoid resection + end colostomy)"
+      },
+      {
+        "id": "divert-n4",
+        "stageTitle": "Node 4 · Mandatory Post-Recovery Surveillance",
+        "physicianTask": "Management",
+        "vignette": "Returning to our first patient (64-year-old man with Hinchey II abscess): his abscess drains completely, fever and leukocytosis resolve, the percutaneous drain is removed, and he completes his antibiotic course. He is now asymptomatic in clinic 6 weeks later and has never had a colonoscopy.",
+        "vitals": "T 36.7°C · BP 126/76 mmHg · HR 72/min",
+        "exam": "Abdomen soft, non-tender.",
+        "labsOrImaging": "Normal CBC; prior CT showed sigmoid wall thickening and 4.5 cm abscess.",
+        "prompt": "What is the most important next step at this 6-week follow-up visit?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Schedule an outpatient colonoscopy to rule out underlying colorectal adenocarcinoma",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Perforated sigmoid colon cancer can look identical to complicated diverticulitis on CT (~5–10% occult malignancy rate after complicated diverticulitis). Always perform colonoscopy 6–8 weeks after resolution!",
+            "whenCorrect": "6–8 weeks after resolution of complicated diverticulitis (or first-episode diverticulitis in patients without a recent colonoscopy)."
+          },
+          {
+            "id": "b",
+            "label": "Reassure him that the CT scan already ruled out colon cancer",
+            "isCorrect": false,
+            "whyDistractor": "Classic shelf trap! CT wall thickening from diverticulitis can completely mask an underlying obstructing or perforated sigmoid adenocarcinoma.",
+            "whenCorrect": "Never—always verify mucosal integrity with colonoscopy 6–8 weeks post-recovery."
+          },
+          {
+            "id": "c",
+            "label": "Advise him to strictly avoid all nuts, seeds, and popcorn forever",
+            "isCorrect": false,
+            "whyDistractor": "Outdated myth tested on shelves! Large prospective studies proved nuts, seeds, and popcorn do NOT increase diverticulitis risk; a high-fiber diet is actually protective.",
+            "whenCorrect": "Never—encourage a high-fiber diet, regular exercise, and smoking cessation."
+          },
+          {
+            "id": "d",
+            "label": "Order a repeat CT abdomen/pelvis every 6 months",
+            "isCorrect": false,
+            "whyDistractor": "Unnecessary radiation and does not provide mucosal visualization or biopsy capability.",
+            "whenCorrect": "Only if acute recurrent symptoms develop."
+          }
+        ],
+        "correctExplanation": "Always perform a colonoscopy 6–8 weeks after resolution of complicated diverticulitis (or if the patient has not had a recent colonoscopy) to exclude occult colorectal cancer, and discuss elective sigmoid resection for complicated episodes (abscess, fistula, stricture) or immunocompromised patients.",
+        "ankiTrigger": "Mandatory follow-up test 6–8 weeks after resolution of complicated acute diverticulitis",
+        "ankiAnswer": "Outpatient colonoscopy (rules out occult colorectal adenocarcinoma masquerading as diverticulitis)"
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Older adult with constant LLQ pain ('left-sided appendicitis'), low-grade fever, leukocytosis, and change in bowel habits.",
+        "CT abdomen/pelvis with IV contrast: sigmoid wall thickening + pericolonic fat stranding ± abscess/free air.",
+        "Hinchey I (<3 cm abscess) → IV abx; Hinchey II (≥3–4 cm abscess) → IV abx + percutaneous drainage; Hinchey III/IV (peritonitis) → Emergent laparotomy (Hartmann's)."
+      ],
+      "atypicalTraps": [
+        "Pneumaturia (air in urine), fecaluria, and recurrent polymicrobial UTIs in a male → Colovesical fistula from sigmoid diverticulitis (confirm with CT showing air in bladder; treated with elective sigmoid resection + bladder repair).",
+        "Patients of East Asian descent frequently have RIGHT-sided colonic diverticulitis mimicking acute appendicitis!",
+        "Diverticular BLEEDING (painless brisk maroon hematochezia, often from RIGHT-sided diverticula) vs. DiverticulITIS (LLQ pain + fever, usually SIGMOID, rarely bleeds briskly)."
+      ]
+    },
+    "bottomLinePearl": "Diagnose acute diverticulitis with IV-contrast CT (NEVER acute colonoscopy). Treat Hinchey II abscesses ≥3–4 cm with IV antibiotics + percutaneous drainage, Hinchey III/IV peritonitis with emergent Hartmann's laparotomy, and ALWAYS perform colonoscopy 6–8 weeks post-recovery to rule out colon cancer.",
+    "goldStandardTest": "CT Abdomen/Pelvis with IV Contrast (acute) | Colonoscopy (6–8 weeks post-recovery)",
+    "definitiveManagement": "Antibiotics (uncomplicated) | Percutaneous Drainage (abscess ≥3–4 cm) | Emergent Hartmann's Procedure (Hinchey III/IV peritonitis)",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-divert-1",
+        "question": "Are colonic diverticula 'true' or 'false' diverticula, and at what exact anatomical weak point in the colon wall do they herniate?",
+        "answer": "They are FALSE (pulsation) diverticula—only mucosa and submucosa herniate through the muscularis propria (no muscle layer). They form specifically where the VASA RECTA (nutritive blood vessels) penetrate the circular muscle layer alongside the taeniae coli on the mesenteric side.",
+        "topicTag": "False_Diverticula_Vasa_Recta",
+        "highYieldRule": "Colonic diverticula = false diverticula at vasa recta penetration sites (contrast with Meckel's = true diverticulum)."
+      },
+      {
+        "id": "pimp-divert-2",
+        "question": "Recite the 4 stages of the Hinchey Classification for complicated diverticulitis.",
+        "answer": "Stage I: Pericolic abscess/phlegmon confined to mesentery. Stage II: Distant pelvic, retroperitoneal, or intra-abdominal abscess. Stage III: Generalized PURULENT peritonitis (ruptured abscess, no open communication with bowel lumen). Stage IV: Generalized FECAL peritonitis (free perforation communicating with bowel lumen).",
+        "topicTag": "Hinchey_Classification",
+        "highYieldRule": "Hinchey I–II = non-operative/percutaneous drain; Hinchey III–IV = emergent OR."
+      }
+    ]
+  },
+  {
+    "id": "gi-acute-mesenteric-ischemia",
+    "title": "Acute Mesenteric Ischemia",
+    "yieldTier": "High Yield",
+    "nbmeWeight": "Gastrointestinal (20–25%)",
+    "organSystem": "Gastrointestinal",
+    "siteOfCare": "ED",
+    "estimatedMinutes": 5,
+    "summary": "Recognizing 'pain out of proportion to exam' in AFib, immediate resuscitation + heparin + CTA, emergent SMA embolectomy with second-look laparotomy, and differentiating NOMI vs. occlusive ischemia.",
+    "ankiTopicTag": "Acute_Mesenteric_Ischemia",
+    "nodes": [
+      {
+        "id": "ami-n1",
+        "stageTitle": "Node 1 · Early Recognition — 'Pain Out of Proportion to Exam'",
+        "physicianTask": "Management",
+        "vignette": "A 76-year-old man with paroxysmal atrial fibrillation (stopped apixaban 2 weeks ago for a dental procedure) and hypertension arrives in the ED with sudden-onset, excruciating periumbilical abdominal pain that started 3 hours ago, accompanied by one episode of vomiting and watery diarrhea. Despite writhing in 10/10 pain, his abdomen is remarkably soft.",
+        "vitals": "T 36.8°C · BP 138/82 mmHg · HR 116/min (irregularly irregular) · RR 22/min",
+        "exam": "Irregularly irregular pulse; abdomen soft, non-distended, minimal tenderness to deep palpation, no guarding or rebound; stool guaiac weakly positive.",
+        "labsOrImaging": "WBC 17.8 × 10⁹/L · HCO3− 18 mEq/L · Anion gap 17 · Lactate 3.9 mmol/L · Lipase 38 U/L.",
+        "prompt": "What is the most appropriate immediate management bundle?",
+        "options": [
+          {
+            "id": "a",
+            "label": "IV crystalloid resuscitation, IV unfractionated heparin, broad-spectrum IV antibiotics, and emergent CT Angiography (CTA) abdomen/pelvis",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Sudden-onset 'pain out of proportion to physical exam' + AFib + leukocytosis + lactic acidosis = Acute Mesenteric Ischemia (SMA embolism) until proven otherwise! Immediately resuscitate, start IV heparin + antibiotics, and obtain CTA.",
+            "whenCorrect": "Suspected acute mesenteric ischemia without frank peritonitis."
+          },
+          {
+            "id": "b",
+            "label": "Reassure and treat symptomatically for viral gastroenteritis since his abdomen is soft",
+            "isCorrect": false,
+            "whyDistractor": "Lethal NBME trap! In early AMI, ischemia is mucosal/visceral so the abdomen is SOFT. By the time peritoneal signs appear, the bowel has already progressed to transmural gangrene (>60% mortality)!",
+            "whenCorrect": "Young healthy patient with mild cramping, normal lactate, normal WBC, and infectious contacts."
+          },
+          {
+            "id": "c",
+            "label": "Order an upright abdominal X-ray and wait for serial exams to see if guarding develops",
+            "isCorrect": false,
+            "whyDistractor": "Waiting for guarding means waiting for dead bowel! Plain X-rays are normal in early AMI and only show 'thumbprinting' or pneumatosis late.",
+            "whenCorrect": "Never when acute mesenteric ischemia is suspected."
+          },
+          {
+            "id": "d",
+            "label": "Start IV norepinephrine immediately to boost mesenteric perfusion",
+            "isCorrect": false,
+            "whyDistractor": "Vasopressors (especially alpha-agonists) cause splanchnic vasoconstriction and WORSEN mesenteric ischemia—resuscitate with IV crystalloids first!",
+            "whenCorrect": "Refractory distributive/septic shock after adequate volume resuscitation."
+          }
+        ],
+        "correctExplanation": "Never wait for peritoneal signs to diagnose acute mesenteric ischemia! Sudden 'pain out of proportion to exam' in a patient with atrial fibrillation, elevated WBC, and metabolic lactic acidosis requires immediate IV fluids, IV unfractionated heparin (stops clot propagation), broad-spectrum IV antibiotics (prevents bacterial translocation), and emergent CTA.",
+        "ankiTrigger": "76-year-old with atrial fibrillation (off anticoagulation), sudden severe 'pain out of proportion to physical exam', soft abdomen, WBC 17.8, and lactate 3.9",
+        "ankiAnswer": "Acute Mesenteric Ischemia (SMA embolism) → IV fluids + IV heparin + broad-spectrum IV antibiotics + emergent CTA abdomen/pelvis",
+        "ankiTrapNote": "A soft, benign abdominal exam is CLASSIC in early AMI—waiting for guarding means waiting for transmural necrosis."
+      },
+      {
+        "id": "ami-n2",
+        "stageTitle": "Node 2 · Gold-Standard Diagnostic Modality",
+        "physicianTask": "Diagnosis",
+        "vignette": "IV fluids, unfractionated heparin, and piperacillin-tazobactam are infusing. You are ordering emergent imaging to confirm the level of arterial occlusion and evaluate bowel perfusion.",
+        "vitals": "BP 128/76 mmHg · HR 108/min (AFib)",
+        "exam": "Still in severe pain; abdomen soft with mild periumbilical tenderness.",
+        "labsOrImaging": "Pending imaging; repeat lactate 4.2 mmol/L.",
+        "prompt": "Which diagnostic study is the rapid gold standard for diagnosing acute mesenteric ischemia?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Multiphase CT Angiography (CTA) of the abdomen and pelvis",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Multiphase CTA (arterial + venous phases, without oral contrast which obscures vessels) has >95% sensitivity/specificity, rapidly maps SMA/celiac/SMV occlusion, and shows bowel wall ischemia.",
+            "whenCorrect": "First-line diagnostic test of choice for suspected acute mesenteric ischemia."
+          },
+          {
+            "id": "b",
+            "label": "Mesenteric duplex ultrasound",
+            "isCorrect": false,
+            "whyDistractor": "Bowel gas and operator dependence make duplex US unreliable for acute distal SMA embolism—it is used for chronic mesenteric ischemia screening, not acute emergencies.",
+            "whenCorrect": "Outpatient screening for chronic mesenteric ischemia ('intestinal angina')."
+          },
+          {
+            "id": "c",
+            "label": "Non-contrast CT abdomen and pelvis",
+            "isCorrect": false,
+            "whyDistractor": "Cannot visualize arterial filling defects or bowel wall enhancement—completely misses early SMA occlusion.",
+            "whenCorrect": "Renal colic / nephrolithiasis."
+          },
+          {
+            "id": "d",
+            "label": "Flexible sigmoidoscopy",
+            "isCorrect": false,
+            "whyDistractor": "Only visualizes the distal colon (IMA territory), whereas SMA embolism affects the entire small bowel and right/transverse colon.",
+            "whenCorrect": "Suspected chronic/subacute colonic ischemia (ischemic colitis) in a stable patient without peritonitis."
+          }
+        ],
+        "correctExplanation": "Multiphase CT Angiography (CTA) without oral contrast is the rapid diagnostic gold standard for AMI. Conventional catheter angiography is now reserved mainly for suspected non-occlusive mesenteric ischemia (NOMI) or planned endovascular therapy.",
+        "ankiTrigger": "Rapid gold-standard diagnostic test for suspected acute mesenteric ischemia",
+        "ankiAnswer": "Multiphase CT Angiography (CTA) of the abdomen and pelvis (no oral contrast)"
+      },
+      {
+        "id": "ami-n3",
+        "stageTitle": "Node 3 · Definitive Surgical Revascularization & Second-Look Laparotomy",
+        "physicianTask": "Management",
+        "vignette": "CTA demonstrates an abrupt thromboembolic cutoff in the proximal Superior Mesenteric Artery (SMA) ~4 cm from its origin (just distal to the middle colic artery), with hypoenhancing jejunal and ileal loops and early focal pneumatosis. On re-examination, the patient now has focal guarding and a rising lactate of 5.8 mmol/L.",
+        "vitals": "T 37.6°C · BP 102/64 mmHg · HR 122/min",
+        "exam": "New mid-abdominal guarding and tenderness.",
+        "labsOrImaging": "CTA: Acute proximal SMA embolism with hypoenhancing small bowel loops; Lactate 5.8 mmol/L.",
+        "prompt": "What is the definitive management?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Emergent exploratory laparotomy with SMA embolectomy (Fogarty catheter), resection of clearly necrotic bowel, and planned second-look laparotomy in 24–48 hours",
+            "isCorrect": true,
+            "whyDistractor": "Correct! With peritoneal signs/ischemic bowel on CTA, emergent laparotomy is mandatory to (1) restore blood flow FIRST (open SMA Fogarty embolectomy), (2) resect frankly gangrenous bowel, and (3) perform a planned second-look laparotomy in 24–48h to re-evaluate borderline segments and preserve maximal bowel length!",
+            "whenCorrect": "Acute arterial SMA embolism with peritoneal signs or suspected bowel necrosis."
+          },
+          {
+            "id": "b",
+            "label": "Continue IV heparin alone and re-check lactate in 12 hours",
+            "isCorrect": false,
+            "whyDistractor": "Heparin prevents clot extension but CANNOT dissolve an acute mechanical SMA embolus—without revascularization, the entire midgut will infarct.",
+            "whenCorrect": "Acute Mesenteric Venous Thrombosis (MVT) WITHOUT peritoneal signs or bowel necrosis."
+          },
+          {
+            "id": "c",
+            "label": "Resect all dusky-appearing small bowel immediately BEFORE restoring SMA flow",
+            "isCorrect": false,
+            "whyDistractor": "Wrong sequence! Always revascularize FIRST—many dusky loops recover once SMA flow is restored, preventing catastrophic short bowel syndrome!",
+            "whenCorrect": "Never—revascularize before resecting borderline bowel, then re-inspect at a 24–48h second-look laparotomy."
+          },
+          {
+            "id": "d",
+            "label": "Systemic IV alteplase (tPA) thrombolysis",
+            "isCorrect": false,
+            "whyDistractor": "Systemic thrombolysis risks fatal GI/intracranial hemorrhage and cannot address already-necrotic bowel requiring resection.",
+            "whenCorrect": "Acute ischemic stroke or massive PE within thrombolytic window (not AMI with guarding)."
+          }
+        ],
+        "correctExplanation": "In acute SMA embolism with peritoneal signs, perform emergent laparotomy: revascularize FIRST (transverse arteriotomy + Fogarty balloon embolectomy), wait 15–30 minutes to see what pinks up, resect only clearly dead bowel, and schedule a planned second-look laparotomy in 24–48 hours so you don't over-resect and cause short bowel syndrome.",
+        "ankiTrigger": "CTA-confirmed acute SMA embolism with new guarding and rising lactate (5.8)",
+        "ankiAnswer": "Emergent exploratory laparotomy → SMA Fogarty embolectomy FIRST → resect clearly necrotic bowel → planned 24–48h second-look laparotomy"
+      },
+      {
+        "id": "ami-n4",
+        "stageTitle": "Node 4 · Differentiating the 4 Etiologies — NOMI Branch",
+        "physicianTask": "Management",
+        "vignette": "Now compare a different scenario: a 68-year-old man in the cardiac ICU following a massive MI and cardiogenic shock (on high-dose norepinephrine and vasopressin) develops progressive abdominal distension and lactic acidosis (lactate 4.8 mmol/L) without frank peritonitis. Angiography shows a completely PATENT SMA origin with diffuse, severe 'string-of-sausages' mesenteric arterial vasospasm.",
+        "vitals": "BP 92/58 mmHg (on high-dose pressors) · HR 114/min · EF 20%",
+        "exam": "Distended abdomen with diffuse mild tenderness; no rigidity.",
+        "labsOrImaging": "Angiography: Patent main SMA/branches with diffuse severe mesenteric vasospasm (no discrete clot).",
+        "prompt": "What is the primary targeted therapy for this form of mesenteric ischemia (NOMI)?",
+        "options": [
+          {
+            "id": "a",
+            "label": "Optimize cardiac output, minimize/wean vasoconstrictors, and infuse selective intra-arterial papaverine (vasodilator) into the SMA",
+            "isCorrect": true,
+            "whyDistractor": "Correct! Non-Occlusive Mesenteric Ischemia (NOMI) is caused by low-flow shock + intense splanchnic vasospasm—NOT a mechanical clot. Treat the underlying low-flow state, wean alpha-vasopressors, and give selective intra-arterial papaverine (operating only if peritoneal signs/necrosis develop).",
+            "whenCorrect": "Non-occlusive mesenteric ischemia (NOMI) without peritoneal signs."
+          },
+          {
+            "id": "b",
+            "label": "Immediate surgical SMA Fogarty embolectomy",
+            "isCorrect": false,
+            "whyDistractor": "There is NO mechanical embolus to pull out in NOMI—unnecessary laparotomy in cardiogenic shock without peritonitis carries massive mortality.",
+            "whenCorrect": "Acute SMA arterial embolism."
+          },
+          {
+            "id": "c",
+            "label": "Increase norepinephrine dose to push MAP >95 mmHg",
+            "isCorrect": false,
+            "whyDistractor": "Escalating alpha-1 vasoconstrictors directly worsens splanchnic vasospasm and accelerates bowel infarction.",
+            "whenCorrect": "Never for NOMI—focus on volume/inotropic optimization and minimizing alpha-agonists."
+          },
+          {
+            "id": "d",
+            "label": "Lifelong oral warfarin without catheter intervention",
+            "isCorrect": false,
+            "whyDistractor": "Does not reverse acute splanchnic vasospasm in a critically ill ICU patient.",
+            "whenCorrect": "Chronic anticoagulation for AFib or hypercoagulable mesenteric venous thrombosis (MVT) after acute stabilization."
+          }
+        ],
+        "correctExplanation": "Know all 4 AMI mechanisms: (1) SMA Embolism (~50%, AFib, sudden pain) → embolectomy; (2) SMA Thrombosis (~25%, atherosclerosis + prior intestinal angina) → thrombectomy/bypass/stent; (3) NOMI (~20%, ICU shock/vasopressors/digoxin) → treat shock + intra-arterial papaverine; (4) Mesenteric Venous Thrombosis (~5–10%, hypercoagulable/cirrhosis) → systemic anticoagulation alone unless peritonitis develops.",
+        "ankiTrigger": "ICU cardiogenic shock patient on vasopressors with lactic acidosis and diffuse mesenteric vasospasm ('string-of-sausages') on angiography (NOMI, no peritonitis)",
+        "ankiAnswer": "Optimize cardiac output + wean vasopressors + selective intra-arterial papaverine infusion (surgery only if peritonitis develops)"
+      }
+    ],
+    "presentationComparison": {
+      "classicTextbook": [
+        "Sudden-onset excruciating periumbilical 'pain out of proportion to physical exam' in a patient with atrial fibrillation (SMA embolism).",
+        "Early soft abdomen + leukocytosis + elevated anion gap metabolic lactic acidosis.",
+        "Multiphase CTA confirms proximal SMA cutoff → emergent laparotomy + Fogarty embolectomy + 24–48h second-look."
+      ],
+      "atypicalTraps": [
+        "Chronic Mesenteric Ischemia ('Intestinal Angina'): postprandial pain 30–60 min after eating + 'food fear' + severe weight loss in an atherosclerotic smoker → treat electively with endovascular stenting or surgical bypass.",
+        "Ischemic Colitis (NOT acute SMA ischemia!): elderly patient with mild LLQ crampy pain + bloody diarrhea affecting colonic watershed areas (Splenic Flexure / Griffith's point & Rectosigmoid / Sudeck's point) → almost always managed CONSERVATIVELY (IV fluids, bowel rest, antibiotics) unless peritonitis/gangrene develops!",
+        "Mesenteric Venous Thrombosis (MVT): subacute pain over days in a young patient with Factor V Leiden / OCPs / cirrhosis → treat with systemic IV heparin alone unless peritonitis develops."
+      ]
+    },
+    "bottomLinePearl": "In AFib with sudden 'pain out of proportion to exam' and lactic acidosis, NEVER wait for guarding—start IV fluids, IV heparin, and antibiotics, obtain emergent CTA, and proceed to laparotomy for SMA embolectomy FIRST followed by a 24–48h second-look laparotomy.",
+    "goldStandardTest": "Multiphase CT Angiography (CTA) Abdomen/Pelvis (no oral contrast)",
+    "definitiveManagement": "SMA Embolism: Embolectomy + Second-Look | NOMI: Intra-Arterial Papaverine | MVT: Systemic Anticoagulation",
+    "orPimpingPearls": [
+      {
+        "id": "pimp-ami-1",
+        "question": "Name the two classic colonic 'watershed zones' most vulnerable to ischemic colitis, their eponyms, and the collateral artery connecting the SMA and IMA.",
+        "answer": "1) Splenic flexure = GRIFFITH'S POINT (watershed between SMA middle colic and IMA left colic arteries). 2) Rectosigmoid junction = SUDECK'S POINT (watershed between IMA sigmoid branches and superior rectal artery). The collateral arcade running along the mesenteric border of the colon is the MARGINAL ARTERY OF DRUMMOND (and central Arc of Riolan).",
+        "topicTag": "Colonic_Watershed_Zones",
+        "highYieldRule": "Griffith's point = Splenic flexure; Sudeck's point = Rectosigmoid junction."
+      },
+      {
+        "id": "pimp-ami-2",
+        "question": "Why does an SMA embolus typically spare the proximal jejunum and transverse colon while infarcted distal small bowel occurs, and why do surgeons mandate a 'second-look laparotomy'?",
+        "answer": "Most SMA emboli lodge 3–10 cm distal to the SMA origin—just DISTAL to the take-off of the middle colic artery—sparing the proximal jejunum and proximal transverse colon (unlike proximal SMA thrombosis at the ostium, which infarcts the entire midgut!). A planned 24–48h second-look laparotomy lets marginally ischemic bowel either recover or declare frank necrosis so you avoid over-resection and short bowel syndrome.",
+        "topicTag": "SMA_Embolism_Second_Look",
+        "highYieldRule": "Always revascularize FIRST, resect only clearly dead bowel, and re-check borderline bowel at 24–48h."
+      }
+    ]
   }
 ]
