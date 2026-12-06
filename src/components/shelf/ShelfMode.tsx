@@ -70,7 +70,7 @@ export default function ShelfMode({
   // Active case state
   const [activeCaseId, setActiveCaseId] = useState<string | null>(null);
   const [nodeIndex, setNodeIndex] = useState<number>(0);
-  const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
+  const [answersByNodeId, setAnswersByNodeId] = useState<Record<string, string>>({});
   const [showSummary, setShowSummary] = useState<boolean>(false);
   const [revealedPimpingIds, setRevealedPimpingIds] = useState<Record<string, boolean>>({});
   const [secondsLeft, setSecondsLeft] = useState<number>(90);
@@ -81,6 +81,7 @@ export default function ShelfMode({
   );
 
   const activeNode = activeCase && !showSummary ? activeCase.nodes[nodeIndex] ?? null : null;
+  const selectedOptionId = activeNode ? (answersByNodeId[activeNode.id] ?? null) : null;
 
   // Compute error pattern counts across all persisted missed nodes
   const errorCounts = useMemo(() => {
@@ -120,7 +121,7 @@ export default function ShelfMode({
   const startCase = useCallback((caseId: string) => {
     setActiveCaseId(caseId);
     setNodeIndex(0);
-    setSelectedOptionId(null);
+    setAnswersByNodeId({});
     setShowSummary(false);
     setRevealedPimpingIds({});
     setSecondsLeft(90);
@@ -145,7 +146,7 @@ export default function ShelfMode({
   const handleSelectOption = useCallback(
     (optionId: string) => {
       if (!activeCase || !activeNode || selectedOptionId !== null) return;
-      setSelectedOptionId(optionId);
+      setAnswersByNodeId((prev) => ({ ...prev, [activeNode.id]: optionId }));
       const chosen = activeNode.options.find((o) => o.id === optionId);
       if (chosen && !chosen.isCorrect) {
         onRecordMissedNode(activeCase.id, activeNode.id, optionId);
@@ -157,14 +158,29 @@ export default function ShelfMode({
   const handleAdvance = useCallback(() => {
     if (!activeCase || selectedOptionId === null) return;
     if (nodeIndex + 1 < activeCase.nodes.length) {
-      setNodeIndex((prev) => prev + 1);
-      setSelectedOptionId(null);
-      setSecondsLeft(90);
+      const nextIdx = nodeIndex + 1;
+      const nextNode = activeCase.nodes[nextIdx];
+      setNodeIndex(nextIdx);
+      if (nextNode && !answersByNodeId[nextNode.id]) {
+        setSecondsLeft(90);
+      }
     } else {
       setShowSummary(true);
       onMarkCaseCompleted(activeCase.id);
     }
-  }, [activeCase, nodeIndex, selectedOptionId, onMarkCaseCompleted]);
+  }, [activeCase, nodeIndex, selectedOptionId, answersByNodeId, onMarkCaseCompleted]);
+
+  const handleGoBack = useCallback(() => {
+    if (!activeCase) return;
+    if (showSummary) {
+      setShowSummary(false);
+      setNodeIndex(activeCase.nodes.length - 1);
+      return;
+    }
+    if (nodeIndex > 0) {
+      setNodeIndex((prev) => prev - 1);
+    }
+  }, [activeCase, showSummary, nodeIndex]);
 
   const toggleAllPimpingPearls = useCallback(() => {
     if (!activeCase) return;
@@ -306,21 +322,32 @@ export default function ShelfMode({
           </div>
         </div>
 
-        {/* Progress Steps */}
+        {/* Progress Steps (clickable for already-answered nodes) */}
         <div className="flex items-center gap-2">
           {activeCase.nodes.map((node, idx) => {
-            const isPast = showSummary || idx < nodeIndex;
+            const isAnswered = Boolean(answersByNodeId[node.id]);
             const isCurrent = !showSummary && idx === nodeIndex;
+            const canJump = isAnswered || idx <= nodeIndex || showSummary;
             const wasMissed = Boolean(state.missedNodes[makeMissedNodeKey(activeCase.id, node.id)]);
             return (
-              <div
+              <button
                 key={node.id}
-                className={`h-2 flex-1 rounded-full transition-all ${
+                type="button"
+                disabled={!canJump}
+                title={canJump ? `Jump to Node ${idx + 1}: ${node.stageTitle}` : undefined}
+                onClick={() => {
+                  if (!canJump) return;
+                  setShowSummary(false);
+                  setNodeIndex(idx);
+                }}
+                className={`h-2.5 flex-1 rounded-full transition-all ${
+                  canJump ? 'cursor-pointer hover:brightness-125' : 'cursor-default'
+                } ${
                   isCurrent
                     ? 'bg-cyan-400'
-                    : isPast
+                    : isAnswered
                       ? wasMissed
-                        ? 'bg-rose-500/70'
+                        ? 'bg-rose-500/75'
                         : 'bg-emerald-500/80'
                       : 'bg-slate-800'
                 }`}
@@ -334,9 +361,21 @@ export default function ShelfMode({
           <div className="space-y-5">
             <div className="rounded-2xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg shadow-black/20">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
-                  {activeNode.stageTitle} ({nodeIndex + 1} of {activeCase.nodes.length})
-                </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  {nodeIndex > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleGoBack}
+                      className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-950 px-2.5 py-1 text-xs font-semibold text-slate-300 transition hover:border-cyan-400/60 hover:text-white"
+                    >
+                      <ArrowLeft className="h-3.5 w-3.5" />
+                      <span>Previous Node</span>
+                    </button>
+                  )}
+                  <span className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
+                    {activeNode.stageTitle} ({nodeIndex + 1} of {activeCase.nodes.length})
+                  </span>
+                </div>
                 <span className="rounded-full bg-indigo-500/15 px-2.5 py-0.5 text-xs font-semibold text-indigo-300 ring-1 ring-indigo-500/40">
                   Physician Task: {activeNode.physicianTask}
                 </span>
@@ -461,18 +500,30 @@ export default function ShelfMode({
                         {activeNode.correctExplanation}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={handleAdvance}
-                      className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
-                    >
-                      <span>
-                        {nodeIndex + 1 < activeCase.nodes.length
-                          ? 'Next Decision Node'
-                          : 'View Case Takeaways'}
-                      </span>
-                      <ArrowRight className="h-4 w-4" />
-                    </button>
+                    <div className="flex shrink-0 flex-wrap items-center gap-2">
+                      {nodeIndex > 0 && (
+                        <button
+                          type="button"
+                          onClick={handleGoBack}
+                          className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2 text-sm font-semibold text-slate-200 transition hover:border-slate-500 hover:text-white"
+                        >
+                          <ArrowLeft className="h-4 w-4" />
+                          <span>Previous Node</span>
+                        </button>
+                      )}
+                      <button
+                        type="button"
+                        onClick={handleAdvance}
+                        className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-500 px-4 py-2 text-sm font-bold text-slate-950 transition hover:bg-cyan-400"
+                      >
+                        <span>
+                          {nodeIndex + 1 < activeCase.nodes.length
+                            ? 'Next Decision Node'
+                            : 'View Case Takeaways'}
+                        </span>
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    </div>
                   </div>
 
                   {/* 1-Click Error Tagging on Missed Nodes */}
@@ -675,14 +726,24 @@ export default function ShelfMode({
 
             {/* Bottom Actions */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => startCase(activeCase.id)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500"
-              >
-                <RotateCcw className="h-4 w-4" />
-                Replay Case
-              </button>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleGoBack}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-cyan-400/60 hover:text-white"
+                >
+                  <ArrowLeft className="h-4 w-4" />
+                  Review Previous Nodes
+                </button>
+                <button
+                  type="button"
+                  onClick={() => startCase(activeCase.id)}
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-200 transition hover:border-slate-500"
+                >
+                  <RotateCcw className="h-4 w-4" />
+                  Replay Case
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setActiveCaseId(null)}
