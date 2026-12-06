@@ -24,6 +24,7 @@ import { QuickSearchModal } from './components/search/QuickSearchModal';
 
 const ShelfMode = lazy(() => import('./components/shelf/ShelfMode'));
 const OrPrepMode = lazy(() => import('./components/or/OrPrepMode'));
+const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
 
 function ModeLoadingFallback() {
@@ -125,6 +126,9 @@ export default function App() {
   // Compute clean TopHeader breadcrumbs from current route
   const breadcrumbs = useMemo<BreadcrumbCrumb[]>(() => {
     const path = location.pathname;
+    if (path.startsWith('/sicu')) {
+      return [{ label: 'SICU Cheatsheet' }];
+    }
     if (path.startsWith('/analytics')) {
       return [{ label: 'NBME Analytics' }];
     }
@@ -158,7 +162,9 @@ export default function App() {
   }, [location.pathname]);
 
   const isShelfRoute =
-    !location.pathname.startsWith('/or') && !location.pathname.startsWith('/analytics');
+    !location.pathname.startsWith('/or') &&
+    !location.pathname.startsWith('/sicu') &&
+    !location.pathname.startsWith('/analytics');
 
   const directPath = `${location.pathname}${location.search}`;
 
@@ -377,6 +383,7 @@ export default function App() {
               <Route path="/case/:caseId" element={shelfElement} />
               <Route path="/or" element={orElement} />
               <Route path="/or/:procedureId" element={orElement} />
+              <Route path="/sicu" element={<SicuMode />} />
               <Route path="/analytics" element={analyticsElement} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

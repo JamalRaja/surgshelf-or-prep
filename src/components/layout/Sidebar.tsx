@@ -5,6 +5,7 @@ import {
   CloudOff,
   Download,
   ExternalLink,
+  HeartPulse,
   Moon,
   PanelLeftClose,
   Scissors,
@@ -54,8 +55,9 @@ function SidebarContent({
 }) {
   const location = useLocation();
   const isOr = location.pathname.startsWith('/or');
+  const isSicu = location.pathname.startsWith('/sicu');
   const isAnalytics = location.pathname.startsWith('/analytics');
-  const isShelf = !isOr && !isAnalytics;
+  const isShelf = !isOr && !isSicu && !isAnalytics;
 
   const navItems = [
     {
@@ -70,6 +72,13 @@ function SidebarContent({
       label: 'Pre-Scrub OR',
       icon: Scissors,
       active: isOr,
+      badge: null as number | null,
+    },
+    {
+      to: '/sicu',
+      label: 'SICU Cheatsheet',
+      icon: HeartPulse,
+      active: isSicu,
       badge: null as number | null,
     },
     {

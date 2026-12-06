@@ -1,6 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, CornerDownLeft, Crosshair, Scissors, Search, X } from 'lucide-react';
+import {
+  Activity,
+  BookOpen,
+  Calculator,
+  CornerDownLeft,
+  Crosshair,
+  FileText,
+  Pill,
+  Scissors,
+  Search,
+  X,
+} from 'lucide-react';
 import type { OrProcedure, ShelfCase } from '../../types/clinical';
+import {
+  SICU_ABBREVIATIONS,
+  SICU_CALCULATORS_META,
+  SICU_MEDICATIONS,
+} from '../../data/sicu';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -14,7 +30,14 @@ interface QuickSearchModalProps {
   onNavigate: (to: string) => void;
 }
 
-type SearchResultKind = 'case' | 'procedure' | 'hotspot';
+type SearchResultKind =
+  | 'case'
+  | 'procedure'
+  | 'hotspot'
+  | 'sicu-abbrev'
+  | 'sicu-med'
+  | 'sicu-protocol'
+  | 'sicu-calc';
 
 interface SearchItem {
   id: string;
@@ -104,13 +127,111 @@ export function QuickSearchModal({
       }
     }
 
+    // SICU Abbreviations & Lines
+    for (const ab of SICU_ABBREVIATIONS) {
+      items.push({
+        id: `sicu-abbrev-${ab.id}`,
+        kind: 'sicu-abbrev',
+        title: `${ab.term} — ${ab.expansion}`,
+        subtitle: `SICU · ${ab.category}`,
+        badge: 'SICU',
+        searchPrimary: `${ab.term} ${ab.expansion} ${(ab.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${ab.category} ${ab.pearl}`.toLowerCase(),
+        targetPath: `/sicu?tab=abbrevs&item=${encodeURIComponent(ab.id)}`,
+      });
+    }
+
+    // SICU Medications (bidirectional Brand <-> Generic + aliases)
+    for (const med of SICU_MEDICATIONS) {
+      items.push({
+        id: `sicu-med-${med.id}`,
+        kind: 'sicu-med',
+        title: `${med.brand} (${med.generic})`,
+        subtitle: `SICU Meds · ${med.medClass}`,
+        badge: 'MED',
+        searchPrimary: `${med.brand} ${med.generic} ${(med.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${med.medClass} ${med.pearl}`.toLowerCase(),
+        targetPath: `/sicu?tab=meds&item=${encodeURIComponent(med.id)}`,
+      });
+    }
+
+    // SICU Protocols & BIG 1/2/3 Criteria
+    const protocolItems: SearchItem[] = [
+      {
+        id: 'sicu-proto-big',
+        kind: 'sicu-protocol',
+        title: 'Brain Injury Guidelines (BIG 1, BIG 2, BIG 3)',
+        subtitle: 'SICU Protocols · Traumatic ICH triage (SDH / EDH / IPH / SAH / IVH)',
+        badge: 'PROTOCOL',
+        searchPrimary: 'big 1 big 2 big 3 big1 big2 big3 brain injury guidelines ich tbi',
+        searchSecondary:
+          'sdh edh iph sah ivh skull fracture anticoagulation neurosurgery consult repeat head ct keppra seizure prophylaxis',
+        targetPath: '/sicu?tab=protocols&item=big-matrix',
+      },
+      {
+        id: 'sicu-proto-fasthug',
+        kind: 'sicu-protocol',
+        title: 'FAST HUG BID — Daily ICU Rounding Checklist',
+        subtitle: 'SICU Protocols · Feeding, Analgesia, Sedation, VTE, HOB, Ulcer, Glycemic, Lines',
+        badge: 'PROTOCOL',
+        searchPrimary: 'fast hug bid fasthug icu rounding checklist',
+        searchSecondary:
+          'feeding analgesia sedation thromboembolic vte head of bed hob stress ulcer glycemic spontaneous breathing trial sbt bowel indwelling foley central line de-escalate',
+        targetPath: '/sicu?tab=protocols&item=proto-fasthug',
+      },
+      {
+        id: 'sicu-proto-ardsnet',
+        kind: 'sicu-protocol',
+        title: 'ARDSNet Lung-Protective Ventilation Rules',
+        subtitle: 'SICU Protocols · TV 6 mL/kg IBW, Pplat <= 30, SpO2 88-95%',
+        badge: 'PROTOCOL',
+        searchPrimary: 'ardsnet ards lung protective ventilation pplat peep',
+        searchSecondary:
+          'tidal volume 6 ml/kg ibw plateau pressure driving pressure permissive hypercapnia prone positioning',
+        targetPath: '/sicu?tab=protocols&item=proto-ardsnet',
+      },
+      {
+        id: 'sicu-proto-atls',
+        kind: 'sicu-protocol',
+        title: 'ATLS Hemorrhagic Shock Classes (I–IV)',
+        subtitle: 'SICU Protocols · Blood loss %, HR, BP, pulse pressure, UOP, MTP',
+        badge: 'PROTOCOL',
+        searchPrimary: 'atls hemorrhagic shock classes class 1 class 2 class 3 class 4',
+        searchSecondary:
+          'blood loss heart rate blood pressure pulse pressure urine output massive transfusion protocol mtp 1:1:1',
+        targetPath: '/sicu?tab=protocols&item=proto-atls',
+      },
+    ];
+    items.push(...protocolItems);
+
+    // SICU Bedside Calculators
+    for (const calc of SICU_CALCULATORS_META) {
+      items.push({
+        id: `sicu-${calc.id}`,
+        kind: 'sicu-calc',
+        title: calc.title,
+        subtitle: `SICU Calculator · ${calc.subtitle}`,
+        badge: 'CALC',
+        searchPrimary: `${calc.title} ${calc.keywords}`.toLowerCase(),
+        searchSecondary: calc.subtitle.toLowerCase(),
+        targetPath: `/sicu?tab=calculators&item=${encodeURIComponent(calc.id)}`,
+      });
+    }
+
     return items;
   }, [cases, procedures]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
-      return allItems.filter((item) => item.kind !== 'hotspot').slice(0, 12);
+      return allItems
+        .filter(
+          (item) =>
+            item.kind === 'case' ||
+            item.kind === 'procedure' ||
+            item.kind === 'sicu-protocol'
+        )
+        .slice(0, 14);
     }
 
     const tokens = q.split(/\s+/).filter(Boolean);
@@ -128,7 +249,16 @@ export function QuickSearchModal({
         if (item.searchPrimary.includes(tok)) score += 20;
         else score += 5;
       }
-      if (item.kind === 'hotspot' && item.searchPrimary.includes(q)) score += 25;
+      if (
+        (item.kind === 'hotspot' ||
+          item.kind === 'sicu-med' ||
+          item.kind === 'sicu-abbrev' ||
+          item.kind === 'sicu-protocol' ||
+          item.kind === 'sicu-calc') &&
+        item.searchPrimary.includes(q)
+      ) {
+        score += 25;
+      }
 
       scored.push({ item, score });
     }
@@ -197,8 +327,8 @@ export function QuickSearchModal({
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder='Search cases, OR procedures, or anatomy (e.g. "Calot", "Hesselbach", "RLN")...'
-          aria-label="Quick search cases, procedures, and anatomical hotspots"
+          placeholder='Search cases, OR anatomy, or SICU (e.g. "Levophed", "Cordis", "BIG 2", "Parkland")...'
+          aria-label="Quick search cases, procedures, anatomical hotspots, and SICU cheatsheet"
           className="w-full bg-transparent text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none dark:text-[#F4F4F5] dark:placeholder-[#52525B]"
         />
         <button
@@ -223,8 +353,9 @@ export function QuickSearchModal({
               No matches for &ldquo;{query}&rdquo;
             </p>
             <p className="mt-1 max-w-xs text-xs text-[#52525B] dark:text-[#A1A1AA]">
-              Try searching by procedure, organ system, or anatomical landmark such as
-              &ldquo;Calot&rdquo;, &ldquo;Hesselbach&rdquo;, or &ldquo;RLN&rdquo;.
+              Try searching by procedure, anatomy, or SICU reference such as &ldquo;Calot&rdquo;,
+              &ldquo;Levophed&rdquo;, &ldquo;Cordis&rdquo;, &ldquo;BIG 2&rdquo;, or
+              &ldquo;Parkland&rdquo;.
             </p>
             <button
               type="button"
@@ -269,8 +400,16 @@ export function QuickSearchModal({
                         <BookOpen strokeWidth={1.5} className="h-3.5 w-3.5" />
                       ) : item.kind === 'procedure' ? (
                         <Scissors strokeWidth={1.5} className="h-3.5 w-3.5" />
-                      ) : (
+                      ) : item.kind === 'hotspot' ? (
                         <Crosshair strokeWidth={1.5} className="h-3.5 w-3.5" />
+                      ) : item.kind === 'sicu-med' ? (
+                        <Pill strokeWidth={1.5} className="h-3.5 w-3.5" />
+                      ) : item.kind === 'sicu-protocol' ? (
+                        <FileText strokeWidth={1.5} className="h-3.5 w-3.5" />
+                      ) : item.kind === 'sicu-calc' ? (
+                        <Calculator strokeWidth={1.5} className="h-3.5 w-3.5" />
+                      ) : (
+                        <Activity strokeWidth={1.5} className="h-3.5 w-3.5" />
                       )}
                     </span>
 
