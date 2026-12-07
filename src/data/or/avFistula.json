@@ -14,22 +14,22 @@
     "aspectFit": "meet",
     "compass": { "top": "LAT", "bottom": "MED", "left": "DIST", "right": "PROX" },
     "hotspots": [
-      { "id": "cephalic-vein-wrist", "side": "left", "targetX": 370, "targetY": 288, "spotlightRadius": 34 },
-      { "id": "radial-artery", "side": "left", "targetX": 456, "targetY": 318, "spotlightRadius": 34, "isRisk": true },
-      { "id": "sbrn", "side": "left", "targetX": 340, "targetY": 270, "spotlightRadius": 32, "isRisk": true },
-      { "id": "anastomosis-thrill", "side": "left", "targetX": 438, "targetY": 302, "spotlightRadius": 38 },
-      { "id": "brachial-artery", "side": "right", "targetX": 512, "targetY": 316, "spotlightRadius": 36, "isRisk": true },
-      { "id": "cephalic-vein-arm", "side": "right", "targetX": 475, "targetY": 288, "spotlightRadius": 36 },
-      { "id": "basilic-vein", "side": "right", "targetX": 516, "targetY": 334, "spotlightRadius": 34 },
-      { "id": "median-nerve", "side": "right", "targetX": 528, "targetY": 304, "spotlightRadius": 32, "isRisk": true }
+      { "id": "sbrn", "side": "left", "targetX": 342, "targetY": 200, "preferredY": 168, "spotlightRadius": 32, "isRisk": true },
+      { "id": "cephalic-vein-wrist", "side": "left", "targetX": 392, "targetY": 232, "preferredY": 220, "spotlightRadius": 34 },
+      { "id": "anastomosis-thrill", "side": "left", "targetX": 464, "targetY": 268, "preferredY": 274, "spotlightRadius": 36 },
+      { "id": "radial-artery", "side": "left", "targetX": 482, "targetY": 280, "preferredY": 328, "spotlightRadius": 32, "isRisk": true },
+      { "id": "cephalic-vein-arm", "side": "right", "targetX": 494, "targetY": 262, "preferredY": 196, "spotlightRadius": 34 },
+      { "id": "median-nerve", "side": "right", "targetX": 532, "targetY": 270, "preferredY": 246, "spotlightRadius": 30, "isRisk": true },
+      { "id": "brachial-artery", "side": "right", "targetX": 548, "targetY": 278, "preferredY": 296, "spotlightRadius": 34, "isRisk": true },
+      { "id": "basilic-vein", "side": "right", "targetX": 544, "targetY": 296, "preferredY": 346, "spotlightRadius": 34 }
     ],
     "overlays": [
       {
         "id": "safe-puncture-zone",
         "label": "Safe Puncture Zone",
-        "d": "M 412 284 C 424 274 456 274 468 286 C 474 298 462 326 440 326 C 418 326 406 300 412 284 Z",
-        "badgeX": 442,
-        "badgeY": 244,
+        "d": "M 458 264 C 466 248 502 248 510 266 C 514 280 502 300 482 300 C 460 300 452 282 458 264 Z",
+        "badgeX": 484,
+        "badgeY": 224,
         "tone": "teal",
         "defaultVisible": true
       }
