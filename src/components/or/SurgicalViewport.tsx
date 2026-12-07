@@ -25,6 +25,9 @@ import { AvFistulaSvg } from './AvFistulaSvg';
 const SketchfabAnatomyViewer = lazy(() =>
   import('./SketchfabAnatomyViewer').then((m) => ({ default: m.SketchfabAnatomyViewer }))
 );
+const OpVideoPlayer = lazy(() =>
+  import('./OpVideoPlayer').then((m) => ({ default: m.OpVideoPlayer }))
+);
 
 interface SurgicalViewportProps {
   procedure: OrProcedure;
@@ -120,7 +123,7 @@ export function SurgicalViewport({
           role="tablist"
           aria-label="Surgical Viewport Mode"
           data-testid="viewport-mode-switcher"
-          className="inline-flex items-center rounded-md border border-[#E4E4E7] bg-[#FAFAFA] p-0.5 dark:border-[#27272A] dark:bg-[#09090B]"
+          className="inline-flex max-w-full items-center overflow-x-auto rounded-md border border-[#E4E4E7] bg-[#FAFAFA] p-0.5 dark:border-[#27272A] dark:bg-[#09090B]"
         >
           {availableModes.map((m) => {
             const Icon = m.icon;
@@ -134,7 +137,7 @@ export function SurgicalViewport({
                 data-testid={`viewport-tab-${m.id}`}
                 onClick={() => setMode(m.id)}
                 className={cn(
-                  'inline-flex h-7 items-center gap-1.5 rounded-[5px] px-2.5 text-xs font-medium transition-colors duration-150',
+                  'inline-flex h-7 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-[5px] px-2.5 text-xs font-medium transition-colors duration-150',
                   active
                     ? 'bg-[#FFFFFF] text-[#18181B] shadow-[0_0_0_1px_#E4E4E7] dark:bg-[#18181B] dark:text-[#F4F4F5] dark:shadow-[0_0_0_1px_#27272A]'
                     : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
@@ -262,16 +265,20 @@ export function SurgicalViewport({
               onSwitchMode={setMode}
             />
           </Suspense>
-        ) : mode === 'video' && procedure.media?.opVideo ? (
-          <div className="flex aspect-[16/10] flex-col items-center justify-center rounded-lg border border-[#27272A] bg-[#09090B] p-6 text-center">
-            <PlayCircle strokeWidth={1.5} className="h-7 w-7 text-[#14B8A6]" />
-            <div className="mt-2.5 text-sm font-semibold text-[#F4F4F5]">
-              {procedure.media.opVideo.title}
-            </div>
-            <div className="mt-1 font-mono text-[11px] text-[#A1A1AA]">
-              {procedure.media.opVideo.source} · {procedure.media.opVideo.chapters.length} chapters
-            </div>
-          </div>
+        ) : mode === 'video' && procedure.media?.opVideo?.youtubeId ? (
+          <Suspense
+            fallback={
+              <div className="flex aspect-video items-center justify-center rounded-lg border border-[#27272A] bg-[#09090B]">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#14B8A6] border-t-transparent" />
+              </div>
+            }
+          >
+            <OpVideoPlayer
+              config={procedure.media.opVideo}
+              hasOfflinePhoto={hasPhoto}
+              onSwitchMode={setMode}
+            />
+          </Suspense>
         ) : (
           <div
             style={{ width: `${Math.round(svgZoom * 100)}%` }}

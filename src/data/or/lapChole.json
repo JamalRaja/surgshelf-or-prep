@@ -72,6 +72,33 @@
       "title": "Human Liver, Bile Duct And Gallbladder",
       "author": "HelixDogma",
       "initialAnnotationsHidden": false
+    },
+    "opVideo": {
+      "youtubeId": "wd8NnqnMS68",
+      "title": "Critical View of Safety in Laparoscopic Cholecystectomy",
+      "source": "SAGES / Dr. Steven Strasberg",
+      "chapters": [
+        {
+          "label": "Rationale & Classic Injury",
+          "startSec": 0,
+          "pearl": "Misidentification of the CBD as the cystic duct is the #1 cause of major bile duct injury—avoid the 'infundibular technique' trap."
+        },
+        {
+          "label": "Retract Infundibulum & Clear Δ",
+          "startSec": 90,
+          "pearl": "Retract Hartmann's pouch inferolaterally and clear ALL fat and fibrous tissue from the hepatocystic triangle above Rouviere's sulcus."
+        },
+        {
+          "label": "Clear Lower 1/3 Off Cystic Plate",
+          "startSec": 195,
+          "pearl": "Separate the lower third of the gallbladder from the cystic plate so you see the liver bed directly behind the triangle (Strasberg criterion #2)."
+        },
+        {
+          "label": "Verify Critical View (2 Structures)",
+          "startSec": 300,
+          "pearl": "Confirm ONLY two structures—cystic duct and cystic artery—enter the gallbladder from anterior AND posterior views before placing a single clip."
+        }
+      ]
     }
   },
   "hotspots": [
