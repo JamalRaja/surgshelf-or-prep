@@ -116,6 +116,43 @@ export type ProcedureSvgType =
   | 'carotidEndarterectomy'
   | 'avFistula';
 
+export interface HybridPlateHotspot {
+  id: string;
+  side: 'left' | 'right';
+  targetX: number;
+  targetY: number;
+  preferredY?: number;
+  spotlightRadius?: number;
+  isRisk?: boolean;
+  lines?: [string] | [string, string];
+}
+
+export interface HybridPlateOverlay {
+  id: string;
+  label: string;
+  /** SVG path `d` attribute in 840x520 viewBox coordinates */
+  d?: string;
+  /** SVG polygon `points` attribute in 840x520 viewBox coordinates */
+  points?: string;
+  badgeX: number;
+  badgeY: number;
+  tone?: 'teal' | 'amber' | 'crimson';
+  defaultVisible?: boolean;
+}
+
+export interface HybridPlateConfig {
+  assetUrl: string;
+  aspectFit?: 'meet' | 'slice';
+  compass?: {
+    top: string;
+    bottom: string;
+    left: string;
+    right: string;
+  };
+  hotspots: HybridPlateHotspot[];
+  overlays?: HybridPlateOverlay[];
+}
+
 export interface OrProcedure {
   id: string;
   name: string;
@@ -128,6 +165,7 @@ export interface OrProcedure {
   svgSubtitle: string;
   ankiProcedureTag: string;
   hotspots: SvgHotspot[];
+  hybridPlate?: HybridPlateConfig;
   blueprint: OperativeBlueprint;
   pimpingDeck: PimpingQuestion[];
 }

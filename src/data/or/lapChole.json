@@ -9,6 +9,32 @@
   "svgTitle": "Hepatocystic Triangle & Critical View of Safety",
   "svgSubtitle": "Tap any anatomical landmark to review borders, surgical significance, and attending pimp points.",
   "ankiProcedureTag": "Laparoscopic_Cholecystectomy",
+  "hybridPlate": {
+    "assetUrl": "/anatomy/or-lap-chole.svg",
+    "aspectFit": "meet",
+    "compass": { "top": "CEPH", "bottom": "CAUD", "left": "RT", "right": "LT" },
+    "hotspots": [
+      { "id": "liver-edge", "side": "left", "targetX": 355, "targetY": 135, "spotlightRadius": 44 },
+      { "id": "infundibulum", "side": "left", "targetX": 350, "targetY": 240, "spotlightRadius": 36 },
+      { "id": "cystic-duct", "side": "left", "targetX": 395, "targetY": 215, "spotlightRadius": 32, "isRisk": true },
+      { "id": "cvs-window", "side": "left", "targetX": 388, "targetY": 185, "spotlightRadius": 36 },
+      { "id": "common-hepatic-duct", "side": "right", "targetX": 424, "targetY": 170, "spotlightRadius": 32, "isRisk": true },
+      { "id": "hepatocystic-triangle", "side": "right", "targetX": 405, "targetY": 195, "spotlightRadius": 38 },
+      { "id": "cystic-artery", "side": "right", "targetX": 412, "targetY": 182, "spotlightRadius": 30, "isRisk": true },
+      { "id": "common-bile-duct", "side": "right", "targetX": 424, "targetY": 268, "spotlightRadius": 36, "isRisk": true }
+    ],
+    "overlays": [
+      {
+        "id": "cvs-overlay",
+        "label": "Critical View of Safety",
+        "points": "362,154 426,154 416,222 374,218",
+        "badgeX": 494,
+        "badgeY": 112,
+        "tone": "teal",
+        "defaultVisible": true
+      }
+    ]
+  },
   "hotspots": [
     {
       "id": "hepatocystic-triangle",

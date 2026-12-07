@@ -24,6 +24,7 @@ import { ThyroidectomySvg } from './ThyroidectomySvg';
 import { BreastSlnbSvg } from './BreastSlnbSvg';
 import { CarotidEndarterectomySvg } from './CarotidEndarterectomySvg';
 import { AvFistulaSvg } from './AvFistulaSvg';
+import { HybridAnatomyPlate } from './HybridAnatomyPlate';
 
 interface OrPrepModeProps {
   procedures: OrProcedure[];
@@ -343,7 +344,16 @@ export default function OrPrepMode({
                   style={{ width: `${Math.round(svgZoom * 100)}%` }}
                   className="min-w-full transition-[width] duration-150 ease-out"
                 >
-                  {activeProc.svgType === 'lapChole' ? (
+                  {activeProc.hybridPlate ? (
+                    <HybridAnatomyPlate
+                      procedure={activeProc}
+                      plate={activeProc.hybridPlate}
+                      selectedId={activeHotspot?.id ?? null}
+                      onSelect={handleSelectHotspot}
+                      quizMode={quizLabels}
+                      theme={state.theme}
+                    />
+                  ) : activeProc.svgType === 'lapChole' ? (
                     <LapCholeSvg
                       hotspots={activeProc.hotspots}
                       selectedId={activeHotspot?.id ?? null}

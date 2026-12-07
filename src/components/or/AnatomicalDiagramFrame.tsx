@@ -5,13 +5,23 @@ import { AnatomyDefs } from './AnatomyDefs';
 export interface DiagramCallout {
   id: string;
   side: 'left' | 'right';
-  /** Anchor coordinate on the central anatomy (x: 225..615, y: 35..485) */
+  /** Anchor coordinate on the central anatomy */
   anchorX: number;
   anchorY: number;
   /** Optional preferred vertical position in the gutter; defaults to anchorY */
   preferredY?: number;
   /** Optional 1- or 2-line display text override (defaults to hotspot.shortLabel) */
   lines?: [string] | [string, string];
+  /** Flags this landmark as a Structure at Risk (muted crimson indicator) */
+  isRisk?: boolean;
+}
+
+export interface CanvasBounds {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  rx?: number;
 }
 
 export interface OrientationCompass {
@@ -45,6 +55,9 @@ interface AnatomicalDiagramFrameProps {
   onSelect: (id: string) => void;
   quizMode: boolean;
   compass?: OrientationCompass;
+  canvasBounds?: CanvasBounds;
+  hideDefaultCanvasChrome?: boolean;
+  topOverlay?: ReactNode;
   children: (helpers: AnatomyLayerHelpers) => ReactNode;
 }
 
@@ -144,10 +157,14 @@ export function AnatomicalDiagramFrame({
   onSelect,
   quizMode,
   compass = { top: 'SUP', bottom: 'INF', left: 'MED', right: 'LAT' },
+  canvasBounds = { x: 225, y: 35, width: 390, height: 450, rx: 8 },
+  hideDefaultCanvasChrome = false,
+  topOverlay,
   children,
 }: AnatomicalDiagramFrameProps) {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [revealedQuizIds, setRevealedQuizIds] = useState<Record<string, boolean>>({});
+  const clipId = `anatomy-clip-${canvasBounds.x}-${canvasBounds.y}-${canvasBounds.width}-${canvasBounds.height}`;
 
   // Reset revealed quiz badges whenever Quiz Labels mode is toggled
   useEffect(() => {
@@ -221,7 +238,7 @@ export function AnatomicalDiagramFrame({
       {plateTitle && (
         <text
           x="420"
-          y="22"
+          y="16"
           textAnchor="middle"
           fill="var(--anat-muted)"
           fontSize="10"
@@ -233,34 +250,50 @@ export function AnatomicalDiagramFrame({
         </text>
       )}
 
-      {/* ==================== CENTRAL ANATOMY CANVAS (x: 225..615, y: 35..485) ==================== */}
-      <rect
-        x="225"
-        y="35"
-        width="390"
-        height="450"
-        rx="8"
-        fill="var(--anat-canvas-bg)"
-        stroke="var(--anat-border)"
-        strokeWidth="1"
-      />
-      <rect
-        x="225"
-        y="35"
-        width="390"
-        height="450"
-        rx="8"
-        fill="url(#blueprint-dot-grid)"
-      />
+      {/* ==================== CENTRAL ANATOMY CANVAS ==================== */}
+      <defs>
+        <clipPath id={clipId}>
+          <rect
+            x={canvasBounds.x}
+            y={canvasBounds.y}
+            width={canvasBounds.width}
+            height={canvasBounds.height}
+            rx={canvasBounds.rx ?? 8}
+          />
+        </clipPath>
+      </defs>
+
+      {!hideDefaultCanvasChrome && (
+        <>
+          <rect
+            x={canvasBounds.x}
+            y={canvasBounds.y}
+            width={canvasBounds.width}
+            height={canvasBounds.height}
+            rx={canvasBounds.rx ?? 8}
+            fill="var(--anat-canvas-bg)"
+            stroke="var(--anat-border)"
+            strokeWidth="1"
+          />
+          <rect
+            x={canvasBounds.x}
+            y={canvasBounds.y}
+            width={canvasBounds.width}
+            height={canvasBounds.height}
+            rx={canvasBounds.rx ?? 8}
+            fill="url(#blueprint-dot-grid)"
+          />
+        </>
+      )}
 
       {/* Procedure-Specific Z-Ordered Anatomical Layers */}
-      <g clipPath="url(#anatomy-canvas-clip)">{children(helpers)}</g>
+      <g clipPath={`url(#${clipId})`}>{children(helpers)}</g>
 
       {/* ==================== ORIENTATION COMPASS (Bottom-Left of Central Canvas) ==================== */}
       <g aria-hidden="true" opacity="0.72" style={{ pointerEvents: 'none' }}>
         <rect
-          x="234"
-          y="424"
+          x={canvasBounds.x + 9}
+          y={canvasBounds.y + canvasBounds.height - 61}
           width="66"
           height="52"
           rx="6"
@@ -270,50 +303,64 @@ export function AnatomicalDiagramFrame({
           strokeWidth="0.9"
         />
         {/* Crosshair */}
-        <line x1="267" y1="440" x2="267" y2="460" stroke="var(--anat-muted)" strokeWidth="1" />
-        <line x1="255" y1="450" x2="279" y2="450" stroke="var(--anat-muted)" strokeWidth="1" />
+        <line
+          x1={canvasBounds.x + 42}
+          y1={canvasBounds.y + canvasBounds.height - 45}
+          x2={canvasBounds.x + 42}
+          y2={canvasBounds.y + canvasBounds.height - 25}
+          stroke="var(--anat-muted)"
+          strokeWidth="1"
+        />
+        <line
+          x1={canvasBounds.x + 30}
+          y1={canvasBounds.y + canvasBounds.height - 35}
+          x2={canvasBounds.x + 54}
+          y2={canvasBounds.y + canvasBounds.height - 35}
+          stroke="var(--anat-muted)"
+          strokeWidth="1"
+        />
         {/* Cardinal labels */}
         <text
-          x="267"
-          y="436"
+          x={canvasBounds.x + 42}
+          y={canvasBounds.y + canvasBounds.height - 49}
           textAnchor="middle"
           fill="var(--anat-muted)"
           fontSize="7.5"
           fontWeight="700"
-          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+          fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
         >
           {compass.top}
         </text>
         <text
-          x="267"
-          y="471"
+          x={canvasBounds.x + 42}
+          y={canvasBounds.y + canvasBounds.height - 14}
           textAnchor="middle"
           fill="var(--anat-muted)"
           fontSize="7.5"
           fontWeight="700"
-          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+          fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
         >
           {compass.bottom}
         </text>
         <text
-          x="251"
-          y="452.5"
+          x={canvasBounds.x + 26}
+          y={canvasBounds.y + canvasBounds.height - 32.5}
           textAnchor="end"
           fill="var(--anat-muted)"
           fontSize="7.5"
           fontWeight="700"
-          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+          fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
         >
           {compass.left}
         </text>
         <text
-          x="283"
-          y="452.5"
+          x={canvasBounds.x + 58}
+          y={canvasBounds.y + canvasBounds.height - 32.5}
           textAnchor="start"
           fill="var(--anat-muted)"
           fontSize="7.5"
           fontWeight="700"
-          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+          fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
         >
           {compass.right}
         </text>
@@ -326,15 +373,23 @@ export function AnatomicalDiagramFrame({
           const isDimmed = Boolean(focusedId && focusedId !== c.id);
           const isLeft = c.side === 'left';
 
-          // Strict gutter bounds: Left x: 16..205 | Right x: 635..824
-          const labelX = isLeft ? 202 : 638;
-          const lineStartX = isLeft ? 208 : 632;
-          const elbowX = isLeft ? 218 : 622;
+          // Compute clean gutter bounds relative to canvasBounds so labels never collide with the plate
+          const leftGutterRight = Math.min(205, canvasBounds.x - 10);
+          const rightGutterLeft = Math.max(635, canvasBounds.x + canvasBounds.width + 10);
+          const labelX = isLeft ? leftGutterRight - 3 : rightGutterLeft + 3;
+          const lineStartX = isLeft ? leftGutterRight + 2 : rightGutterLeft - 2;
+          const elbowX = isLeft ? canvasBounds.x - 4 : canvasBounds.x + canvasBounds.width + 4;
+          const hitX = isLeft ? 10 : rightGutterLeft;
+          const hitWidth = isLeft ? leftGutterRight - 10 : 830 - rightGutterLeft;
           const polylinePoints = `${lineStartX},${c.labelY} ${elbowX},${c.labelY} ${c.anchorX},${c.anchorY}`;
 
           const badgeNum = String(c.badgeIndex).padStart(2, '0');
           const hideLabelForQuiz = quizMode && !revealedQuizIds[c.id];
-          const dotColor = isActive ? 'var(--anat-active)' : categoryTokenColor(c.category);
+          const dotColor = isActive
+            ? 'var(--anat-active)'
+            : c.isRisk
+              ? '#DC2626'
+              : categoryTokenColor(c.category);
 
           return (
             <g
@@ -353,9 +408,9 @@ export function AnatomicalDiagramFrame({
             >
               {/* Invisible generous hit target in gutter for effortless mobile tapping */}
               <rect
-                x={isLeft ? 16 : 635}
+                x={hitX}
                 y={c.labelY - 19}
-                width={189}
+                width={hitWidth}
                 height={38}
                 rx="6"
                 fill={isActive ? 'var(--anat-badge-bg)' : 'transparent'}
@@ -363,18 +418,31 @@ export function AnatomicalDiagramFrame({
                 strokeWidth={isActive ? 1 : 0}
               />
 
+              {/* 22px invisible tap target centered directly on (anchorX, anchorY) */}
+              <circle cx={c.anchorX} cy={c.anchorY} r="22" fill="transparent" />
+
               {/* 2-Segment Elbow Leader Polyline (1px default, thickened on active) */}
               <polyline
                 points={polylinePoints}
                 fill="none"
-                stroke={isActive ? 'var(--anat-active)' : 'var(--anat-leader)'}
+                stroke={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-leader)'}
+                strokeOpacity={isActive ? 1 : c.isRisk ? 0.72 : 1}
                 strokeWidth={isActive ? 1.8 : 1}
                 strokeLinejoin="round"
                 strokeLinecap="round"
                 style={{ transition: 'stroke-width 150ms ease, stroke 150ms ease' }}
               />
 
-              {/* 3px Anchor Dot with 1.5px Background Halo Ring */}
+              {/* Outer ring + Anchor Dot with Halo */}
+              <circle
+                cx={c.anchorX}
+                cy={c.anchorY}
+                r={isActive ? 7.5 : 5.5}
+                fill="none"
+                stroke={dotColor}
+                strokeOpacity={isActive ? 0.85 : 0.4}
+                strokeWidth="1.2"
+              />
               <circle
                 cx={c.anchorX}
                 cy={c.anchorY}
@@ -388,20 +456,20 @@ export function AnatomicalDiagramFrame({
               {hideLabelForQuiz ? (
                 <g>
                   <rect
-                    x={isLeft ? 156 : 638}
+                    x={isLeft ? leftGutterRight - 48 : rightGutterLeft + 2}
                     y={c.labelY - 12}
                     width="46"
                     height="24"
                     rx="5"
                     fill="var(--anat-badge-bg)"
-                    stroke={isActive ? 'var(--anat-active)' : 'var(--anat-border)'}
+                    stroke={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-border)'}
                     strokeWidth={isActive ? 1.5 : 1}
                   />
                   <text
-                    x={isLeft ? 179 : 661}
+                    x={isLeft ? leftGutterRight - 25 : rightGutterLeft + 25}
                     y={c.labelY + 4}
                     textAnchor="middle"
-                    fill={isActive ? 'var(--anat-active)' : 'var(--anat-ink)'}
+                    fill={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-ink)'}
                     fontSize="11.5"
                     fontWeight="700"
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
@@ -410,29 +478,38 @@ export function AnatomicalDiagramFrame({
                   </text>
                 </g>
               ) : (
-                <text
-                  x={labelX}
-                  y={c.linesResolved.length > 1 ? c.labelY - 4 : c.labelY + 4}
-                  textAnchor={isLeft ? 'end' : 'start'}
-                  fill={isActive ? 'var(--anat-active)' : 'var(--anat-ink)'}
-                  fontSize="12"
-                  fontWeight={isActive ? '700' : '600'}
-                >
-                  {c.linesResolved.map((line, lineIdx) => (
-                    <tspan
-                      key={lineIdx}
-                      x={labelX}
-                      dy={lineIdx === 0 ? 0 : 14}
-                    >
-                      {quizMode && lineIdx === 0 ? `[${badgeNum}] ${line}` : line}
-                    </tspan>
-                  ))}
-                </text>
+                <g>
+                  {c.isRisk && (
+                    <circle
+                      cx={isLeft ? 18 : 822}
+                      cy={c.labelY}
+                      r="2.5"
+                      fill="#DC2626"
+                    />
+                  )}
+                  <text
+                    x={labelX}
+                    y={c.linesResolved.length > 1 ? c.labelY - 4 : c.labelY + 4}
+                    textAnchor={isLeft ? 'end' : 'start'}
+                    fill={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-ink)'}
+                    fontSize="11.5"
+                    fontWeight={isActive ? '700' : '600'}
+                  >
+                    {c.linesResolved.map((line, lineIdx) => (
+                      <tspan key={lineIdx} x={labelX} dy={lineIdx === 0 ? 0 : 14}>
+                        {quizMode && lineIdx === 0 ? `[${badgeNum}] ${line}` : line}
+                      </tspan>
+                    ))}
+                  </text>
+                </g>
               )}
             </g>
           );
         })}
       </g>
+
+      {/* Optional top overlay (e.g. dev-only calibration grid) */}
+      {topOverlay}
     </svg>
   );
 }
