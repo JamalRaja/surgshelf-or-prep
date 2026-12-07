@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Layers } from 'lucide-react';
 import type {
@@ -35,6 +35,32 @@ interface HybridAnatomyPlateProps {
 
 const PLATE_BOUNDS = { x: 200, y: 24, width: 440, height: 472, rx: 12 } as const;
 
+/**
+ * Strips raw Wikimedia wikitext artifacts (`.svg` filenames, `derivative work`, `( talk )`,
+ * duplicate author tokens) so attributions stay publication-grade.
+ */
+function sanitizeAuthorName(raw: string): string {
+  const cleaned = raw
+    .replace(/\b[\w.-]+\.(?:svg|png|jpg|jpeg|webp)\b\s*:?/gi, ' ')
+    .replace(/\b(?:derivative\s+work|original\s+uploader(?:\s+was)?|derivative|original)\s*:?/gi, ' ')
+    .replace(/\(\s*talk\s*\)/gi, ' ')
+    .replace(/[*•|:]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!cleaned) return 'Wikimedia Commons Contributor';
+
+  // Deduplicate repeated author tokens (e.g. "Vishnu2011 Vishnu2011" -> "Vishnu2011")
+  const tokens = cleaned.split(' ');
+  const deduped: string[] = [];
+  for (const tok of tokens) {
+    if (!deduped.some((existing) => existing.toLowerCase() === tok.toLowerCase())) {
+      deduped.push(tok);
+    }
+  }
+  return deduped.join(' ') || 'Wikimedia Commons Contributor';
+}
+
 function overlayColors(tone: HybridPlateOverlay['tone'], isDark: boolean) {
   switch (tone) {
     case 'crimson':
@@ -63,8 +89,8 @@ function overlayColors(tone: HybridPlateOverlay['tone'], isDark: boolean) {
 }
 
 function DevCalibrationGrid() {
-  const xs = Array.from({ length: 22 }, (_, i) => i * 40); // 0..840
-  const ys = Array.from({ length: 14 }, (_, i) => i * 40); // 0..520
+  const xs = Array.from({ length: 22 }, (_, i) => i * 40);
+  const ys = Array.from({ length: 14 }, (_, i) => i * 40);
 
   return (
     <g
@@ -72,7 +98,6 @@ function DevCalibrationGrid() {
       aria-hidden="true"
       style={{ pointerEvents: 'none' }}
     >
-      {/* 40px vertical & horizontal grid lines */}
       {xs.map((x) => (
         <line
           key={`gx-${x}`}
@@ -98,7 +123,6 @@ function DevCalibrationGrid() {
         />
       ))}
 
-      {/* Crosshairs every 80px */}
       {xs
         .filter((x) => x > 0 && x < 840 && x % 80 === 0)
         .flatMap((x) =>
@@ -112,7 +136,6 @@ function DevCalibrationGrid() {
             ))
         )}
 
-      {/* Top (x) coordinate labels */}
       {xs
         .filter((x) => x > 0 && x < 840)
         .map((x) => (
@@ -129,7 +152,6 @@ function DevCalibrationGrid() {
           </text>
         ))}
 
-      {/* Left (y) coordinate labels */}
       {ys
         .filter((y) => y > 0 && y < 520)
         .map((y) => (
@@ -157,7 +179,6 @@ export function HybridAnatomyPlate({
   quizMode,
   theme,
 }: HybridAnatomyPlateProps) {
-  const uid = useId().replace(/:/g, '');
   const [searchParams] = useSearchParams();
   const isDark = theme === 'dark';
 
@@ -185,11 +206,6 @@ export function HybridAnatomyPlate({
     [plate.hotspots]
   );
 
-  const hotspotCoordMap = useMemo(
-    () => new Map(plate.hotspots.map((h) => [h.id, h])),
-    [plate.hotspots]
-  );
-
   const attribution = useMemo<AnatomyAttribution | undefined>(
     () =>
       (anatomyAttributions as AnatomyAttribution[]).find(
@@ -198,8 +214,10 @@ export function HybridAnatomyPlate({
     [procedure.id]
   );
 
-  const maskId = `hybrid-spotlight-mask-${uid}`;
-  const blurId = `hybrid-spotlight-blur-${uid}`;
+  const cleanAuthor = useMemo(
+    () => (attribution ? sanitizeAuthorName(attribution.author) : null),
+    [attribution]
+  );
 
   return (
     <div className="space-y-2">
@@ -234,7 +252,7 @@ export function HybridAnatomyPlate({
         </div>
       )}
 
-      {/* Standardized 840x520 AnatomicalDiagramFrame hosting Layers 0..3 + optional Dev Grid */}
+      {/* Standardized 840x520 AnatomicalDiagramFrame */}
       <AnatomicalDiagramFrame
         ariaLabel={`${procedure.name} interactive anatomical diagram`}
         plateTitle={procedure.svgTitle}
@@ -249,39 +267,11 @@ export function HybridAnatomyPlate({
         topOverlay={import.meta.env.DEV && showDevGrid ? <DevCalibrationGrid /> : undefined}
       >
         {(helpers) => {
-          const activeTarget = helpers.focusedId
-            ? hotspotCoordMap.get(helpers.focusedId)
-            : undefined;
-          const spotlightRadius = activeTarget?.spotlightRadius ?? 34;
+          const hasFocus = Boolean(helpers.focusedId);
 
           return (
             <>
-              {/* Spotlight Mask & Feathered Blur Definitions */}
-              <defs>
-                <filter id={blurId} x="-40%" y="-40%" width="180%" height="180%">
-                  <feGaussianBlur stdDeviation="8" />
-                </filter>
-                <mask id={maskId}>
-                  <rect
-                    x={PLATE_BOUNDS.x}
-                    y={PLATE_BOUNDS.y}
-                    width={PLATE_BOUNDS.width}
-                    height={PLATE_BOUNDS.height}
-                    fill="white"
-                  />
-                  {activeTarget && (
-                    <circle
-                      cx={activeTarget.targetX}
-                      cy={activeTarget.targetY}
-                      r={spotlightRadius}
-                      fill="black"
-                      filter={`url(#${blurId})`}
-                    />
-                  )}
-                </mask>
-              </defs>
-
-              {/* LAYER 0: Neutral Backing Card + Sanitized Base Plate */}
+              {/* LAYER 0: Neutral Backing Card + Sanitized Base Plate (clean uniform 0.78 dim on focus) */}
               <g data-layer="base-plate">
                 <rect
                   x={PLATE_BOUNDS.x}
@@ -300,23 +290,12 @@ export function HybridAnatomyPlate({
                   width={PLATE_BOUNDS.width - 24}
                   height={PLATE_BOUNDS.height - 24}
                   preserveAspectRatio={`xMidYMid ${plate.aspectFit ?? 'meet'}`}
+                  style={{
+                    opacity: hasFocus ? 0.78 : 1,
+                    transition: 'opacity 150ms ease',
+                  }}
                 />
               </g>
-
-              {/* LAYER 1: Focus Spotlight Mask (dims surrounding anatomy when hovered/selected) */}
-              {activeTarget && (
-                <rect
-                  data-layer="spotlight-mask"
-                  x={PLATE_BOUNDS.x}
-                  y={PLATE_BOUNDS.y}
-                  width={PLATE_BOUNDS.width}
-                  height={PLATE_BOUNDS.height}
-                  rx={PLATE_BOUNDS.rx}
-                  fill={isDark ? 'rgba(9, 9, 11, 0.52)' : 'rgba(250, 250, 250, 0.58)'}
-                  mask={`url(#${maskId})`}
-                  style={{ pointerEvents: 'none', transition: 'opacity 150ms ease' }}
-                />
-              )}
 
               {/* LAYER 2: Toggleable Surgical Overlays (1.5px dashed polygons/paths + monospace badges) */}
               {plate.overlays && plate.overlays.length > 0 && (
@@ -349,7 +328,6 @@ export function HybridAnatomyPlate({
                               strokeLinejoin="round"
                             />
                           )}
-                          {/* Crisp Monospace Overlay Badge */}
                           <rect
                             x={ov.badgeX - badgeW / 2}
                             y={ov.badgeY - 10}
@@ -381,12 +359,12 @@ export function HybridAnatomyPlate({
         }}
       </AnatomicalDiagramFrame>
 
-      {/* LAYER 4: Quiet Attribution Footer */}
-      {attribution && (
-        <div
-          data-layer="attribution-footer"
-          className="flex flex-wrap items-center justify-between gap-2 px-1.5 pb-0.5 font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]"
-        >
+      {/* LAYER 4: Quiet Sanitized Attribution Footer */}
+      <div
+        data-layer="attribution-footer"
+        className="flex flex-wrap items-center justify-between gap-2 px-1.5 pb-0.5 font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]"
+      >
+        {attribution && cleanAuthor ? (
           <span>
             Adapted from{' '}
             <a
@@ -395,7 +373,7 @@ export function HybridAnatomyPlate({
               rel="noopener noreferrer"
               className="underline decoration-[#E4E4E7] underline-offset-2 transition-colors duration-150 hover:text-[#0F766E] dark:decoration-[#27272A] dark:hover:text-[#14B8A6]"
             >
-              {attribution.author}
+              {cleanAuthor}
             </a>{' '}
             via Wikimedia Commons (
             <a
@@ -408,8 +386,10 @@ export function HybridAnatomyPlate({
             </a>
             )
           </span>
-        </div>
-      )}
+        ) : (
+          <span>Custom Surgical Atlas Plate</span>
+        )}
+      </div>
     </div>
   );
 }

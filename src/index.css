@@ -39,6 +39,9 @@
   --anat-active: #0F766E;
   --anat-border: #E4E4E7;
   --anat-badge-bg: #F4F4F5;
+  --anat-label-dim: #52525B;
+  --anat-danger: #DC2626;
+  --anat-danger-dim-opacity: 0.85;
 }
 
 html.dark {
@@ -74,6 +77,9 @@ html.dark {
   --anat-active: #14B8A6;
   --anat-border: #27272A;
   --anat-badge-bg: #18181B;
+  --anat-label-dim: #A1A1AA;
+  --anat-danger: #F87171;
+  --anat-danger-dim-opacity: 0.72;
 }
 
 @layer base {

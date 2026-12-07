@@ -36,7 +36,7 @@ Individual anatomical base plates stored in `public/anatomy/` retain their respe
 
 | Procedure | Source & Author | License |
 | :--- | :--- | :--- |
-| Laparoscopic Cholecystectomy (`or-lap-chole`) | [Biliary system new.svg](https://commons.wikimedia.org/wiki/File:Biliary_system_new.svg) — Biliary_system.svg : Vishnu2011 derivative work: Vishnu2011 ( talk ) | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
-| AV Fistula Creation (`or-av-fistula`) | [Arteriovenous graft (en).svg](https://commons.wikimedia.org/wiki/File:Arteriovenous_graft_(en).svg) — Kubiik | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| Laparoscopic Cholecystectomy (`or-lap-chole`) | [Biliary system new](https://commons.wikimedia.org/wiki/File:Biliary_system_new.svg) — Vishnu2011 | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
+| AV Fistula Creation (`or-av-fistula`) | [Arteriovenous graft](https://commons.wikimedia.org/wiki/File:Arteriovenous_graft_(en).svg) — Kubiik | [Public domain](https://creativecommons.org/publicdomain/mark/1.0/) |
 
 *Disclaimer: For medical education and board preparation only. Not intended for clinical decision-making.*

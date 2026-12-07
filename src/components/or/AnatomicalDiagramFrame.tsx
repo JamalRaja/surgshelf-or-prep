@@ -72,6 +72,18 @@ interface PositionedCallout extends DiagramCallout {
   category: HotspotCategory;
 }
 
+function estimateLineWidth(text: string): number {
+  let w = 0;
+  for (const ch of text) {
+    if (ch === ' ') w += 3.4;
+    else if ('ilI1.,\':;|![]'.includes(ch)) w += 3.6;
+    else if ('WMmwΔ'.includes(ch)) w += 9.0;
+    else if (ch >= 'A' && ch <= 'Z') w += 7.5;
+    else w += 6.3;
+  }
+  return Math.ceil(w);
+}
+
 function splitIntoLines(text: string): string[] {
   if (text.length <= 21) return [text];
   const words = text.split(' ');
@@ -376,11 +388,8 @@ export function AnatomicalDiagramFrame({
           // Compute clean gutter bounds relative to canvasBounds so labels never collide with the plate
           const leftGutterRight = Math.min(205, canvasBounds.x - 10);
           const rightGutterLeft = Math.max(635, canvasBounds.x + canvasBounds.width + 10);
-          const labelX = isLeft ? leftGutterRight - 3 : rightGutterLeft + 3;
           const lineStartX = isLeft ? leftGutterRight + 2 : rightGutterLeft - 2;
           const elbowX = isLeft ? canvasBounds.x - 4 : canvasBounds.x + canvasBounds.width + 4;
-          const hitX = isLeft ? 10 : rightGutterLeft;
-          const hitWidth = isLeft ? leftGutterRight - 10 : 830 - rightGutterLeft;
           const polylinePoints = `${lineStartX},${c.labelY} ${elbowX},${c.labelY} ${c.anchorX},${c.anchorY}`;
 
           const badgeNum = String(c.badgeIndex).padStart(2, '0');
@@ -388,8 +397,58 @@ export function AnatomicalDiagramFrame({
           const dotColor = isActive
             ? 'var(--anat-active)'
             : c.isRisk
-              ? '#DC2626'
+              ? 'var(--anat-danger)'
               : categoryTokenColor(c.category);
+
+          // Resolve exact display lines (with [01] prefix when revealed in Quiz Mode)
+          const displayLines = c.linesResolved.map((line, lineIdx) =>
+            quizMode && lineIdx === 0 ? `[${badgeNum}] ${line}` : line
+          );
+          const textW = Math.max(...displayLines.map(estimateLineWidth), 32);
+
+          // Inline 6px crimson danger dot (r=3, gap=6px -> 12px inline allowance)
+          const showInlineRiskDot = Boolean(c.isRisk && !hideLabelForQuiz);
+          const dotAllowance = showInlineRiskDot ? 12 : 0;
+          const padX = 10; // ~px-2.5
+          const pillH = displayLines.length > 1 ? 36 : 26; // ~py-1.5
+          const pillY = c.labelY - pillH / 2;
+          const maxLeftPillW = leftGutterRight - 8;
+          const maxRightPillW = 832 - rightGutterLeft;
+          const pillW = Math.min(
+            isLeft ? maxLeftPillW : maxRightPillW,
+            textW + dotAllowance + padX * 2
+          );
+          const pillX = isLeft ? leftGutterRight - pillW : rightGutterLeft;
+
+          // Inline dot & text X positions anchored strictly inside the tight label group
+          const textX = isLeft
+            ? leftGutterRight - padX
+            : rightGutterLeft + padX + dotAllowance;
+          const riskDotCx = isLeft
+            ? Math.max(pillX + 7, textX - textW - 9)
+            : rightGutterLeft + padX + 3;
+
+          // Crisp readable contrast in both Light and Dark modes (never drops to muddy dark red)
+          const labelFill = isActive
+            ? 'var(--anat-active)'
+            : c.isRisk
+              ? 'var(--anat-danger)'
+              : isDimmed
+                ? 'var(--anat-label-dim)'
+                : 'var(--anat-ink)';
+          const labelOpacity = isActive
+            ? 1
+            : isDimmed
+              ? c.isRisk
+                ? 'var(--anat-danger-dim-opacity)'
+                : 0.9
+              : 1;
+          const leaderStroke = isActive
+            ? 'var(--anat-active)'
+            : c.isRisk
+              ? 'var(--anat-danger)'
+              : 'var(--anat-leader)';
+          const leaderOpacity = isActive ? 1 : isDimmed ? 0.36 : c.isRisk ? 0.65 : 0.8;
 
           return (
             <g
@@ -401,60 +460,81 @@ export function AnatomicalDiagramFrame({
               onMouseEnter={() => setHoveredId(c.id)}
               onMouseLeave={() => setHoveredId((prev) => (prev === c.id ? null : prev))}
               className="cursor-pointer"
-              style={{
-                opacity: isDimmed ? 0.32 : 1,
-                transition: 'opacity 150ms ease',
-              }}
             >
-              {/* Invisible generous hit target in gutter for effortless mobile tapping */}
+              {/* Invisible generous touch hit area in gutter */}
               <rect
-                x={hitX}
+                x={pillX - 6}
                 y={c.labelY - 19}
-                width={hitWidth}
+                width={pillW + 12}
                 height={38}
                 rx="6"
-                fill={isActive ? 'var(--anat-badge-bg)' : 'transparent'}
-                stroke={isActive ? 'var(--anat-active)' : 'transparent'}
-                strokeWidth={isActive ? 1 : 0}
+                fill="transparent"
               />
+
+              {/* Tight Fit-Content Active Label Pill (no oversized empty box extending to edge) */}
+              {isActive && !hideLabelForQuiz && (
+                <rect
+                  data-active-pill={c.id}
+                  x={pillX}
+                  y={pillY}
+                  width={pillW}
+                  height={pillH}
+                  rx="6"
+                  fill="var(--anat-badge-bg)"
+                  stroke="var(--anat-active)"
+                  strokeWidth="1"
+                />
+              )}
 
               {/* 22px invisible tap target centered directly on (anchorX, anchorY) */}
               <circle cx={c.anchorX} cy={c.anchorY} r="22" fill="transparent" />
 
-              {/* 2-Segment Elbow Leader Polyline (1px default, thickened on active) */}
+              {/* 2-Segment Elbow Leader Polyline */}
               <polyline
                 points={polylinePoints}
                 fill="none"
-                stroke={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-leader)'}
-                strokeOpacity={isActive ? 1 : c.isRisk ? 0.72 : 1}
+                stroke={leaderStroke}
+                strokeOpacity={leaderOpacity}
                 strokeWidth={isActive ? 1.8 : 1}
                 strokeLinejoin="round"
                 strokeLinecap="round"
-                style={{ transition: 'stroke-width 150ms ease, stroke 150ms ease' }}
+                style={{ transition: 'stroke-width 150ms ease, stroke 150ms ease, stroke-opacity 150ms ease' }}
               />
 
-              {/* Outer ring + Anchor Dot with Halo */}
+              {/* Crisp Ringed Anchor Target (crisp teal double ring when active) */}
+              {isActive && (
+                <circle
+                  cx={c.anchorX}
+                  cy={c.anchorY}
+                  r="11"
+                  fill="none"
+                  stroke="var(--anat-active)"
+                  strokeOpacity="0.35"
+                  strokeWidth="1.25"
+                />
+              )}
               <circle
                 cx={c.anchorX}
                 cy={c.anchorY}
-                r={isActive ? 7.5 : 5.5}
+                r={isActive ? 6.5 : 5}
                 fill="none"
                 stroke={dotColor}
-                strokeOpacity={isActive ? 0.85 : 0.4}
-                strokeWidth="1.2"
+                strokeOpacity={isActive ? 0.95 : isDimmed ? 0.35 : 0.45}
+                strokeWidth={isActive ? 1.5 : 1.1}
               />
               <circle
                 cx={c.anchorX}
                 cy={c.anchorY}
-                r={isActive ? 4 : 3}
+                r={isActive ? 3.5 : 2.8}
                 fill={dotColor}
+                fillOpacity={isActive ? 1 : isDimmed ? 0.55 : 1}
                 stroke="var(--anat-canvas-bg)"
-                strokeWidth="1.5"
+                strokeWidth="1.4"
               />
 
               {/* Gutter Label OR Quiz Monospace Badge */}
               {hideLabelForQuiz ? (
-                <g>
+                <g style={{ opacity: isActive ? 1 : isDimmed ? 0.72 : 1 }}>
                   <rect
                     x={isLeft ? leftGutterRight - 48 : rightGutterLeft + 2}
                     y={c.labelY - 12}
@@ -462,14 +542,14 @@ export function AnatomicalDiagramFrame({
                     height="24"
                     rx="5"
                     fill="var(--anat-badge-bg)"
-                    stroke={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-border)'}
+                    stroke={isActive ? 'var(--anat-active)' : c.isRisk ? 'var(--anat-danger)' : 'var(--anat-border)'}
                     strokeWidth={isActive ? 1.5 : 1}
                   />
                   <text
                     x={isLeft ? leftGutterRight - 25 : rightGutterLeft + 25}
                     y={c.labelY + 4}
                     textAnchor="middle"
-                    fill={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-ink)'}
+                    fill={isActive ? 'var(--anat-active)' : c.isRisk ? 'var(--anat-danger)' : 'var(--anat-ink)'}
                     fontSize="11.5"
                     fontWeight="700"
                     fontFamily="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace"
@@ -478,26 +558,27 @@ export function AnatomicalDiagramFrame({
                   </text>
                 </g>
               ) : (
-                <g>
-                  {c.isRisk && (
+                <g style={{ opacity: labelOpacity, transition: 'opacity 150ms ease' }}>
+                  {showInlineRiskDot && (
                     <circle
-                      cx={isLeft ? 18 : 822}
+                      data-risk-dot={c.id}
+                      cx={riskDotCx}
                       cy={c.labelY}
-                      r="2.5"
-                      fill="#DC2626"
+                      r="3"
+                      fill="var(--anat-danger)"
                     />
                   )}
                   <text
-                    x={labelX}
-                    y={c.linesResolved.length > 1 ? c.labelY - 4 : c.labelY + 4}
+                    x={textX}
+                    y={displayLines.length > 1 ? c.labelY - 4 : c.labelY + 4}
                     textAnchor={isLeft ? 'end' : 'start'}
-                    fill={isActive ? 'var(--anat-active)' : c.isRisk ? '#DC2626' : 'var(--anat-ink)'}
+                    fill={labelFill}
                     fontSize="11.5"
                     fontWeight={isActive ? '700' : '600'}
                   >
-                    {c.linesResolved.map((line, lineIdx) => (
-                      <tspan key={lineIdx} x={labelX} dy={lineIdx === 0 ? 0 : 14}>
-                        {quizMode && lineIdx === 0 ? `[${badgeNum}] ${line}` : line}
+                    {displayLines.map((line, lineIdx) => (
+                      <tspan key={lineIdx} x={textX} dy={lineIdx === 0 ? 0 : 14}>
+                        {line}
                       </tspan>
                     ))}
                   </text>
