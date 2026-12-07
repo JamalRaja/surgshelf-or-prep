@@ -66,6 +66,12 @@
           "points": "315,405 635,415 620,585 305,570"
         }
       ]
+    },
+    "sketchfab": {
+      "modelUid": "afc3093974804c8ea3cbb949e0b8ee77",
+      "title": "Human Liver, Bile Duct And Gallbladder",
+      "author": "HelixDogma",
+      "initialAnnotationsHidden": false
     }
   },
   "hotspots": [

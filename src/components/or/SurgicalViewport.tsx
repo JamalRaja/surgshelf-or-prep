@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import {
   Box,
   Camera,
@@ -21,6 +21,10 @@ import { ThyroidectomySvg } from './ThyroidectomySvg';
 import { BreastSlnbSvg } from './BreastSlnbSvg';
 import { CarotidEndarterectomySvg } from './CarotidEndarterectomySvg';
 import { AvFistulaSvg } from './AvFistulaSvg';
+
+const SketchfabAnatomyViewer = lazy(() =>
+  import('./SketchfabAnatomyViewer').then((m) => ({ default: m.SketchfabAnatomyViewer }))
+);
 
 interface SurgicalViewportProps {
   procedure: OrProcedure;
@@ -47,8 +51,8 @@ export function SurgicalViewport({
   const [svgZoom, setSvgZoom] = useState<number>(1);
 
   const hasPhoto = Boolean(procedure.media?.intraopPhoto && !photoErrored);
-  const hasModel3d = Boolean(procedure.media?.sketchfab);
-  const hasVideo = Boolean(procedure.media?.opVideo);
+  const hasModel3d = Boolean(procedure.media?.sketchfab?.modelUid);
+  const hasVideo = Boolean(procedure.media?.opVideo?.youtubeId);
 
   const availableModes = useMemo<
     Array<{ id: SurgicalViewportMode; label: string; icon: typeof Camera }>
@@ -83,9 +87,9 @@ export function SurgicalViewport({
     setSvgZoom(1);
     const nextDefault: SurgicalViewportMode = procedure.media?.intraopPhoto
       ? 'photo'
-      : procedure.media?.sketchfab
+      : procedure.media?.sketchfab?.modelUid
         ? 'model3d'
-        : procedure.media?.opVideo
+        : procedure.media?.opVideo?.youtubeId
           ? 'video'
           : 'schematic';
     setMode(nextDefault);
@@ -171,7 +175,7 @@ export function SurgicalViewport({
             </button>
           )}
 
-          {(mode === 'photo' || mode === 'schematic') && (
+          {(mode === 'photo' || mode === 'model3d' || mode === 'schematic') && (
             <button
               type="button"
               onClick={onToggleQuizLabels}
@@ -242,17 +246,22 @@ export function SurgicalViewport({
             quizMode={quizLabels}
             onImageError={() => setPhotoErrored(true)}
           />
-        ) : mode === 'model3d' && procedure.media?.sketchfab ? (
-          <div className="flex aspect-[16/10] flex-col items-center justify-center rounded-lg border border-[#27272A] bg-[#09090B] p-6 text-center">
-            <Box strokeWidth={1.5} className="h-7 w-7 text-[#14B8A6]" />
-            <div className="mt-2.5 text-sm font-semibold text-[#F4F4F5]">
-              {procedure.media.sketchfab.title}
-            </div>
-            <div className="mt-1 font-mono text-[11px] text-[#A1A1AA]">
-              3D Viewer Module Ready · Sketchfab UID {procedure.media.sketchfab.modelUid} · by{' '}
-              {procedure.media.sketchfab.author}
-            </div>
-          </div>
+        ) : mode === 'model3d' && procedure.media?.sketchfab?.modelUid ? (
+          <Suspense
+            fallback={
+              <div className="flex aspect-[16/10] items-center justify-center rounded-lg border border-[#27272A] bg-[#09090B]">
+                <span className="h-5 w-5 animate-spin rounded-full border-2 border-[#14B8A6] border-t-transparent" />
+              </div>
+            }
+          >
+            <SketchfabAnatomyViewer
+              config={procedure.media.sketchfab}
+              selectedHotspotId={selectedHotspotId}
+              quizMode={quizLabels}
+              hasOfflinePhoto={hasPhoto}
+              onSwitchMode={setMode}
+            />
+          </Suspense>
         ) : mode === 'video' && procedure.media?.opVideo ? (
           <div className="flex aspect-[16/10] flex-col items-center justify-center rounded-lg border border-[#27272A] bg-[#09090B] p-6 text-center">
             <PlayCircle strokeWidth={1.5} className="h-7 w-7 text-[#14B8A6]" />
