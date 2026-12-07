@@ -5,36 +5,20 @@ import {
   ArrowRight,
   Bookmark,
   Check,
-  Eye,
-  EyeOff,
-  RotateCcw,
   Search,
-  ShieldCheck,
-  ZoomIn,
-  ZoomOut,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import type { OrProcedure, PersistedState, SvgHotspot } from '../../types/clinical';
 import { findProcedureByParam, getProcedureSlug } from '../../utils/routes';
 import { cn } from '../../lib/cn';
 import { Sheet } from '../ui/sheet';
-import { LapCholeSvg } from './LapCholeSvg';
-import { InguinalHerniaSvg } from './InguinalHerniaSvg';
-import { ThyroidectomySvg } from './ThyroidectomySvg';
-import { BreastSlnbSvg } from './BreastSlnbSvg';
-import { CarotidEndarterectomySvg } from './CarotidEndarterectomySvg';
-import { AvFistulaSvg } from './AvFistulaSvg';
-import { HybridAnatomyPlate } from './HybridAnatomyPlate';
+import { SurgicalViewport } from './SurgicalViewport';
 
 interface OrPrepModeProps {
   procedures: OrProcedure[];
   state: PersistedState;
   onToggleFlagPreScrub: (questionId: string) => void;
 }
-
-const MIN_ZOOM = 1;
-const MAX_ZOOM = 2.25;
-const ZOOM_STEP = 0.25;
 
 function HotspotDetailContent({
   hotspot,
@@ -115,7 +99,6 @@ export default function OrPrepMode({
   const [selectedHotspotId, setSelectedHotspotId] = useState<string | null>(null);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const [quizLabels, setQuizLabels] = useState(false);
-  const [svgZoom, setSvgZoom] = useState<number>(1);
   const [revealedQuestions, setRevealedQuestions] = useState<Record<string, boolean>>({});
 
   const activeProc = useMemo(
@@ -133,7 +116,6 @@ export default function OrPrepMode({
     }
 
     setQuizLabels(false);
-    setSvgZoom(1);
 
     if (hotspotQueryParam) {
       const matched = activeProc.hotspots.find((h) => h.id === hotspotQueryParam);
@@ -188,12 +170,6 @@ export default function OrPrepMode({
     [searchParams, setSearchParams]
   );
 
-  const handleZoomIn = () =>
-    setSvgZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(2))));
-  const handleZoomOut = () =>
-    setSvgZoom((z) => Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(2))));
-  const handleZoomReset = () => setSvgZoom(1);
-
   if (procParam && !activeProc) {
     return (
       <div className="mx-auto max-w-3xl py-16 text-center">
@@ -217,9 +193,6 @@ export default function OrPrepMode({
 
   // ==================== SPECIFIC PROCEDURE BRIEFING (/or/:procedureId) ====================
   if (activeProc) {
-    const isLapChole = activeProc.svgType === 'lapChole';
-    const isCvsActive = isLapChole && activeHotspot?.id === 'cvs-window';
-
     return (
       <div className="mx-auto max-w-6xl space-y-8 pb-16">
         {/* Briefing Header */}
@@ -243,161 +216,29 @@ export default function OrPrepMode({
           </button>
         </header>
 
-        {/* 1. Interactive 3-Column Anatomical Diagram + Right Inspector / Mobile Sheet */}
+        {/* 1. Unified Multi-Mode Surgical Viewport + Right Inspector / Mobile Sheet */}
         <section className="space-y-3">
-          {/* Toolbar */}
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2 className="text-sm font-semibold text-[#18181B] dark:text-[#F4F4F5]">
-                {activeProc.svgTitle}
-              </h2>
-              <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
-                {activeProc.svgSubtitle}
-              </p>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2">
-              {/* Lap Chole Critical View of Safety Toggle */}
-              {isLapChole && (
-                <button
-                  type="button"
-                  onClick={() =>
-                    handleSelectHotspot(isCvsActive ? 'hepatocystic-triangle' : 'cvs-window')
-                  }
-                  className={cn(
-                    'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150',
-                    isCvsActive
-                      ? 'border-[#0F766E] bg-[#0F766E]/10 text-[#0F766E] dark:border-[#14B8A6] dark:text-[#14B8A6]'
-                      : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#52525B] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
-                  )}
-                >
-                  <ShieldCheck strokeWidth={1.5} className="h-4 w-4" />
-                  <span>Critical View of Safety</span>
-                </button>
-              )}
-
-              {/* Quiz Labels Toggle */}
-              <button
-                type="button"
-                onClick={() => setQuizLabels((prev) => !prev)}
-                className={cn(
-                  'inline-flex h-8 items-center gap-1.5 rounded-md border px-2.5 text-xs font-medium transition-colors duration-150',
-                  quizLabels
-                    ? 'border-[#D97706] bg-[#D97706]/10 text-[#D97706] dark:border-[#F59E0B] dark:text-[#F59E0B]'
-                    : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#52525B] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
-                )}
-              >
-                {quizLabels ? (
-                  <Eye strokeWidth={1.5} className="h-4 w-4" />
-                ) : (
-                  <EyeOff strokeWidth={1.5} className="h-4 w-4" />
-                )}
-                <span>{quizLabels ? 'Quiz Labels: ON' : 'Quiz Labels'}</span>
-              </button>
-
-              {/* Zoom Controls */}
-              <div
-                aria-label="SVG Zoom Controls"
-                className="inline-flex h-8 items-center rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-0.5 dark:border-[#27272A] dark:bg-[#111113]"
-              >
-                <button
-                  type="button"
-                  onClick={handleZoomOut}
-                  disabled={svgZoom <= MIN_ZOOM}
-                  aria-label="Zoom out diagram"
-                  className="rounded p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] disabled:opacity-35 dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
-                >
-                  <ZoomOut strokeWidth={1.5} className="h-4 w-4" />
-                </button>
-                <span className="min-w-10 px-1 text-center font-mono text-[11px] font-medium tabular-nums text-[#18181B] dark:text-[#F4F4F5]">
-                  {Math.round(svgZoom * 100)}%
-                </span>
-                <button
-                  type="button"
-                  onClick={handleZoomIn}
-                  disabled={svgZoom >= MAX_ZOOM}
-                  aria-label="Zoom in diagram"
-                  className="rounded p-1 text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] disabled:opacity-35 dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
-                >
-                  <ZoomIn strokeWidth={1.5} className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleZoomReset}
-                  disabled={svgZoom === 1}
-                  aria-label="Reset diagram zoom"
-                  className="inline-flex items-center gap-1 rounded px-1.5 py-1 font-mono text-[10px] font-medium text-[#52525B] transition-colors duration-150 hover:bg-[#F4F4F5] disabled:opacity-35 dark:text-[#A1A1AA] dark:hover:bg-[#18181B]"
-                >
-                  <RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />
-                  <span>Reset</span>
-                </button>
-              </div>
-            </div>
+          <div>
+            <h2 className="text-sm font-semibold text-[#18181B] dark:text-[#F4F4F5]">
+              {activeProc.svgTitle}
+            </h2>
+            <p className="text-xs text-[#52525B] dark:text-[#A1A1AA]">
+              {activeProc.svgSubtitle}
+            </p>
           </div>
 
           {/* Diagram + Right Inspector Grid */}
           <div className="grid gap-5 md:grid-cols-12">
-            {/* SVG Plate */}
+            {/* Multi-Mode Surgical Viewport */}
             <div className="min-w-0 md:col-span-8">
-              <div className="overflow-auto rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] p-1.5 dark:border-[#27272A] dark:bg-[#111113]">
-                <div
-                  style={{ width: `${Math.round(svgZoom * 100)}%` }}
-                  className="min-w-full transition-[width] duration-150 ease-out"
-                >
-                  {activeProc.hybridPlate ? (
-                    <HybridAnatomyPlate
-                      procedure={activeProc}
-                      plate={activeProc.hybridPlate}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                      theme={state.theme}
-                    />
-                  ) : activeProc.svgType === 'lapChole' ? (
-                    <LapCholeSvg
-                      hotspots={activeProc.hotspots}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                    />
-                  ) : activeProc.svgType === 'inguinalHernia' ? (
-                    <InguinalHerniaSvg
-                      hotspots={activeProc.hotspots}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                    />
-                  ) : activeProc.svgType === 'thyroidectomy' ? (
-                    <ThyroidectomySvg
-                      hotspots={activeProc.hotspots}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                    />
-                  ) : activeProc.svgType === 'breastSlnb' ? (
-                    <BreastSlnbSvg
-                      hotspots={activeProc.hotspots}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                    />
-                  ) : activeProc.svgType === 'carotidEndarterectomy' ? (
-                    <CarotidEndarterectomySvg
-                      hotspots={activeProc.hotspots}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                    />
-                  ) : (
-                    <AvFistulaSvg
-                      hotspots={activeProc.hotspots}
-                      selectedId={activeHotspot?.id ?? null}
-                      onSelect={handleSelectHotspot}
-                      quizMode={quizLabels}
-                    />
-                  )}
-                </div>
-              </div>
+              <SurgicalViewport
+                procedure={activeProc}
+                selectedHotspotId={activeHotspot?.id ?? null}
+                onSelectHotspot={handleSelectHotspot}
+                quizLabels={quizLabels}
+                onToggleQuizLabels={() => setQuizLabels((prev) => !prev)}
+                theme={state.theme}
+              />
 
               {/* Compact Hotspot Selector Strip */}
               <div className="mt-2.5 flex flex-wrap gap-1.5">

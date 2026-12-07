@@ -9,31 +9,64 @@
   "svgTitle": "Hepatocystic Triangle & Critical View of Safety",
   "svgSubtitle": "Tap any anatomical landmark to review borders, surgical significance, and attending pimp points.",
   "ankiProcedureTag": "Laparoscopic_Cholecystectomy",
-  "hybridPlate": {
-    "assetUrl": "/anatomy/or-lap-chole.svg",
-    "aspectFit": "meet",
-    "compass": { "top": "CEPH", "bottom": "CAUD", "left": "RT", "right": "LT" },
-    "hotspots": [
-      { "id": "liver-edge", "side": "left", "targetX": 318, "targetY": 142, "preferredY": 124, "spotlightRadius": 44 },
-      { "id": "cvs-window", "side": "left", "targetX": 374, "targetY": 158, "preferredY": 172, "spotlightRadius": 36 },
-      { "id": "cystic-duct", "side": "left", "targetX": 378, "targetY": 180, "preferredY": 222, "spotlightRadius": 30, "isRisk": true },
-      { "id": "infundibulum", "side": "left", "targetX": 346, "targetY": 218, "preferredY": 272, "spotlightRadius": 36 },
-      { "id": "common-hepatic-duct", "side": "right", "targetX": 404, "targetY": 142, "preferredY": 136, "spotlightRadius": 30, "isRisk": true },
-      { "id": "cystic-artery", "side": "right", "targetX": 392, "targetY": 162, "preferredY": 186, "spotlightRadius": 28, "isRisk": true },
-      { "id": "hepatocystic-triangle", "side": "right", "targetX": 388, "targetY": 174, "preferredY": 236, "spotlightRadius": 38 },
-      { "id": "common-bile-duct", "side": "right", "targetX": 405, "targetY": 245, "preferredY": 286, "spotlightRadius": 34, "isRisk": true }
-    ],
-    "overlays": [
-      {
-        "id": "cvs-overlay",
-        "label": "Critical View of Safety",
-        "points": "352,148 406,142 406,184 360,198",
-        "badgeX": 496,
-        "badgeY": 100,
-        "tone": "teal",
-        "defaultVisible": true
-      }
-    ]
+  "media": {
+    "intraopPhoto": {
+      "imageUrl": "/or-photos/or-lap-chole.jpg",
+      "caption": "Laparoscopic right upper quadrant view: gallbladder nestled beneath the inferior liver edge (Segments IVb/V) prior to cephalad fundus retraction and hepatocystic triangle dissection.",
+      "credit": "Photo by Hic et nunc via Wikimedia Commons (CC BY-SA 3.0)",
+      "pins": [
+        {
+          "id": "liver-edge",
+          "label": "Inferior Liver Edge (Seg IVb/V)",
+          "x": 685,
+          "y": 215,
+          "pearl": "Retract the gallbladder fundus cephalad over the liver edge toward the right shoulder; stay anterior and superior to Rouviere's sulcus."
+        },
+        {
+          "id": "infundibulum",
+          "label": "Gallbladder Fundus & Body",
+          "x": 395,
+          "y": 265,
+          "pearl": "Retract Hartmann's pouch INFEROLATERALLY (never straight cephalad) to open the angle between the cystic duct and common bile duct."
+        },
+        {
+          "id": "cvs-window",
+          "label": "Cystic Plate / Liver Bed Interface",
+          "x": 492,
+          "y": 208,
+          "pearl": "Clear the lower one-third of the gallbladder off the cystic plate (Strasberg CVS criterion #2) while avoiding Ducts of Luschka and liver-bed bleeding."
+        },
+        {
+          "id": "hepatocystic-triangle",
+          "label": "Hepatocystic Dissection Plane",
+          "x": 415,
+          "y": 342,
+          "pearl": "Sweep omental and peritoneal reflections gently inferomedially to clear all fat and fibrous tissue until ONLY two structures enter the gallbladder."
+        },
+        {
+          "id": "common-bile-duct",
+          "label": "Duodenal / Portal Triad Danger Zone",
+          "x": 448,
+          "y": 475,
+          "isDanger": true,
+          "pearl": "Duodenum and hepatoduodenal ligament (CBD, proper hepatic artery, portal vein) lie deep/inferior here—avoid blind dissection or thermal spread."
+        }
+      ],
+      "overlays": [
+        {
+          "id": "lap-cvs-safe",
+          "label": "Show Critical View of Safety",
+          "tone": "safe",
+          "points": "265,190 545,195 570,355 260,340"
+        },
+        {
+          "id": "lap-danger-zone",
+          "label": "Show Danger Zones",
+          "tone": "danger",
+          "points": "315,405 635,415 620,585 305,570"
+        }
+      ]
+    }
   },
   "hotspots": [
     {

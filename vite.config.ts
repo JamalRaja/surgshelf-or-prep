@@ -36,13 +36,27 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webp,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,jpg,jpeg,png,webp,json,woff2}'],
         runtimeCaching: [
           {
             urlPattern: /\/anatomy\/.*\.(svg|png|webp)$/i,
             handler: 'CacheFirst',
             options: {
               cacheName: 'anatomy-plates-cache',
+              expiration: {
+                maxEntries: 60,
+                maxAgeSeconds: 60 * 60 * 24 * 90,
+              },
+              cacheableResponse: {
+                statuses: [0, 200],
+              },
+            },
+          },
+          {
+            urlPattern: /\/or-photos\/.*\.(jpg|jpeg|png|webp)$/i,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'or-photos-cache',
               expiration: {
                 maxEntries: 60,
                 maxAgeSeconds: 60 * 60 * 24 * 90,

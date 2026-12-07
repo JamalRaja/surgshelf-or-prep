@@ -79,7 +79,7 @@ html.dark {
   --anat-badge-bg: #18181B;
   --anat-label-dim: #A1A1AA;
   --anat-danger: #F87171;
-  --anat-danger-dim-opacity: 0.72;
+  --anat-danger-dim-opacity: 0.78;
 }
 
 @layer base {

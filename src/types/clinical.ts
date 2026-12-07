@@ -1,3 +1,16 @@
+import type { ProcedureMediaConfig } from './or';
+
+export type {
+  IntraopPhotoConfig,
+  IntraopPhotoOverlay,
+  IntraopPhotoPin,
+  OpVideoChapter,
+  OpVideoConfig,
+  ProcedureMediaConfig,
+  SketchfabConfig,
+  SurgicalViewportMode,
+} from './or';
+
 export type YieldTier = 'High Yield' | 'Medium Yield' | 'Low Yield';
 
 export type SiteOfCare = 'Ambulatory' | 'ED' | 'Inpatient';
@@ -166,6 +179,7 @@ export interface OrProcedure {
   ankiProcedureTag: string;
   hotspots: SvgHotspot[];
   hybridPlate?: HybridPlateConfig;
+  media?: ProcedureMediaConfig;
   blueprint: OperativeBlueprint;
   pimpingDeck: PimpingQuestion[];
 }
