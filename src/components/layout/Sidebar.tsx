@@ -1,4 +1,5 @@
 import {
+  Activity,
   BarChart3,
   BookOpen,
   Cloud,
@@ -56,8 +57,9 @@ function SidebarContent({
   const location = useLocation();
   const isOr = location.pathname.startsWith('/or');
   const isSicu = location.pathname.startsWith('/sicu');
+  const isVascular = location.pathname.startsWith('/vascular');
   const isAnalytics = location.pathname.startsWith('/analytics');
-  const isShelf = !isOr && !isSicu && !isAnalytics;
+  const isShelf = !isOr && !isSicu && !isVascular && !isAnalytics;
 
   const navItems = [
     {
@@ -79,6 +81,13 @@ function SidebarContent({
       label: 'SICU Cheatsheet',
       icon: HeartPulse,
       active: isSicu,
+      badge: null as number | null,
+    },
+    {
+      to: '/vascular',
+      label: 'Vascular',
+      icon: Activity,
+      active: isVascular,
       badge: null as number | null,
     },
     {

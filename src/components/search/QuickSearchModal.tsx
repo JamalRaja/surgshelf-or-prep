@@ -17,6 +17,12 @@ import {
   SICU_CALCULATORS_META,
   SICU_MEDICATIONS,
 } from '../../data/sicu';
+import {
+  POSTOP_CHECKLISTS,
+  VASCULAR_ABBREVIATIONS,
+  VASCULAR_CALCULATORS_META,
+  VASCULAR_MEDICATIONS,
+} from '../../data/vascular';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -218,6 +224,119 @@ export function QuickSearchModal({
       });
     }
 
+    // Vascular Rounding & Exam (Pulse Exam Grid, SOAP Template, Post-Op Checklists)
+    items.push(
+      {
+        id: 'vasc-pulse-grid',
+        kind: 'sicu-protocol',
+        title: 'Bilateral Pulse & Doppler Exam Quick-Grid',
+        subtitle: 'Vascular Rounding · Fem / Pop / DP / PT copyable pulse exam',
+        badge: 'VASC',
+        searchPrimary: 'pulse exam doppler grid fem pop dp pt triphasic biphasic monophasic vascular rounding',
+        searchSecondary: 'bilateral pulses venous only copy pulse line pre-rounding',
+        targetPath: '/vascular?tab=rounding&item=pulse-grid',
+      },
+      {
+        id: 'vasc-soap-template',
+        kind: 'sicu-protocol',
+        title: '60-Second Vascular Rounding SOAP Template',
+        subtitle: 'Vascular Rounding · Copyable attending presentation script',
+        badge: 'VASC',
+        searchPrimary: 'vascular soap template rounding presentation script',
+        searchSecondary: 'id pod overnight events vitals exam labs assessment plan',
+        targetPath: '/vascular?tab=rounding&item=soap-template',
+      }
+    );
+
+    for (const chk of POSTOP_CHECKLISTS) {
+      items.push({
+        id: `vasc-${chk.id}`,
+        kind: 'sicu-protocol',
+        title: chk.title,
+        subtitle: `Vascular Rounding Checklist · ${chk.subtitle}`,
+        badge: 'VASC',
+        searchPrimary: `${chk.title} ${chk.subtitle} post-op checklist`.toLowerCase(),
+        searchSecondary: chk.items.map((i) => `${i.label} ${i.detail}`).join(' ').toLowerCase(),
+        targetPath: `/vascular?tab=rounding&item=${encodeURIComponent(chk.id)}`,
+      });
+    }
+
+    // Vascular Abbreviations & Conduits
+    for (const ab of VASCULAR_ABBREVIATIONS) {
+      items.push({
+        id: `vasc-abbrev-${ab.id}`,
+        kind: 'sicu-abbrev',
+        title: `${ab.term} — ${ab.expansion}`,
+        subtitle: `Vascular · ${ab.category}`,
+        badge: 'VASC',
+        searchPrimary: `${ab.term} ${ab.expansion} ${(ab.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${ab.category} ${ab.pearl}`.toLowerCase(),
+        targetPath: `/vascular?tab=abbrevs&item=${encodeURIComponent(ab.id)}`,
+      });
+    }
+
+    // Vascular Medications & Drips
+    for (const med of VASCULAR_MEDICATIONS) {
+      items.push({
+        id: `vasc-med-${med.id}`,
+        kind: 'sicu-med',
+        title: `${med.brand} (${med.generic})`,
+        subtitle: `Vascular Meds · ${med.medClass}`,
+        badge: 'VASC MED',
+        searchPrimary: `${med.brand} ${med.generic} ${(med.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${med.medClass} ${med.pearl}`.toLowerCase(),
+        targetPath: `/vascular?tab=meds&item=${encodeURIComponent(med.id)}`,
+      });
+    }
+
+    // Vascular Criteria Tables
+    items.push(
+      {
+        id: 'vasc-rutherford-ali',
+        kind: 'sicu-protocol',
+        title: 'Rutherford Acute Limb Ischemia (ALI) Classification',
+        subtitle: 'Vascular Criteria · Class I, IIa, IIb, III triage & management',
+        badge: 'CRITERIA',
+        searchPrimary: 'rutherford acute limb ischemia ali class i iia iib iii viable threatened irreversible',
+        searchSecondary: 'sensory loss muscle weakness arterial venous doppler heparin thrombectomy fasciotomy amputation',
+        targetPath: '/vascular?tab=criteria&item=rutherford-ali',
+      },
+      {
+        id: 'vasc-evar-endoleaks',
+        kind: 'sicu-protocol',
+        title: 'EVAR Endoleak Types (I – V)',
+        subtitle: 'Vascular Criteria · Type Ia/Ib, Type II collateral, Type III tear, IV, V',
+        badge: 'CRITERIA',
+        searchPrimary: 'evar endoleak endoleaks type 1 type 2 type 3 type 4 type 5 ia ib ii iii iv v',
+        searchSecondary: 'attachment site ima lumbar collateral graft separation porosity endotension',
+        targetPath: '/vascular?tab=criteria&item=evar-endoleaks',
+      },
+      {
+        id: 'vasc-aaa-carotid',
+        kind: 'sicu-protocol',
+        title: 'AAA Surveillance & Carotid (NASCET) Thresholds',
+        subtitle: 'Vascular Criteria · >= 5.5 cm men / >= 5.0 cm women · Symptomatic vs. Asymptomatic ICA',
+        badge: 'CRITERIA',
+        searchPrimary: 'aaa surveillance repair threshold carotid nascet acas stenosis 5.5 5.0 70%',
+        searchSecondary: 'abdominal aortic aneurysm growth symptomatic asymptomatic cea tcar',
+        targetPath: '/vascular?tab=criteria&item=aaa-carotid',
+      }
+    );
+
+    // Vascular Bedside Calculators
+    for (const calc of VASCULAR_CALCULATORS_META) {
+      items.push({
+        id: `vasc-${calc.id}`,
+        kind: 'sicu-calc',
+        title: calc.title,
+        subtitle: `Vascular Calculator · ${calc.subtitle}`,
+        badge: 'CALC',
+        searchPrimary: `${calc.title} ${calc.keywords}`.toLowerCase(),
+        searchSecondary: calc.subtitle.toLowerCase(),
+        targetPath: `/vascular?tab=criteria&item=${encodeURIComponent(calc.id)}`,
+      });
+    }
+
     return items;
   }, [cases, procedures]);
 
@@ -327,8 +446,8 @@ export function QuickSearchModal({
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder='Search cases, OR anatomy, or SICU (e.g. "Levophed", "Cordis", "BIG 2", "Parkland")...'
-          aria-label="Quick search cases, procedures, anatomical hotspots, and SICU cheatsheet"
+          placeholder='Search cases, OR anatomy, SICU, or Vascular (e.g. "Rutherford", "Endoleak", "Cardene", "ABI", "BIG 2")...'
+          aria-label="Quick search cases, procedures, anatomy, SICU, and vascular cheatsheet"
           className="w-full bg-transparent text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none dark:text-[#F4F4F5] dark:placeholder-[#52525B]"
         />
         <button
