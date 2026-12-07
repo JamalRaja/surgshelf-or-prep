@@ -428,6 +428,18 @@ export function QuickSearchModal({
           .join(' ')
           .toLowerCase(),
         targetPath: '/or-survival?tab=knots&item=knots-table',
+      },
+      {
+        id: 'app-about-clinical-spec',
+        kind: 'sicu-protocol',
+        title: 'About & Clinical Specification',
+        subtitle: 'Zero-PHI Privacy · Educational Disclaimer · Install Offline (PWA) · Keyboard Shortcuts · Report Error',
+        badge: 'SPEC',
+        searchPrimary:
+          'about privacy disclaimer install offline pwa keyboard shortcuts report error clinical spec',
+        searchSecondary:
+          'zero-phi local-first storage mit license github suggest case jamal raja sabiston zollinger sages',
+        targetPath: '/about',
       }
     );
 

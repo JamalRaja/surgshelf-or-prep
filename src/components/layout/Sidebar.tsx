@@ -8,6 +8,7 @@ import {
   Download,
   ExternalLink,
   HeartPulse,
+  Info,
   Moon,
   PanelLeftClose,
   Scissors,
@@ -63,7 +64,8 @@ function SidebarContent({
   const isSicu = location.pathname.startsWith('/sicu');
   const isVascular = location.pathname.startsWith('/vascular');
   const isAnalytics = location.pathname.startsWith('/analytics');
-  const isShelf = !isOr && !isOrSurvival && !isSicu && !isVascular && !isAnalytics;
+  const isAbout = location.pathname.startsWith('/about');
+  const isShelf = !isOr && !isOrSurvival && !isSicu && !isVascular && !isAnalytics && !isAbout;
 
   const navItems = [
     {
@@ -237,23 +239,23 @@ function SidebarContent({
         </div>
       </div>
 
-      {/* Bottom Footer: Theme Toggle + Sync Pill + Discreet Disclaimer */}
+      {/* Bottom Footer: Theme Toggle + Sync Pill + Quiet About Link */}
       <div className="space-y-2.5 border-t border-[#E4E4E7] p-3 dark:border-[#27272A]">
-        <div className="flex items-center justify-between gap-2">
+        <div className="flex items-center justify-between gap-1.5">
           <button
             type="button"
             onClick={onToggleTheme}
             aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-150 hover:bg-[#F4F4F5] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:bg-[#18181B]"
+            className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-150 hover:bg-[#F4F4F5] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:bg-[#18181B]"
           >
             {theme === 'dark' ? (
               <>
-                <Sun strokeWidth={1.5} className="h-4 w-4 text-[#A1A1AA]" />
+                <Sun strokeWidth={1.5} className="h-3.5 w-3.5 text-[#A1A1AA]" />
                 <span>Light</span>
               </>
             ) : (
               <>
-                <Moon strokeWidth={1.5} className="h-4 w-4 text-[#52525B]" />
+                <Moon strokeWidth={1.5} className="h-3.5 w-3.5 text-[#52525B]" />
                 <span>Dark</span>
               </>
             )}
@@ -262,7 +264,7 @@ function SidebarContent({
           <button
             type="button"
             onClick={handleSyncClick}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
+            className="inline-flex items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-1.5 font-mono text-[11px] font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
           >
             {isOffline ? (
               <>
@@ -282,6 +284,21 @@ function SidebarContent({
               </>
             )}
           </button>
+
+          <Link
+            to="/about"
+            onClick={onNavigateItem}
+            data-testid="sidebar-footer-about"
+            className={cn(
+              'inline-flex items-center gap-1 rounded-md px-1.5 py-1.5 text-xs transition-colors duration-150',
+              isAbout
+                ? 'font-medium text-[#0F766E] dark:text-[#14B8A6]'
+                : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
+            )}
+          >
+            <Info strokeWidth={1.5} className="h-3.5 w-3.5" />
+            <span>About</span>
+          </Link>
         </div>
 
         <div className="space-y-1.5 pt-1 text-[11px] leading-snug text-[#52525B] dark:text-[#A1A1AA]">

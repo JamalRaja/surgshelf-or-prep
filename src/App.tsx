@@ -28,6 +28,7 @@ const OrSurvivalMode = lazy(() => import('./components/orSurvival/OrSurvivalMode
 const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const VascularMode = lazy(() => import('./components/vascular/VascularMode'));
 const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
+const AboutPage = lazy(() => import('./pages/AboutPage'));
 
 function ModeLoadingFallback() {
   return (
@@ -140,6 +141,9 @@ export default function App() {
     if (path.startsWith('/analytics')) {
       return [{ label: 'NBME Analytics' }];
     }
+    if (path.startsWith('/about')) {
+      return [{ label: 'About & Clinical Spec' }];
+    }
     if (path.startsWith('/or/')) {
       const slug = path.slice(4);
       const proc = findProcedureByParam(ALL_PROCEDURES, slug);
@@ -173,7 +177,8 @@ export default function App() {
     !location.pathname.startsWith('/or') &&
     !location.pathname.startsWith('/sicu') &&
     !location.pathname.startsWith('/vascular') &&
-    !location.pathname.startsWith('/analytics');
+    !location.pathname.startsWith('/analytics') &&
+    !location.pathname.startsWith('/about');
 
   const directPath = `${location.pathname}${location.search}`;
 
@@ -396,6 +401,7 @@ export default function App() {
               <Route path="/sicu" element={<SicuMode />} />
               <Route path="/vascular" element={<VascularMode />} />
               <Route path="/analytics" element={analyticsElement} />
+              <Route path="/about" element={<AboutPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>
