@@ -12,10 +12,10 @@ function parsePositive(raw: string): number | null {
   return Number.isFinite(n) && n > 0 ? n : null;
 }
 
-function parseFinite(raw: string): number | null {
+function parseNonNegative(raw: string): number | null {
   if (!raw.trim()) return null;
   const n = Number(raw);
-  return Number.isFinite(n) ? n : null;
+  return Number.isFinite(n) && n >= 0 ? n : null;
 }
 
 const RULE_OF_9S = [
@@ -174,8 +174,8 @@ export function SicuCalculators({ highlightedId }: SicuCalculatorsProps) {
           return cm !== null ? cm / 2.54 : null;
         })()
       : (() => {
-          const ft = parseFinite(ibwFt);
-          const inches = parseFinite(ibwIn);
+          const ft = parseNonNegative(ibwFt);
+          const inches = parseNonNegative(ibwIn);
           if (ft === null && inches === null) return null;
           const total = (ft ?? 0) * 12 + (inches ?? 0);
           return total > 0 ? total : null;
@@ -199,22 +199,23 @@ export function SicuCalculators({ highlightedId }: SicuCalculatorsProps) {
       : null;
 
   // --- Computed: 5. AG & Winter's ---
-  const nNa = parseFinite(agNa);
-  const nCl = parseFinite(agCl);
+  const nNa = parsePositive(agNa);
+  const nCl = parsePositive(agCl);
   const nHco3 = parsePositive(agHco3);
-  const nAlb = parseFinite(agAlb) ?? 4.0;
+  const nAlb = agAlb.trim() === '' ? 4.0 : parseNonNegative(agAlb);
   const anionGap =
     nNa !== null && nCl !== null && nHco3 !== null ? nNa - (nCl + nHco3) : null;
-  const correctedAg = anionGap !== null ? anionGap + 2.5 * (4.0 - nAlb) : null;
+  const correctedAg =
+    anionGap !== null && nAlb !== null ? anionGap + 2.5 * (4.0 - nAlb) : null;
   const wintersMid = nHco3 !== null ? 1.5 * nHco3 + 8 : null;
 
   // --- Computed: 6. Corrected Ca & Na ---
   const vCa = parsePositive(corrCa);
-  const vAlb = parseFinite(corrAlb);
+  const vAlb = parseNonNegative(corrAlb);
   const correctedCa = vCa !== null && vAlb !== null ? vCa + 0.8 * (4.0 - vAlb) : null;
 
   const vNa = parsePositive(corrNa);
-  const vGlu = parseFinite(corrGlu);
+  const vGlu = parsePositive(corrGlu);
   const naFactor = vGlu !== null && vGlu > 400 ? 0.024 : 0.016;
   const correctedNa =
     vNa !== null && vGlu !== null ? vNa + naFactor * (vGlu - 100) : null;
@@ -282,7 +283,7 @@ export function SicuCalculators({ highlightedId }: SicuCalculatorsProps) {
                 key={part.label}
                 type="button"
                 onClick={() => {
-                  const current = parseFinite(burnTbsa) ?? 0;
+                  const current = parseNonNegative(burnTbsa) ?? 0;
                   setBurnTbsa(String(Math.min(100, current + part.pct)));
                 }}
                 className="rounded border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-mono text-[10px] font-medium tabular-nums text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#14B8A6]"

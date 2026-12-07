@@ -12,6 +12,7 @@ import {
 import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
+import { PageHeader } from '../layout/PageHeader';
 import { VascularRounding } from './VascularRounding';
 import { VascularCriteriaAndCalcs } from './VascularCriteriaAndCalcs';
 
@@ -122,17 +123,11 @@ export default function VascularMode() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Header */}
-      <header className="space-y-1">
-        <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
-          OFFLINE VASCULAR FLOOR &amp; OR REFERENCE
-        </div>
-        <h1 className="text-2xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
-          Vascular Surgery Cheatsheet &amp; Rounding
-        </h1>
-        <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">
-          Bilateral pulse/Doppler grid, post-op checklists, conduits, drips, Rutherford ALI, EVAR endoleaks, ABI &amp; WIfI.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="OFFLINE VASCULAR FLOOR & OR REFERENCE"
+        title="Vascular Surgery Cheatsheet & Rounding"
+        subtitle="Bilateral pulse/Doppler grid, post-op checklists, conduits, drips, Rutherford ALI, EVAR endoleaks, ABI & WIfI."
+      />
 
       {/* Sub-Tabs */}
       <Tabs<VascularTab>

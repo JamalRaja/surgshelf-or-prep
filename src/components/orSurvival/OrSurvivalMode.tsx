@@ -15,6 +15,7 @@ import {
 import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
+import { PageHeader } from '../layout/PageHeader';
 import { InstrumentSilhouette } from './InstrumentSilhouettes';
 import { LaparoscopyTab } from './LaparoscopyTab';
 import { KnotsAndSterileTab } from './KnotsAndSterileTab';
@@ -183,51 +184,44 @@ export default function OrSurvivalMode() {
   return (
     <div className="mx-auto max-w-5xl space-y-6">
       {/* Header + Quiz Mode Toggle */}
-      <header className="flex flex-wrap items-end justify-between gap-4">
-        <div className="space-y-1">
-          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
-            OFFLINE PRE-SCRUB FIELD MANUAL
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
-            OR Survival
-          </h1>
-          <p className="text-sm text-[#52525B] dark:text-[#A1A1AA]">
-            Look-alike surgical instruments, suture cutting lengths, 30° laparoscope optics, and knot/sterile field mechanics.
-          </p>
-        </div>
-
-        <div className="flex items-center gap-2">
-          {quizMode && revealedCount > 0 && (
+      <PageHeader
+        eyebrow="OFFLINE PRE-SCRUB FIELD MANUAL"
+        title="OR Survival"
+        subtitle="Look-alike surgical instruments, suture cutting lengths, 30° laparoscope optics, and knot/sterile field mechanics."
+        actions={
+          <div className="flex items-center gap-2">
+            {quizMode && revealedCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setRevealedKeys({})}
+                className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
+              >
+                <RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />
+                <span>Re-hide ({revealedCount})</span>
+              </button>
+            )}
             <button
               type="button"
-              onClick={() => setRevealedKeys({})}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
+              data-testid="or-survival-quiz-toggle"
+              aria-pressed={quizMode}
+              onClick={handleToggleQuizMode}
+              className={cn(
+                'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors duration-150',
+                quizMode
+                  ? 'border-[#0F766E] bg-[#0F766E] text-white dark:border-[#14B8A6] dark:bg-[#14B8A6] dark:text-[#09090B]'
+                  : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#18181B] hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6]'
+              )}
             >
-              <RotateCcw strokeWidth={1.5} className="h-3.5 w-3.5" />
-              <span>Re-hide ({revealedCount})</span>
+              {quizMode ? (
+                <EyeOff strokeWidth={1.5} className="h-3.5 w-3.5" />
+              ) : (
+                <Eye strokeWidth={1.5} className="h-3.5 w-3.5" />
+              )}
+              <span>{quizMode ? 'Quiz Mode: ON (Tap to Reveal)' : 'Quiz Mode'}</span>
             </button>
-          )}
-          <button
-            type="button"
-            data-testid="or-survival-quiz-toggle"
-            aria-pressed={quizMode}
-            onClick={handleToggleQuizMode}
-            className={cn(
-              'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium transition-colors duration-150',
-              quizMode
-                ? 'border-[#0F766E] bg-[#0F766E] text-white dark:border-[#14B8A6] dark:bg-[#14B8A6] dark:text-[#09090B]'
-                : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#18181B] hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6]'
-            )}
-          >
-            {quizMode ? (
-              <EyeOff strokeWidth={1.5} className="h-3.5 w-3.5" />
-            ) : (
-              <Eye strokeWidth={1.5} className="h-3.5 w-3.5" />
-            )}
-            <span>{quizMode ? 'Quiz Mode: ON (Tap to Reveal)' : 'Quiz Mode'}</span>
-          </button>
-        </div>
-      </header>
+          </div>
+        }
+      />
 
       {/* Sub-Tabs */}
       <Tabs<OrSurvivalTab>

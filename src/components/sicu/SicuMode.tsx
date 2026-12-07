@@ -17,6 +17,7 @@ import {
 import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
+import { PageHeader } from '../layout/PageHeader';
 import { SicuCalculators } from './SicuCalculators';
 
 type SicuTab = 'abbrevs' | 'meds' | 'protocols' | 'calculators';
@@ -144,18 +145,11 @@ export default function SicuMode() {
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
       {/* Page Header */}
-      <header className="border-b border-[#E4E4E7] pb-5 dark:border-[#27272A]">
-        <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
-          OFFLINE BEDSIDE REFERENCE · PRE-ROUNDS &amp; CROSS-COVER
-        </div>
-        <h1 className="mt-1 text-2xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
-          SICU Cheatsheet
-        </h1>
-        <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-          Lines, drains, bidirectional brand/generic ICU medications, BIG 1–3 trauma protocols, and
-          zero-latency bedside calculators.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="OFFLINE BEDSIDE REFERENCE · PRE-ROUNDS & CROSS-COVER"
+        title="SICU Cheatsheet"
+        subtitle="Lines, drains, bidirectional brand/generic ICU medications, BIG 1–3 trauma protocols, and zero-latency bedside calculators."
+      />
 
       {/* 4 Sub-Tabs */}
       <Tabs

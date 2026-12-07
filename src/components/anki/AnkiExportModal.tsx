@@ -15,6 +15,8 @@ import { DEFAULT_ANKI_DECK } from '../../config';
 import type { PersistedState } from '../../types/clinical';
 import {
   buildAnkiCsv,
+  copyTextToClipboard,
+  formatAnkiCardsAsPlainText,
   getAnkiDeckNames,
   getAnkiModelNames,
   pingAnkiConnect,
@@ -122,9 +124,21 @@ export function AnkiExportModal({
       if (state.clearQueueAfterExport) {
         onClearExportQueue();
       }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : 'Failed to push notes to AnkiConnect.';
-      toast.error('AnkiConnect push failed', { description: msg });
+    } catch {
+      toast('AnkiConnect requires Anki Desktop running locally', {
+        action: {
+          label: 'Copy Cloze Cards',
+          onClick: () => {
+            void copyTextToClipboard(formatAnkiCardsAsPlainText(cards)).then((ok) => {
+              if (ok) {
+                toast.success(
+                  `Copied ${cards.length} cloze card${cards.length === 1 ? '' : 's'} to clipboard`
+                );
+              }
+            });
+          },
+        },
+      });
     } finally {
       setIsPushing(false);
     }

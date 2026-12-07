@@ -12,6 +12,7 @@ import type { OrProcedure, PersistedState, SvgHotspot } from '../../types/clinic
 import { findProcedureByParam, getProcedureSlug } from '../../utils/routes';
 import { cn } from '../../lib/cn';
 import { Sheet } from '../ui/sheet';
+import { PageHeader } from '../layout/PageHeader';
 import { SurgicalViewport } from './SurgicalViewport';
 
 interface OrPrepModeProps {
@@ -237,7 +238,6 @@ export default function OrPrepMode({
                 onSelectHotspot={handleSelectHotspot}
                 quizLabels={quizLabels}
                 onToggleQuizLabels={() => setQuizLabels((prev) => !prev)}
-                theme={state.theme}
               />
 
               {/* Compact Hotspot Selector Strip */}
@@ -462,35 +462,27 @@ export default function OrPrepMode({
   // ==================== PRE-SCRUB HUB DIRECTORY (/or) ====================
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E4E4E7] pb-5 dark:border-[#27272A] sm:flex-row sm:items-end">
-        <div>
-          <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
-            OPERATIVE BRIEFINGS · {procedures.length} PROCEDURES
+      <PageHeader
+        eyebrow={`OPERATIVE BRIEFINGS · ${procedures.length} PROCEDURES`}
+        title="Pre-Scrub OR Prep"
+        subtitle="Interactive intraoperative photography, 3D anatomy, operative video chapters, and 60-second blueprints."
+        actions={
+          <div className="relative w-full sm:w-72">
+            <Search
+              strokeWidth={1.5}
+              className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]"
+            />
+            <input
+              type="text"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder="Filter procedure or landmark..."
+              aria-label="Search OR procedures"
+              className="h-9 w-full rounded-md border border-[#E4E4E7] bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#18181B] placeholder-[#A1A1AA] focus:border-[#0F766E] focus:outline-none dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5] dark:placeholder-[#52525B] dark:focus:border-[#14B8A6]"
+            />
           </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
-            Pre-Scrub OR Prep
-          </h1>
-          <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-            Textbook-grade interactive schematics, 60-second operative blueprints, and attending
-            pimping decks.
-          </p>
-        </div>
-
-        <div className="relative w-full sm:w-72">
-          <Search
-            strokeWidth={1.5}
-            className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#52525B] dark:text-[#A1A1AA]"
-          />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Filter procedure or landmark..."
-            aria-label="Search OR procedures"
-            className="h-9 w-full rounded-md border border-[#E4E4E7] bg-[#FFFFFF] pl-8 pr-3 text-xs text-[#18181B] placeholder-[#A1A1AA] focus:border-[#0F766E] focus:outline-none dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5] dark:placeholder-[#52525B] dark:focus:border-[#14B8A6]"
-          />
-        </div>
-      </div>
+        }
+      />
 
       {filteredProcedures.length === 0 ? (
         <div className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] py-12 text-center dark:border-[#27272A] dark:bg-[#111113]">

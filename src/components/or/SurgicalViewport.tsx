@@ -11,10 +11,9 @@ import {
   ZoomIn,
   ZoomOut,
 } from 'lucide-react';
-import type { OrProcedure, SurgicalViewportMode, ThemeMode } from '../../types/clinical';
+import type { OrProcedure, SurgicalViewportMode } from '../../types/clinical';
 import { cn } from '../../lib/cn';
 import { IntraopPhotoViewer } from './IntraopPhotoViewer';
-import { HybridAnatomyPlate } from './HybridAnatomyPlate';
 import { LapCholeSvg } from './LapCholeSvg';
 import { InguinalHerniaSvg } from './InguinalHerniaSvg';
 import { ThyroidectomySvg } from './ThyroidectomySvg';
@@ -35,7 +34,6 @@ interface SurgicalViewportProps {
   onSelectHotspot: (hotspotId: string) => void;
   quizLabels: boolean;
   onToggleQuizLabels: () => void;
-  theme: ThemeMode;
 }
 
 const MIN_ZOOM = 1;
@@ -48,7 +46,6 @@ export function SurgicalViewport({
   onSelectHotspot,
   quizLabels,
   onToggleQuizLabels,
-  theme,
 }: SurgicalViewportProps) {
   const [photoErrored, setPhotoErrored] = useState(false);
   const [svgZoom, setSvgZoom] = useState<number>(1);
@@ -284,16 +281,7 @@ export function SurgicalViewport({
             style={{ width: `${Math.round(svgZoom * 100)}%` }}
             className="min-w-full transition-[width] duration-150 ease-out"
           >
-            {procedure.hybridPlate ? (
-              <HybridAnatomyPlate
-                procedure={procedure}
-                plate={procedure.hybridPlate}
-                selectedId={selectedHotspotId}
-                onSelect={onSelectHotspot}
-                quizMode={quizLabels}
-                theme={theme}
-              />
-            ) : procedure.svgType === 'lapChole' ? (
+            {procedure.svgType === 'lapChole' ? (
               <LapCholeSvg
                 hotspots={procedure.hotspots}
                 selectedId={selectedHotspotId}

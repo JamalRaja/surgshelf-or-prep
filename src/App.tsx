@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
 import { DEFAULT_ANKI_DECK } from './config';
 import { ALL_CASES, ORGAN_SYSTEMS } from './data/cases';
@@ -11,12 +11,15 @@ import {
   savePersistedState,
 } from './utils/storage';
 import {
+  copyTextToClipboard,
+  formatAnkiCardsAsPlainText,
   generateAnkiCards,
   getAnkiModelNames,
   pingAnkiConnect,
   pushCardsToAnkiConnect,
 } from './utils/anki';
 import { findCaseByParam, findProcedureByParam } from './utils/routes';
+import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader, type BreadcrumbCrumb } from './components/layout/TopHeader';
 import { AnkiExportModal } from './components/anki/AnkiExportModal';
@@ -29,6 +32,7 @@ const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const VascularMode = lazy(() => import('./components/vascular/VascularMode'));
 const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function ModeLoadingFallback() {
   return (
@@ -170,15 +174,14 @@ export default function App() {
       }
       return [{ label: 'Shelf', to: '/' }, { label: slug }];
     }
-    return [{ label: 'Shelf' }, { label: 'Algorithms' }];
+    if (path === '/') {
+      return [{ label: 'Shelf' }, { label: 'Algorithms' }];
+    }
+    return [{ label: 'Not Found' }];
   }, [location.pathname]);
 
   const isShelfRoute =
-    !location.pathname.startsWith('/or') &&
-    !location.pathname.startsWith('/sicu') &&
-    !location.pathname.startsWith('/vascular') &&
-    !location.pathname.startsWith('/analytics') &&
-    !location.pathname.startsWith('/about');
+    location.pathname === '/' || location.pathname.startsWith('/case/');
 
   const directPath = `${location.pathname}${location.search}`;
 
@@ -326,10 +329,20 @@ export default function App() {
         handleClearExportQueue();
       }
     } catch {
-      toast('Anki Desktop not detected — opened Export panel', {
-        description: 'Copy the AnkiConnect snippet or download the RFC-4180 CSV fallback.',
+      toast('AnkiConnect requires Anki Desktop running locally', {
+        action: {
+          label: 'Copy Cloze Cards',
+          onClick: () => {
+            void copyTextToClipboard(formatAnkiCardsAsPlainText(ankiCards)).then((ok) => {
+              if (ok) {
+                toast.success(
+                  `Copied ${ankiCards.length} cloze card${ankiCards.length === 1 ? '' : 's'} to clipboard`
+                );
+              }
+            });
+          },
+        },
       });
-      setIsAnkiModalOpen(true);
     }
   }, [ankiCards, state.clearQueueAfterExport, handleClearExportQueue]);
 
@@ -391,20 +404,22 @@ export default function App() {
         />
 
         <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
-          <Suspense fallback={<ModeLoadingFallback />}>
-            <Routes>
-              <Route path="/" element={shelfElement} />
-              <Route path="/case/:caseId" element={shelfElement} />
-              <Route path="/or" element={orElement} />
-              <Route path="/or/:procedureId" element={orElement} />
-              <Route path="/or-survival" element={<OrSurvivalMode />} />
-              <Route path="/sicu" element={<SicuMode />} />
-              <Route path="/vascular" element={<VascularMode />} />
-              <Route path="/analytics" element={analyticsElement} />
-              <Route path="/about" element={<AboutPage />} />
-              <Route path="*" element={<Navigate to="/" replace />} />
-            </Routes>
-          </Suspense>
+          <ErrorBoundary>
+            <Suspense fallback={<ModeLoadingFallback />}>
+              <Routes>
+                <Route path="/" element={shelfElement} />
+                <Route path="/case/:caseId" element={shelfElement} />
+                <Route path="/or" element={orElement} />
+                <Route path="/or/:procedureId" element={orElement} />
+                <Route path="/or-survival" element={<OrSurvivalMode />} />
+                <Route path="/sicu" element={<SicuMode />} />
+                <Route path="/vascular" element={<VascularMode />} />
+                <Route path="/analytics" element={analyticsElement} />
+                <Route path="/about" element={<AboutPage />} />
+                <Route path="*" element={<NotFoundPage />} />
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </main>
       </div>
 

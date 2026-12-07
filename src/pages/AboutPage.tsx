@@ -1,5 +1,6 @@
 import { ExternalLink, HardDrive, ShieldCheck, WifiOff } from 'lucide-react';
 import { Kbd } from '../components/ui/kbd';
+import { PageHeader } from '../components/layout/PageHeader';
 
 const CLINICAL_SOURCES = [
   {
@@ -44,26 +45,14 @@ export default function AboutPage() {
   return (
     <article className="mx-auto max-w-2xl pb-16">
       {/* 1. Header & Clinical Scope */}
-      <header className="pb-6">
-        <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
-          CLINICAL SPECIFICATION · OFFLINE-FIRST PWA
-        </div>
-        <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
-          SurgShelf &amp; OR Prep
-        </h1>
-        <p className="mt-3 text-sm leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-          A free, open-source, offline-capable study and ward reference built to unify NBME Surgery
-          Shelf decision algorithms, pre-scrub operative briefings, and bedside ICU and vascular
-          references in a single fast interface—without paywalls, clutter, or hospital dead-zone
-          lag.
-        </p>
-      </header>
+      <PageHeader
+        eyebrow="CLINICAL SPECIFICATION · OFFLINE-FIRST PWA"
+        title="SurgShelf & OR Prep"
+        subtitle="A free, open-source, offline-capable study and ward reference built to unify NBME Surgery Shelf decision algorithms, pre-scrub operative briefings, and bedside ICU and vascular references in a single fast interface—without paywalls, clutter, or hospital dead-zone lag."
+      />
 
       {/* 2. Clinical Sources & Methodology */}
-      <section
-        aria-labelledby="about-sources-heading"
-        className="border-t border-[#E4E4E7] py-6 dark:border-[#27272A]"
-      >
+      <section aria-labelledby="about-sources-heading" className="py-6">
         <h2
           id="about-sources-heading"
           className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]"

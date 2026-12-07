@@ -189,6 +189,50 @@ export function triggerCsvDownload(csvContent: string, filename = 'surgshelf-ank
   URL.revokeObjectURL(url);
 }
 
+function stripAnkiHtml(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, '\n')
+    .replace(/<\/?[^>]+>/g, '')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .trim();
+}
+
+export function formatAnkiCardsAsPlainText(cards: AnkiCard[]): string {
+  return cards
+    .map(
+      (card, idx) =>
+        `--- Card ${idx + 1} (${card.sourceLabel}) ---\n${stripAnkiHtml(card.text)}\n\nExtra:\n${stripAnkiHtml(card.extra)}\n\nTags: ${card.tags.join(' ')}`
+    )
+    .join('\n\n');
+}
+
+export async function copyTextToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // Fallback below
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 // ============================================================================
 // AnkiConnect v6 Client (http://127.0.0.1:8765)
 // ============================================================================

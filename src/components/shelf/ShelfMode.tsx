@@ -28,6 +28,7 @@ import { parseVitalsWithFlags } from '../../utils/vitalFlags';
 import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Progress } from '../ui/progress';
+import { PageHeader } from '../layout/PageHeader';
 
 interface ShelfModeProps {
   cases: ShelfCase[];
@@ -1072,28 +1073,21 @@ export default function ShelfMode({
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
       {/* Header Row */}
-      <div className="flex flex-col justify-between gap-4 border-b border-[#E4E4E7] pb-5 dark:border-[#27272A] sm:flex-row sm:items-end">
-        <div>
-          <div className="font-mono text-[11px] font-medium uppercase tracking-wider tabular-nums text-[#0F766E] dark:text-[#14B8A6]">
-            NBME SURGERY SHELF · {cases.length} ALGORITHMS
-          </div>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
-            Shelf Algorithms
-          </h1>
-          <p className="mt-1 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-            Sequential management cases weighted by NBME exam blueprint with distractor breakdowns.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={handleWeightedRandomBlock}
-          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#0D665F] dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
-        >
-          <Shuffle strokeWidth={1.5} className="h-4 w-4" />
-          <span>Weighted Random Block</span>
-        </button>
-      </div>
+      <PageHeader
+        eyebrow={`NBME SURGERY SHELF · ${cases.length} ALGORITHMS`}
+        title="Shelf Algorithms"
+        subtitle="Sequential management cases weighted by NBME exam blueprint with distractor breakdowns."
+        actions={
+          <button
+            type="button"
+            onClick={handleWeightedRandomBlock}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#0F766E] px-3.5 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#0D665F] dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
+          >
+            <Shuffle strokeWidth={1.5} className="h-4 w-4" />
+            <span>Weighted Random Block</span>
+          </button>
+        }
+      />
 
       {/* All Cases / Due Today View Tabs */}
       <div

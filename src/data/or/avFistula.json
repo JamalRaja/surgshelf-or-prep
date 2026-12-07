@@ -9,32 +9,6 @@
   "svgTitle": "Upper-Extremity Dialysis Access Anatomy & Nerve Danger Zones",
   "svgSubtitle": "Tap any artery, vein, nerve, or anastomosis landmark to review the 'Fistula First' hierarchy and pimp points.",
   "ankiProcedureTag": "AV_Fistula_Creation",
-  "hybridPlate": {
-    "assetUrl": "/anatomy/or-av-fistula.svg",
-    "aspectFit": "meet",
-    "compass": { "top": "LAT", "bottom": "MED", "left": "DIST", "right": "PROX" },
-    "hotspots": [
-      { "id": "sbrn", "side": "left", "targetX": 342, "targetY": 200, "preferredY": 168, "spotlightRadius": 32, "isRisk": true },
-      { "id": "cephalic-vein-wrist", "side": "left", "targetX": 392, "targetY": 232, "preferredY": 220, "spotlightRadius": 34 },
-      { "id": "anastomosis-thrill", "side": "left", "targetX": 464, "targetY": 268, "preferredY": 274, "spotlightRadius": 36 },
-      { "id": "radial-artery", "side": "left", "targetX": 482, "targetY": 280, "preferredY": 328, "spotlightRadius": 32, "isRisk": true },
-      { "id": "cephalic-vein-arm", "side": "right", "targetX": 494, "targetY": 262, "preferredY": 196, "spotlightRadius": 34 },
-      { "id": "median-nerve", "side": "right", "targetX": 532, "targetY": 270, "preferredY": 246, "spotlightRadius": 30, "isRisk": true },
-      { "id": "brachial-artery", "side": "right", "targetX": 548, "targetY": 278, "preferredY": 296, "spotlightRadius": 34, "isRisk": true },
-      { "id": "basilic-vein", "side": "right", "targetX": 544, "targetY": 296, "preferredY": 346, "spotlightRadius": 34 }
-    ],
-    "overlays": [
-      {
-        "id": "safe-puncture-zone",
-        "label": "Safe Puncture Zone",
-        "d": "M 458 264 C 466 248 502 248 510 266 C 514 280 502 300 482 300 C 460 300 452 282 458 264 Z",
-        "badgeX": 484,
-        "badgeY": 224,
-        "tone": "teal",
-        "defaultVisible": true
-      }
-    ]
-  },
   "hotspots": [
     {
       "id": "radial-artery",

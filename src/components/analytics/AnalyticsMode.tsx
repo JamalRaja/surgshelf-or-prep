@@ -10,6 +10,7 @@ import {
 import { makeMissedNodeKey } from '../../utils/storage';
 import { getCaseSlug } from '../../utils/routes';
 import { Progress } from '../ui/progress';
+import { PageHeader } from '../layout/PageHeader';
 
 interface AnalyticsModeProps {
   cases: ShelfCase[];
@@ -149,14 +150,10 @@ export default function AnalyticsMode({ cases, state }: AnalyticsModeProps) {
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
       {/* Header */}
-      <header className="border-b border-[#E4E4E7] pb-5 dark:border-[#27272A]">
-        <div className="font-mono text-[11px] font-medium uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
-          NBME BLUEPRINT PERFORMANCE · ROI ENGINE
-        </div>
-        <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">
-          <h1 className="text-2xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] dark:text-[#F4F4F5]">
-            NBME Analytics
-          </h1>
+      <PageHeader
+        eyebrow="NBME BLUEPRINT PERFORMANCE · ROI ENGINE"
+        title="NBME Analytics"
+        actions={
           <div className="font-mono text-xs tabular-nums text-[#52525B] dark:text-[#A1A1AA]">
             OVERALL ACCURACY:{' '}
             <span className="font-semibold text-[#18181B] dark:text-[#F4F4F5]">
@@ -164,8 +161,8 @@ export default function AnalyticsMode({ cases, state }: AnalyticsModeProps) {
             </span>{' '}
             ({totalCorrect}/{totalAttempted} nodes)
           </div>
-        </div>
-      </header>
+        }
+      />
 
       {/* Designed Empty State when 0 nodes have been completed */}
       {totalAttempted === 0 ? (
