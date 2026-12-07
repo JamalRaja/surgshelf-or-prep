@@ -24,6 +24,7 @@ import { QuickSearchModal } from './components/search/QuickSearchModal';
 
 const ShelfMode = lazy(() => import('./components/shelf/ShelfMode'));
 const OrPrepMode = lazy(() => import('./components/or/OrPrepMode'));
+const OrSurvivalMode = lazy(() => import('./components/orSurvival/OrSurvivalMode'));
 const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const VascularMode = lazy(() => import('./components/vascular/VascularMode'));
 const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
@@ -127,6 +128,9 @@ export default function App() {
   // Compute clean TopHeader breadcrumbs from current route
   const breadcrumbs = useMemo<BreadcrumbCrumb[]>(() => {
     const path = location.pathname;
+    if (path.startsWith('/or-survival')) {
+      return [{ label: 'OR Survival' }];
+    }
     if (path.startsWith('/sicu')) {
       return [{ label: 'SICU Cheatsheet' }];
     }
@@ -388,6 +392,7 @@ export default function App() {
               <Route path="/case/:caseId" element={shelfElement} />
               <Route path="/or" element={orElement} />
               <Route path="/or/:procedureId" element={orElement} />
+              <Route path="/or-survival" element={<OrSurvivalMode />} />
               <Route path="/sicu" element={<SicuMode />} />
               <Route path="/vascular" element={<VascularMode />} />
               <Route path="/analytics" element={analyticsElement} />

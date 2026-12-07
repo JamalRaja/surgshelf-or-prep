@@ -2,6 +2,7 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  ClipboardCheck,
   Cloud,
   CloudOff,
   Download,
@@ -55,11 +56,14 @@ function SidebarContent({
   isMobileDrawer?: boolean;
 }) {
   const location = useLocation();
-  const isOr = location.pathname.startsWith('/or');
+  const isOrSurvival = location.pathname.startsWith('/or-survival');
+  const isOr =
+    !isOrSurvival &&
+    (location.pathname === '/or' || location.pathname.startsWith('/or/'));
   const isSicu = location.pathname.startsWith('/sicu');
   const isVascular = location.pathname.startsWith('/vascular');
   const isAnalytics = location.pathname.startsWith('/analytics');
-  const isShelf = !isOr && !isSicu && !isVascular && !isAnalytics;
+  const isShelf = !isOr && !isOrSurvival && !isSicu && !isVascular && !isAnalytics;
 
   const navItems = [
     {
@@ -74,6 +78,13 @@ function SidebarContent({
       label: 'Pre-Scrub OR',
       icon: Scissors,
       active: isOr,
+      badge: null as number | null,
+    },
+    {
+      to: '/or-survival',
+      label: 'OR Survival',
+      icon: ClipboardCheck,
+      active: isOrSurvival,
       badge: null as number | null,
     },
     {

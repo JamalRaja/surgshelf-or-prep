@@ -23,6 +23,13 @@ import {
   VASCULAR_CALCULATORS_META,
   VASCULAR_MEDICATIONS,
 } from '../../data/vascular';
+import {
+  CUTTING_LENGTH_RULES,
+  KNOT_RULES,
+  LOOK_ALIKE_GROUPS,
+  OR_INSTRUMENTS,
+  OR_SUTURES,
+} from '../../data/orSurvival';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -337,6 +344,93 @@ export function QuickSearchModal({
       });
     }
 
+    // OR Survival: Look-Alike Instrument Pairs
+    for (const group of LOOK_ALIKE_GROUPS) {
+      items.push({
+        id: `orsurv-${group.id}`,
+        kind: 'procedure',
+        title: group.title,
+        subtitle: `OR Survival Look-Alikes · ${group.subtitle}`,
+        badge: 'OR SURV',
+        searchPrimary: `${group.title} ${group.items.map((i) => i.name).join(' ')}`.toLowerCase(),
+        searchSecondary: group.items
+          .map((i) => `${i.keyDifferentiator} ${i.primaryUse} ${i.trap ?? ''}`)
+          .join(' ')
+          .toLowerCase(),
+        targetPath: `/or-survival?tab=instruments&item=${encodeURIComponent(group.id)}`,
+      });
+    }
+
+    // OR Survival: Full Instrument List
+    for (const inst of OR_INSTRUMENTS) {
+      items.push({
+        id: `orsurv-${inst.id}`,
+        kind: 'procedure',
+        title: inst.name,
+        subtitle: `OR Survival · ${inst.category} — ${inst.visualTell}`,
+        badge: 'INST',
+        searchPrimary: `${inst.name} ${(inst.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${inst.category} ${inst.visualTell} ${inst.primaryUse} ${inst.neverUseOn ?? ''}`.toLowerCase(),
+        targetPath: `/or-survival?tab=instruments&item=${encodeURIComponent(inst.id)}`,
+      });
+    }
+
+    // OR Survival: Suture Cutting Length Rules
+    items.push({
+      id: 'orsurv-cut-lengths',
+      kind: 'sicu-protocol',
+      title: 'Suture Cutting Length Rules (Braided 1–2 mm vs. Mono 3–5 mm)',
+      subtitle: 'OR Survival · Cut length, buried subcuticular flush, 45° tip mechanics',
+      badge: 'SUTURE',
+      searchPrimary: 'cut length cutting length suture tail length braided monofilament buried knot',
+      searchSecondary: CUTTING_LENGTH_RULES.map(
+        (r) => `${r.sutureGroup} ${r.cutLength} ${r.rationale}`
+      )
+        .join(' ')
+        .toLowerCase(),
+      targetPath: '/or-survival?tab=sutures&item=suture-cutting-rules',
+    });
+
+    // OR Survival: Suture Matrix
+    for (const sut of OR_SUTURES) {
+      items.push({
+        id: `orsurv-${sut.id}`,
+        kind: 'sicu-abbrev',
+        title: `${sut.brand} (${sut.generic})`,
+        subtitle: `OR Survival Sutures · ${sut.absorbable ? 'Absorbable' : 'Non-Absorbable'} ${sut.filament} · Cut ${sut.cutLength}`,
+        badge: 'SUTURE',
+        searchPrimary: `${sut.brand} ${sut.generic} ${(sut.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${sut.filament} ${sut.absorptionTensile} ${sut.commonSizes} ${sut.bestTissue} ${sut.cutLength}`.toLowerCase(),
+        targetPath: `/or-survival?tab=sutures&item=${encodeURIComponent(sut.id)}`,
+      });
+    }
+
+    // OR Survival: Laparoscopy & Knots/Sterile
+    items.push(
+      {
+        id: 'orsurv-30-scope',
+        kind: 'sicu-protocol',
+        title: '30° Laparoscope Light-Cord Rule & Camera Driving',
+        subtitle: 'OR Survival · Interactive light-cord angle schematic + 5 golden rules',
+        badge: 'LAP',
+        searchPrimary: '30 degree 30° laparoscope scope light cord camera driving horizon',
+        searchSecondary: 'pneumoperitoneum co2 12-15 mmhg veress hasson insufflation shoulder pain',
+        targetPath: '/or-survival?tab=laparoscopy&item=lap-30-scope',
+      },
+      {
+        id: 'orsurv-knots-sterile',
+        kind: 'sicu-protocol',
+        title: 'Surgical Knots, Throw Counts & Sterile Field Checklist',
+        subtitle: 'OR Survival · Braided 3–4 vs. Mono 6–8 throws, two-handed tie, sterile zone',
+        badge: 'KNOTS',
+        searchPrimary: 'knots knot tying throw counts square knot surgeon knot granny knot sterile field double glove',
+        searchSecondary: KNOT_RULES.map((k) => `${k.technique} ${k.throwsOrRule} ${k.clinicalPearl}`)
+          .join(' ')
+          .toLowerCase(),
+        targetPath: '/or-survival?tab=knots&item=knots-table',
+      }
+    );
+
     return items;
   }, [cases, procedures]);
 
@@ -446,8 +540,8 @@ export function QuickSearchModal({
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder='Search cases, OR anatomy, SICU, or Vascular (e.g. "Rutherford", "Endoleak", "Cardene", "ABI", "BIG 2")...'
-          aria-label="Quick search cases, procedures, anatomy, SICU, and vascular cheatsheet"
+          placeholder='Search cases, OR Survival, SICU, or Vascular (e.g. "Kelly", "Monocryl", "30 degree", "Cardene", "BIG 2")...'
+          aria-label="Quick search cases, OR procedures, OR survival, SICU, and vascular cheatsheet"
           className="w-full bg-transparent text-sm text-[#18181B] placeholder-[#A1A1AA] focus:outline-none dark:text-[#F4F4F5] dark:placeholder-[#52525B]"
         />
         <button
