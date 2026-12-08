@@ -16,6 +16,7 @@ import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
+import { OrMobileSwitcher } from '../layout/OrMobileSwitcher';
 import { InstrumentSilhouette } from './InstrumentSilhouettes';
 import { LaparoscopyTab } from './LaparoscopyTab';
 import { KnotsAndSterileTab } from './KnotsAndSterileTab';
@@ -183,6 +184,8 @@ export default function OrSurvivalMode() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
+      <OrMobileSwitcher />
+
       {/* Header + Quiz Mode Toggle */}
       <PageHeader
         eyebrow="OFFLINE PRE-SCRUB FIELD MANUAL"

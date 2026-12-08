@@ -37,6 +37,7 @@ import {
   TELEMETRY_RHYTHMS,
 } from '../../data/telemetryRhythms';
 import { ANTIARRHYTHMICS } from '../../data/antiarrhythmics';
+import { PERIOP_MEDS } from '../../data/periopMeds';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -543,6 +544,31 @@ export function QuickSearchModal({
         searchPrimary: `${vw.shortPill} ${vw.agents.join(' ')} ${vw.searchKeywords} action potential`.toLowerCase(),
         searchSecondary: `${vw.classLabel} ${vw.primaryChannel} ${vw.mechanismSummary} ${vw.indications} ${vw.epPearl}`.toLowerCase(),
         targetPath: `/telemetry?tab=antiarrhythmics&item=vw-${encodeURIComponent(vw.id)}`,
+      });
+    }
+
+    // Perioperative Meds: 20 Classes + PAUSE Protocol
+    items.push({
+      id: 'search-periop-pause',
+      kind: 'sicu-protocol',
+      title: 'PAUSE Protocol — DOAC Hold & Warfarin Bridging Matrix',
+      subtitle: 'Perioperative Meds · Apixaban, Rivaroxaban, Dabigatran, BRIDGE trial, Stent DAPT',
+      badge: 'PERIOP',
+      searchPrimary: 'pause protocol doac bridging warfarin bridge trial stent dapt periop meds',
+      searchSecondary: 'eliquis xarelto pradaxa apixaban rivaroxaban dabigatran low high bleeding risk',
+      targetPath: '/periop-meds?tab=anticoag&item=pause-protocol-table',
+    });
+
+    for (const med of PERIOP_MEDS) {
+      items.push({
+        id: `search-${med.id}`,
+        kind: 'sicu-med',
+        title: `${med.drugClass} — ${med.holdWindow}`,
+        subtitle: `Perioperative Meds · ${med.examples}`,
+        badge: 'PERIOP',
+        searchPrimary: `${med.examples} ${med.drugClass} ${med.searchKeywords} ${med.holdWindow}`.toLowerCase(),
+        searchSecondary: `${med.rationale} ${med.resumeRule} ${med.attendingPearl}`.toLowerCase(),
+        targetPath: `/periop-meds?tab=hold-continue&item=${encodeURIComponent(med.id)}`,
       });
     }
 

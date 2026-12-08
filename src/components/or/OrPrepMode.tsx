@@ -13,6 +13,7 @@ import { findProcedureByParam, getProcedureSlug } from '../../utils/routes';
 import { cn } from '../../lib/cn';
 import { Sheet } from '../ui/sheet';
 import { PageHeader } from '../layout/PageHeader';
+import { OrMobileSwitcher } from '../layout/OrMobileSwitcher';
 import { SurgicalViewport } from './SurgicalViewport';
 
 interface OrPrepModeProps {
@@ -462,6 +463,8 @@ export default function OrPrepMode({
   // ==================== PRE-SCRUB HUB DIRECTORY (/or) ====================
   return (
     <div className="mx-auto max-w-4xl space-y-6 pb-12">
+      <OrMobileSwitcher />
+
       <PageHeader
         eyebrow={`OPERATIVE BRIEFINGS · ${procedures.length} PROCEDURES`}
         title="Pre-Scrub OR Prep"

@@ -2,6 +2,7 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  CalendarClock,
   ClipboardCheck,
   Cloud,
   CloudOff,
@@ -63,6 +64,7 @@ function SidebarContent({
 }) {
   const location = useLocation();
   const isOrSurvival = location.pathname.startsWith('/or-survival');
+  const isPeriopMeds = location.pathname.startsWith('/periop-meds');
   const isOr =
     !isOrSurvival &&
     (location.pathname === '/or' || location.pathname.startsWith('/or/'));
@@ -75,6 +77,7 @@ function SidebarContent({
   const isShelf =
     !isOr &&
     !isOrSurvival &&
+    !isPeriopMeds &&
     !isSicu &&
     !isVascular &&
     !isAntibiotics &&
@@ -82,7 +85,7 @@ function SidebarContent({
     !isAnalytics &&
     !isAbout;
 
-  const workspaceItems = [
+  const shelfItems = [
     {
       to: '/',
       label: 'Shelf Algorithms',
@@ -90,6 +93,16 @@ function SidebarContent({
       active: isShelf,
       badge: null as number | null,
     },
+    {
+      to: '/analytics',
+      label: 'NBME Analytics',
+      icon: BarChart3,
+      active: isAnalytics,
+      badge: dueCount > 0 ? dueCount : null,
+    },
+  ];
+
+  const orItems = [
     {
       to: '/or',
       label: 'Pre-Scrub OR',
@@ -105,11 +118,11 @@ function SidebarContent({
       badge: null as number | null,
     },
     {
-      to: '/analytics',
-      label: 'NBME Analytics',
-      icon: BarChart3,
-      active: isAnalytics,
-      badge: dueCount > 0 ? dueCount : null,
+      to: '/periop-meds',
+      label: 'Periop Meds',
+      icon: CalendarClock,
+      active: isPeriopMeds,
+      badge: null as number | null,
     },
   ];
 
@@ -200,9 +213,9 @@ function SidebarContent({
 
         <nav aria-label="Primary Navigation" className="space-y-0.5 p-2.5">
           <div className="px-2.5 pb-1.5 pt-2 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-            Workspace
+            Shelf
           </div>
-          {workspaceItems.map((item) => {
+          {shelfItems.map((item) => {
             const Icon = item.icon;
             return (
               <Link
@@ -240,7 +253,40 @@ function SidebarContent({
             );
           })}
 
-          <div className="px-2.5 pb-1.5 pt-4 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+          <div className="px-2.5 pb-1.5 pt-3.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+            Operating Room
+          </div>
+          {orItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onNavigateItem}
+                className={cn(
+                  'flex items-center justify-between rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
+                  item.active
+                    ? 'bg-[#F4F4F5] text-[#18181B] dark:bg-[#18181B] dark:text-[#F4F4F5]'
+                    : 'text-[#52525B] hover:bg-[#FAFAFA] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]/60 dark:hover:text-[#F4F4F5]'
+                )}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon
+                    strokeWidth={1.5}
+                    className={cn(
+                      'h-4 w-4',
+                      item.active
+                        ? 'text-[#0F766E] dark:text-[#14B8A6]'
+                        : 'text-[#52525B] dark:text-[#A1A1AA]'
+                    )}
+                  />
+                  <span>{item.label}</span>
+                </span>
+              </Link>
+            );
+          })}
+
+          <div className="px-2.5 pb-1.5 pt-3.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
             Wards &amp; ICU
           </div>
           {wardsItems.map((item) => {

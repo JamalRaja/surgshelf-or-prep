@@ -29,6 +29,7 @@ import { QuickSearchModal } from './components/search/QuickSearchModal';
 const ShelfMode = lazy(() => import('./components/shelf/ShelfMode'));
 const OrPrepMode = lazy(() => import('./components/or/OrPrepMode'));
 const OrSurvivalMode = lazy(() => import('./components/orSurvival/OrSurvivalMode'));
+const PeriopMedsPage = lazy(() => import('./pages/PeriopMedsPage'));
 const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const VascularMode = lazy(() => import('./components/vascular/VascularMode'));
 const AntibioticsPage = lazy(() => import('./pages/AntibioticsPage'));
@@ -139,6 +140,9 @@ export default function App() {
     const path = location.pathname;
     if (path.startsWith('/or-survival')) {
       return [{ label: 'OR Survival' }];
+    }
+    if (path.startsWith('/periop-meds')) {
+      return [{ label: 'Perioperative Meds' }];
     }
     if (path.startsWith('/sicu')) {
       return [{ label: 'SICU Cheatsheet' }];
@@ -423,6 +427,7 @@ export default function App() {
                 <Route path="/or" element={orElement} />
                 <Route path="/or/:procedureId" element={orElement} />
                 <Route path="/or-survival" element={<OrSurvivalMode />} />
+                <Route path="/periop-meds" element={<PeriopMedsPage />} />
                 <Route path="/sicu" element={<SicuMode />} />
                 <Route path="/vascular" element={<VascularMode />} />
                 <Route path="/antibiotics" element={<AntibioticsPage />} />
