@@ -38,6 +38,7 @@ import {
 } from '../../data/telemetryRhythms';
 import { ANTIARRHYTHMICS } from '../../data/antiarrhythmics';
 import { PERIOP_MEDS } from '../../data/periopMeds';
+import { INDUCTION_AND_NMB_AGENTS, OR_EMERGENCIES } from '../../data/anesthesia';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -569,6 +570,96 @@ export function QuickSearchModal({
         searchPrimary: `${med.examples} ${med.drugClass} ${med.searchKeywords} ${med.holdWindow}`.toLowerCase(),
         searchSecondary: `${med.rationale} ${med.resumeRule} ${med.attendingPearl}`.toLowerCase(),
         targetPath: `/periop-meds?tab=hold-continue&item=${encodeURIComponent(med.id)}`,
+      });
+    }
+
+    // Anesthesia Essentials: Airway, NPO, Drugs, Local Anesthetics, Neuraxial & OR Emergencies
+    items.push(
+      {
+        id: 'search-anes-npo',
+        kind: 'sicu-protocol',
+        title: 'ASA NPO Fasting Guidelines (2–4–6–8 Rule)',
+        subtitle: 'Anesthesia · 2h clear, 4h breast milk, 6h formula/light meal, 8h heavy meal',
+        badge: 'ANES',
+        searchPrimary: 'npo guidelines fasting 2 4 6 8 asa clear liquids anesthesia',
+        searchSecondary: 'pre-op fasting aspiration breast milk formula fatty meal',
+        targetPath: '/anesthesia?tab=airway&item=anes-npo',
+      },
+      {
+        id: 'search-anes-asa',
+        kind: 'sicu-protocol',
+        title: 'ASA Physical Status Classification (I–VI + E)',
+        subtitle: 'Anesthesia · Pre-op surgical risk classification & BMI/MI cutoffs',
+        badge: 'ANES',
+        searchPrimary: 'asa class physical status asa i ii iii iv v vi emergency modifier',
+        searchSecondary: 'bmi 40 recent mi ruptured aaa anesthesia risk',
+        targetPath: '/anesthesia?tab=airway&item=anes-asa',
+      },
+      {
+        id: 'search-anes-mallampati',
+        kind: 'sicu-protocol',
+        title: 'Mallampati (I–IV) & Difficult Airway Predictors',
+        subtitle: 'Anesthesia · Thyromental <6 cm, mouth opening <3 cm, neck extension',
+        badge: 'ANES',
+        searchPrimary: 'mallampati difficult airway lemon thyromental distance intubation',
+        searchSecondary: 'soft palate uvula fauces hard palate glidescope',
+        targetPath: '/anesthesia?tab=airway&item=anes-mallampati',
+      },
+      {
+        id: 'search-anes-local-calc',
+        kind: 'sicu-calc',
+        title: 'Local Anesthetic Max-Dose Calculator (Lidocaine & Bupivacaine)',
+        subtitle: 'Anesthesia · 4.5/7.0 mg/kg Lidocaine · 2.5/3.0 mg/kg Bupivacaine + volume mL',
+        badge: 'CALC',
+        searchPrimary: 'lidocaine max dose bupivacaine max dose local anesthetic calculator epi',
+        searchSecondary: 'marcaine 300 mg 500 mg 175 mg 225 mg infected tissue acidic pus',
+        targetPath: '/anesthesia?tab=local&item=calc-local-anesthetic',
+      },
+      {
+        id: 'search-anes-neuraxial',
+        kind: 'sicu-protocol',
+        title: 'Spinal vs. Epidural & Post-Dural Puncture Headache (PDPH)',
+        subtitle: 'Anesthesia · Subarachnoid vs. epidural space, sympathectomy, blood patch',
+        badge: 'ANES',
+        searchPrimary: 'spinal vs epidural neuraxial pdph blood patch sympathectomy',
+        searchSecondary: 'subarachnoid csf phenylephrine positional headache caffeine',
+        targetPath: '/anesthesia?tab=local&item=anes-neuraxial',
+      },
+      {
+        id: 'search-anes-apfel',
+        kind: 'sicu-calc',
+        title: 'Apfel Score (PONV Risk & Antiemetic Prophylaxis)',
+        subtitle: 'Anesthesia · Interactive 4-factor PONV risk (10%–79%) + PACU rescue rule',
+        badge: 'ANES',
+        searchPrimary: 'apfel score ponv nausea vomiting ondansetron dexamethasone scopolamine',
+        searchSecondary: 'female non-smoker motion sickness opioids pacu rescue',
+        targetPath: '/anesthesia?tab=emergencies&item=emerg-apfel',
+      }
+    );
+
+    for (const drug of INDUCTION_AND_NMB_AGENTS) {
+      items.push({
+        id: `search-${drug.id}`,
+        kind: 'sicu-med',
+        title: `${drug.name} (${drug.group})`,
+        subtitle: `Anesthesia · ${drug.mechanism}`,
+        badge: 'ANES',
+        searchPrimary: `${drug.name} ${drug.group} anesthesia induction paralytic reversal volatile`.toLowerCase(),
+        searchSecondary: `${drug.mechanism} ${drug.keyEffects} ${drug.surgicalPearl} ${drug.warningTag ?? ''}`.toLowerCase(),
+        targetPath: `/anesthesia?tab=airway&item=${encodeURIComponent(drug.id)}`,
+      });
+    }
+
+    for (const em of OR_EMERGENCIES) {
+      items.push({
+        id: `search-${em.id}`,
+        kind: 'sicu-protocol',
+        title: em.title,
+        subtitle: `OR Emergency · ${em.firstLineTx}`,
+        badge: 'CRISIS',
+        searchPrimary: `${em.title} ${em.firstLineTx}`.toLowerCase(),
+        searchSecondary: `${em.trigger} ${em.earliestSigns} ${em.avoidOrTrap}`.toLowerCase(),
+        targetPath: `/anesthesia?tab=emergencies&item=${encodeURIComponent(em.id)}`,
       });
     }
 

@@ -2,9 +2,10 @@ import { Link, useLocation } from 'react-router-dom';
 import { cn } from '../../lib/cn';
 
 const OR_LINKS = [
-  { to: '/or', label: 'Pre-Scrub OR' },
-  { to: '/or-survival', label: 'OR Survival' },
-  { to: '/periop-meds', label: 'Periop Meds' },
+  { to: '/or', label: 'Pre-Scrub' },
+  { to: '/or-survival', label: 'Survival' },
+  { to: '/periop-meds', label: 'Periop' },
+  { to: '/anesthesia', label: 'Anesthesia' },
 ] as const;
 
 export function OrMobileSwitcher() {

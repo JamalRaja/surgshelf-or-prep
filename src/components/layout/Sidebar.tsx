@@ -15,6 +15,7 @@ import {
   Pill,
   Scissors,
   Sun,
+  Syringe,
   X,
   Zap,
 } from 'lucide-react';
@@ -65,6 +66,7 @@ function SidebarContent({
   const location = useLocation();
   const isOrSurvival = location.pathname.startsWith('/or-survival');
   const isPeriopMeds = location.pathname.startsWith('/periop-meds');
+  const isAnesthesia = location.pathname.startsWith('/anesthesia');
   const isOr =
     !isOrSurvival &&
     (location.pathname === '/or' || location.pathname.startsWith('/or/'));
@@ -78,6 +80,7 @@ function SidebarContent({
     !isOr &&
     !isOrSurvival &&
     !isPeriopMeds &&
+    !isAnesthesia &&
     !isSicu &&
     !isVascular &&
     !isAntibiotics &&
@@ -122,6 +125,13 @@ function SidebarContent({
       label: 'Periop Meds',
       icon: CalendarClock,
       active: isPeriopMeds,
+      badge: null as number | null,
+    },
+    {
+      to: '/anesthesia',
+      label: 'Anesthesia',
+      icon: Syringe,
+      active: isAnesthesia,
       badge: null as number | null,
     },
   ];
