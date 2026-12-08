@@ -20,15 +20,61 @@ import {
   type RhythmId,
   type StemiTerritoryId,
 } from '../data/telemetryRhythms';
+import {
+  ANTIARRHYTHMICS,
+  type AntiarrhythmicId,
+  type EcgDeltaDirection,
+} from '../data/antiarrhythmics';
 import { cn } from '../lib/cn';
 import { PageHeader } from '../components/layout/PageHeader';
 import { WardsMobileSwitcher } from '../components/layout/WardsMobileSwitcher';
 import { Tabs, type TabOption } from '../components/ui/tabs';
 import { EcgMonitorCanvas } from '../components/telemetry/EcgMonitorCanvas';
+import { SyncedApEcgVisualizer } from '../components/telemetry/SyncedApEcgVisualizer';
 
-type TelemetryTab = 'drill' | 'acls' | 'stemi-qtc';
+type TelemetryTab = 'drill' | 'acls' | 'stemi-qtc' | 'antiarrhythmics';
 
-const VALID_TABS: readonly TelemetryTab[] = ['drill', 'acls', 'stemi-qtc'];
+const VALID_TABS: readonly TelemetryTab[] = [
+  'drill',
+  'acls',
+  'stemi-qtc',
+  'antiarrhythmics',
+];
+
+function DeltaBadge({ dir }: { dir: EcgDeltaDirection }) {
+  switch (dir) {
+    case 'up-strong':
+      return (
+        <span className="inline-flex items-center rounded border border-[#DC2626]/30 bg-[#DC2626]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#DC2626] dark:border-[#EF4444]/35 dark:bg-[#EF4444]/15 dark:text-[#F87171]">
+          ↑↑ Marked
+        </span>
+      );
+    case 'up':
+      return (
+        <span className="inline-flex items-center rounded border border-[#D97706]/35 bg-[#D97706]/10 px-2 py-0.5 font-mono text-xs font-semibold text-[#D97706] dark:border-[#F59E0B]/35 dark:bg-[#F59E0B]/15 dark:text-[#F59E0B]">
+          ↑ Prolonged
+        </span>
+      );
+    case 'down':
+      return (
+        <span className="inline-flex items-center rounded border border-[#0F766E]/35 bg-[#0F766E]/10 px-2 py-0.5 font-mono text-xs font-semibold text-[#0F766E] dark:border-[#14B8A6]/35 dark:bg-[#14B8A6]/15 dark:text-[#5EEAD4]">
+          ↓ Decreased
+        </span>
+      );
+    case 'block':
+      return (
+        <span className="inline-flex items-center rounded border border-[#DC2626]/35 bg-[#DC2626]/10 px-2 py-0.5 font-mono text-xs font-bold text-[#DC2626] dark:border-[#EF4444]/35 dark:bg-[#EF4444]/15 dark:text-[#F87171]">
+          AV Block
+        </span>
+      );
+    case 'unchanged':
+      return (
+        <span className="inline-flex items-center rounded border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-mono text-xs font-medium text-[#52525B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">
+          ↔ Unchanged
+        </span>
+      );
+  }
+}
 
 function parseTab(raw: string | null): TelemetryTab {
   if (raw && (VALID_TABS as readonly string[]).includes(raw)) {
@@ -82,6 +128,9 @@ export default function TelemetryPage() {
   // STEMI Territory state
   const [selectedTerritoryId, setSelectedTerritoryId] = useState<StemiTerritoryId>('inferior');
 
+  // Antiarrhythmics & AP state
+  const [selectedAbxClassId, setSelectedAbxClassId] = useState<AntiarrhythmicId>('ia');
+
   // QTc Calculator state
   const [qtMs, setQtMs] = useState('420');
   const [rateMode, setRateMode] = useState<'hr' | 'rr'>('hr');
@@ -111,6 +160,13 @@ export default function TelemetryPage() {
       if (matchedTerr) {
         setSelectedTerritoryId(matchedTerr.id);
       }
+    } else if (activeTab === 'antiarrhythmics') {
+      const matchedClass = ANTIARRHYTHMICS.find(
+        (a) => a.id === highlightedItemId || `vw-${a.id}` === highlightedItemId
+      );
+      if (matchedClass) {
+        setSelectedAbxClassId(matchedClass.id);
+      }
     }
 
     const timer = window.setTimeout(() => {
@@ -131,6 +187,12 @@ export default function TelemetryPage() {
     () =>
       STEMI_TERRITORIES.find((t) => t.id === selectedTerritoryId) ?? STEMI_TERRITORIES[0],
     [selectedTerritoryId]
+  );
+
+  const activeAntiarrhythmic = useMemo(
+    () =>
+      ANTIARRHYTHMICS.find((a) => a.id === selectedAbxClassId) ?? ANTIARRHYTHMICS[0],
+    [selectedAbxClassId]
   );
 
   const handleSelectRhythm = (id: RhythmId) => {
@@ -192,6 +254,7 @@ export default function TelemetryPage() {
     { value: 'drill', label: 'Telemetry Drill', count: TELEMETRY_RHYTHMS.length },
     { value: 'acls', label: 'ACLS & Post-Op Protocols', count: ACLS_PROTOCOLS.length },
     { value: 'stemi-qtc', label: 'STEMI & QTc Toolkit' },
+    { value: 'antiarrhythmics', label: 'Antiarrhythmics & AP', count: ANTIARRHYTHMICS.length },
   ];
 
   const showClinicalDrawer = !blindMode || blindRevealed;
@@ -906,6 +969,135 @@ export default function TelemetryPage() {
                   ))}
                 </div>
               )}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* ==================== TAB 4: ANTIARRHYTHMICS & AP ==================== */}
+      {activeTab === 'antiarrhythmics' && (
+        <div className="space-y-5">
+          {/* Top Vaughan Williams Segmented Selector */}
+          <div
+            role="tablist"
+            aria-label="Vaughan Williams Antiarrhythmic Classes"
+            className="flex flex-wrap items-center gap-1.5"
+          >
+            {ANTIARRHYTHMICS.map((item) => {
+              const active = item.id === activeAntiarrhythmic.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  data-vw-pill={item.id}
+                  onClick={() => setSelectedAbxClassId(item.id)}
+                  className={cn(
+                    'rounded-md border px-3 py-1.5 font-mono text-xs font-medium transition-colors duration-150',
+                    active
+                      ? 'border-[#0F766E] bg-[#0F766E] text-white dark:border-[#14B8A6] dark:bg-[#14B8A6] dark:text-[#09090B]'
+                      : 'border-[#E4E4E7] bg-[#FFFFFF] text-[#52525B] hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]'
+                  )}
+                >
+                  {item.shortPill}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Synced Dual-Trace Action Potential + Surface ECG Panel */}
+          <section
+            id={`vw-${activeAntiarrhythmic.id}`}
+            className="rounded-lg border border-[#E4E4E7] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#111113]"
+          >
+            <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
+                  {activeAntiarrhythmic.classLabel}
+                </div>
+                <h2 className="mt-0.5 text-base font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+                  {activeAntiarrhythmic.agents.join(' · ')}
+                </h2>
+              </div>
+              <span className="font-mono text-[10.5px] text-[#52525B] dark:text-[#A1A1AA]">
+                {activeAntiarrhythmic.apType === 'ventricular'
+                  ? 'Ventricular Fast-Response AP'
+                  : 'SA / AV Nodal Slow-Response AP'}
+              </span>
+            </div>
+
+            <SyncedApEcgVisualizer entry={activeAntiarrhythmic} />
+          </section>
+
+          {/* 4-Cell Monospace ECG Interval Delta Strip */}
+          <section
+            data-testid="ecg-delta-strip"
+            className="grid grid-cols-2 divide-y divide-[#E4E4E7] rounded-md border border-[#E4E4E7] bg-[#FFFFFF] dark:divide-[#27272A] dark:border-[#27272A] dark:bg-[#111113] sm:grid-cols-4 sm:divide-x sm:divide-y-0"
+          >
+            {(
+              [
+                ['PR Interval', activeAntiarrhythmic.ecgChanges.pr],
+                ['QRS Duration', activeAntiarrhythmic.ecgChanges.qrs],
+                ['QT / QTc', activeAntiarrhythmic.ecgChanges.qt],
+                ['Heart Rate', activeAntiarrhythmic.ecgChanges.hr],
+              ] as const
+            ).map(([label, dir]) => (
+              <div key={label} className="flex flex-col gap-1.5 p-3.5">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+                  {label}
+                </span>
+                <div>
+                  <DeltaBadge dir={dir} />
+                </div>
+              </div>
+            ))}
+          </section>
+
+          {/* 2-Column Clinical Pharmacology Card */}
+          <section className="grid gap-4 md:grid-cols-2">
+            <div className="space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#111113]">
+              <div>
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
+                  Primary Channel &amp; Mechanism
+                </div>
+                <div className="mt-1 font-mono text-xs font-semibold text-[#18181B] dark:text-[#F4F4F5]">
+                  {activeAntiarrhythmic.primaryChannel}
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
+                  {activeAntiarrhythmic.mechanismSummary}
+                </p>
+              </div>
+
+              <div className="border-t border-[#E4E4E7] pt-3 dark:border-[#27272A]">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+                  Key Clinical Indications
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[#18181B] dark:text-[#F4F4F5]">
+                  {activeAntiarrhythmic.indications}
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col justify-between space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#111113]">
+              <div className="rounded-md border border-[#DC2626]/30 bg-[#DC2626]/5 p-3 dark:border-[#EF4444]/30 dark:bg-[#EF4444]/10">
+                <div className="flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#DC2626] dark:text-[#F87171]">
+                  <AlertTriangle strokeWidth={1.5} className="h-3.5 w-3.5" />
+                  <span>Hard Contraindications</span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-[#18181B] dark:text-[#F4F4F5]">
+                  {activeAntiarrhythmic.contraindications}
+                </p>
+              </div>
+
+              <div className="border-l-2 border-[#0F766E] pl-3 dark:border-[#14B8A6]">
+                <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
+                  EP &amp; Shelf Pearl
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#18181B] dark:text-[#F4F4F5]">
+                  {activeAntiarrhythmic.epPearl}
+                </p>
+              </div>
             </div>
           </section>
         </div>

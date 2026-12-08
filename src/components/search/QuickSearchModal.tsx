@@ -36,6 +36,7 @@ import {
   STEMI_TERRITORIES,
   TELEMETRY_RHYTHMS,
 } from '../../data/telemetryRhythms';
+import { ANTIARRHYTHMICS } from '../../data/antiarrhythmics';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -528,6 +529,20 @@ export function QuickSearchModal({
         searchPrimary: `stemi ${terr.label} ${terr.leadsChip} ${terr.culpritArtery} 12-lead`.toLowerCase(),
         searchSecondary: `${terr.hemodynamicTrap} ${terr.managementPearl}`.toLowerCase(),
         targetPath: `/telemetry?tab=stemi-qtc&item=stemi-${encodeURIComponent(terr.id)}`,
+      });
+    }
+
+    // ECG & Telemetry: 7 Vaughan Williams Antiarrhythmic Classes & Action Potential
+    for (const vw of ANTIARRHYTHMICS) {
+      items.push({
+        id: `search-vw-${vw.id}`,
+        kind: 'sicu-med',
+        title: `${vw.shortPill} Antiarrhythmic — ${vw.agents.join(', ')}`,
+        subtitle: `Antiarrhythmics & AP · ${vw.primaryChannel}`,
+        badge: 'AP/EP',
+        searchPrimary: `${vw.shortPill} ${vw.agents.join(' ')} ${vw.searchKeywords} action potential`.toLowerCase(),
+        searchSecondary: `${vw.classLabel} ${vw.primaryChannel} ${vw.mechanismSummary} ${vw.indications} ${vw.epPearl}`.toLowerCase(),
+        targetPath: `/telemetry?tab=antiarrhythmics&item=vw-${encodeURIComponent(vw.id)}`,
       });
     }
 
