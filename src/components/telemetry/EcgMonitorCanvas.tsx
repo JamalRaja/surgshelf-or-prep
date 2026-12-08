@@ -15,6 +15,101 @@ const SMALL_BOX_MV = 0.1;
 const MV_MIN = -1.6;
 const MV_MAX = 2.0; // 3.6 mV span = 36 small boxes vertically
 const ERASE_GAP_SEC = 0.22;
+const MAX_DT_SEC = 0.05; // Clamp dt <= 50 ms
+const OVERSAMPLE_STEPS = 4;
+
+/**
+ * 4x peak-preserving oversampling across [tStartSec, tStartSec + secPerPx].
+ * Returns the sub-sample with the largest absolute deviation from 0 mV baseline
+ * so sharp R-wave peaks never suffer height aliasing across sweep passes.
+ */
+function samplePeakPreservingMv(
+  rhythmId: TelemetryRhythm['id'],
+  tStartSec: number,
+  secPerPx: number
+): number {
+  let best = sampleEcgMv(rhythmId, tStartSec);
+  let bestAbs = Math.abs(best);
+  for (let s = 1; s < OVERSAMPLE_STEPS; s++) {
+    const v = sampleEcgMv(rhythmId, tStartSec + (s / OVERSAMPLE_STEPS) * secPerPx);
+    const vAbs = Math.abs(v);
+    if (vAbs > bestAbs) {
+      best = v;
+      bestAbs = vAbs;
+    }
+  }
+  return best;
+}
+
+function renderGridToOffscreen(
+  cssW: number,
+  cssH: number,
+  dpr: number,
+  dark: boolean
+): HTMLCanvasElement {
+  const off = document.createElement('canvas');
+  off.width = Math.round(cssW * dpr);
+  off.height = Math.round(cssH * dpr);
+  const gctx = off.getContext('2d');
+  if (!gctx) return off;
+
+  gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  // 1. Background
+  gctx.fillStyle = dark ? '#09090B' : '#FAFAFA';
+  gctx.fillRect(0, 0, cssW, cssH);
+
+  const pxPerSec = cssW / WINDOW_SEC;
+  const pxPerMv = cssH / (MV_MAX - MV_MIN);
+
+  // 2. Calibrated 1mm (40 ms / 0.1 mV) & 5mm (200 ms / 0.5 mV) ECG Grid
+  const minorColor = dark ? 'rgba(20, 184, 166, 0.14)' : 'rgba(225, 29, 72, 0.12)';
+  const majorColor = dark ? 'rgba(20, 184, 166, 0.28)' : 'rgba(225, 29, 72, 0.24)';
+
+  const totalXBoxes = Math.round(WINDOW_SEC / SMALL_BOX_SEC);
+  const totalYBoxes = Math.round((MV_MAX - MV_MIN) / SMALL_BOX_MV);
+
+  // Minor grid
+  gctx.beginPath();
+  gctx.lineWidth = 0.75;
+  gctx.strokeStyle = minorColor;
+  for (let i = 1; i < totalXBoxes; i++) {
+    if (i % 5 === 0) continue;
+    const x = Math.round(i * SMALL_BOX_SEC * pxPerSec) + 0.5;
+    gctx.moveTo(x, 0);
+    gctx.lineTo(x, cssH);
+  }
+  for (let j = 1; j < totalYBoxes; j++) {
+    if (j % 5 === 0) continue;
+    const y = Math.round(j * SMALL_BOX_MV * pxPerMv) + 0.5;
+    gctx.moveTo(0, y);
+    gctx.lineTo(cssW, y);
+  }
+  gctx.stroke();
+
+  // Major 5mm grid
+  gctx.beginPath();
+  gctx.lineWidth = 1;
+  gctx.strokeStyle = majorColor;
+  for (let i = 0; i <= totalXBoxes; i += 5) {
+    const x = Math.round(i * SMALL_BOX_SEC * pxPerSec) + 0.5;
+    gctx.moveTo(x, 0);
+    gctx.lineTo(x, cssH);
+  }
+  for (let j = 0; j <= totalYBoxes; j += 5) {
+    const y = Math.round(j * SMALL_BOX_MV * pxPerMv) + 0.5;
+    gctx.moveTo(0, y);
+    gctx.lineTo(cssW, y);
+  }
+  gctx.stroke();
+
+  // 3. Lead II scale label on left margin
+  gctx.fillStyle = dark ? 'rgba(161, 161, 170, 0.75)' : 'rgba(82, 82, 91, 0.8)';
+  gctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
+  gctx.fillText('LEAD II · 25 mm/s · 10 mm/mV', 10, 16);
+
+  return off;
+}
 
 function getIsDark(): boolean {
   if (typeof document === 'undefined') return true;
@@ -42,10 +137,21 @@ export function EcgMonitorCanvas({
   const [caliperB, setCaliperB] = useState<number>(2.0);
   const draggingHandleRef = useRef<'a' | 'b' | null>(null);
 
-  // Persistent sweep state refs
-  const sweepTimeRef = useRef<number>(0);
+  // Persistent pixel-indexed sweep buffer & offscreen cached grid refs
+  const bufferRef = useRef<Float32Array>(new Float32Array(0));
+  const writtenLenRef = useRef<number>(0); // how many columns have been written at least once
+  const headPxRef = useRef<number>(0); // integer write-head column in [0, cssW - 1]
+  const pxRemainderRef = useRef<number>(0); // fractional pixel accumulator
+  const simTimeRef = useRef<number>(0); // continuous simulation time (seconds)
   const lastFrameRef = useRef<number | null>(null);
   const frozenStartRef = useRef<number>(0);
+  const gridCacheRef = useRef<{
+    canvas: HTMLCanvasElement;
+    cssW: number;
+    cssH: number;
+    dpr: number;
+    dark: boolean;
+  } | null>(null);
 
   // Observe Light/Dark theme class changes on <html>
   useEffect(() => {
@@ -59,7 +165,11 @@ export function EcgMonitorCanvas({
 
   // Reset sweep cleanly when rhythm changes
   useEffect(() => {
-    sweepTimeRef.current = 0;
+    bufferRef.current.fill(0);
+    writtenLenRef.current = 0;
+    headPxRef.current = 0;
+    pxRemainderRef.current = 0;
+    simTimeRef.current = 0;
     frozenStartRef.current = 0;
     lastFrameRef.current = null;
   }, [rhythm.id]);
@@ -69,67 +179,38 @@ export function EcgMonitorCanvas({
       ctx: CanvasRenderingContext2D,
       width: number,
       height: number,
+      dpr: number,
       currentMode: 'live' | 'freeze',
-      sweepSec: number,
       cA: number,
       cB: number,
       dark: boolean
     ) => {
-      // 1. Background
-      ctx.fillStyle = dark ? '#09090B' : '#FAFAFA';
-      ctx.fillRect(0, 0, width, height);
+      // 1. Blit cached offscreen ECG grid (re-rendered only on resize or theme change)
+      let cache = gridCacheRef.current;
+      if (
+        !cache ||
+        cache.cssW !== width ||
+        cache.cssH !== height ||
+        cache.dpr !== dpr ||
+        cache.dark !== dark
+      ) {
+        cache = {
+          canvas: renderGridToOffscreen(width, height, dpr, dark),
+          cssW: width,
+          cssH: height,
+          dpr,
+          dark,
+        };
+        gridCacheRef.current = cache;
+      }
+      ctx.drawImage(cache.canvas, 0, 0, width, height);
 
       const pxPerSec = width / WINDOW_SEC;
+      const secPerPx = WINDOW_SEC / width;
       const pxPerMv = height / (MV_MAX - MV_MIN);
       const mvToY = (mv: number) => (MV_MAX - mv) * pxPerMv;
 
-      // 2. Calibrated 1mm (40 ms / 0.1 mV) & 5mm (200 ms / 0.5 mV) ECG Grid
-      const minorColor = dark ? 'rgba(20, 184, 166, 0.14)' : 'rgba(225, 29, 72, 0.12)';
-      const majorColor = dark ? 'rgba(20, 184, 166, 0.28)' : 'rgba(225, 29, 72, 0.24)';
-
-      const totalXBoxes = Math.round(WINDOW_SEC / SMALL_BOX_SEC);
-      const totalYBoxes = Math.round((MV_MAX - MV_MIN) / SMALL_BOX_MV);
-
-      // Minor grid
-      ctx.beginPath();
-      ctx.lineWidth = 0.75;
-      ctx.strokeStyle = minorColor;
-      for (let i = 1; i < totalXBoxes; i++) {
-        if (i % 5 === 0) continue;
-        const x = Math.round(i * SMALL_BOX_SEC * pxPerSec) + 0.5;
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-      }
-      for (let j = 1; j < totalYBoxes; j++) {
-        if (j % 5 === 0) continue;
-        const y = Math.round(j * SMALL_BOX_MV * pxPerMv) + 0.5;
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-      }
-      ctx.stroke();
-
-      // Major 5mm grid
-      ctx.beginPath();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = majorColor;
-      for (let i = 0; i <= totalXBoxes; i += 5) {
-        const x = Math.round(i * SMALL_BOX_SEC * pxPerSec) + 0.5;
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, height);
-      }
-      for (let j = 0; j <= totalYBoxes; j += 5) {
-        const y = Math.round(j * SMALL_BOX_MV * pxPerMv) + 0.5;
-        ctx.moveTo(0, y);
-        ctx.lineTo(width, y);
-      }
-      ctx.stroke();
-
-      // 3. Lead II calibration pulse & scale footer on left margin
-      ctx.fillStyle = dark ? 'rgba(161, 161, 170, 0.75)' : 'rgba(82, 82, 91, 0.8)';
-      ctx.font = '600 10px "JetBrains Mono", ui-monospace, monospace';
-      ctx.fillText('LEAD II · 25 mm/s · 10 mm/mV', 10, 16);
-
-      // 4. Shaded caliper band when frozen
+      // 2. Shaded caliper band when frozen
       if (currentMode === 'freeze') {
         const x1 = Math.min(cA, cB) * pxPerSec;
         const x2 = Math.max(cA, cB) * pxPerSec;
@@ -137,61 +218,52 @@ export function EcgMonitorCanvas({
         ctx.fillRect(x1, 0, Math.max(1, x2 - x1), height);
       }
 
-      // 5. Parametric ECG Trace (sample every 1.5px for crisp anti-aliased peaks)
+      // 3. Stroke pixel-indexed trace with round joins & caps (zero miter-spike popping)
       const traceColor = dark ? '#14B8A6' : '#09090B';
-      const stepPx = 1.25;
+      ctx.lineWidth = 2;
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = traceColor;
 
-      const drawSegment = (startX: number, endX: number, timeOffsetSec: number) => {
-        if (endX <= startX) return;
+      const strokeBufferRange = (buf: Float32Array, startPx: number, endPx: number) => {
+        if (endPx <= startPx || buf.length === 0) return;
+        const clampedEnd = Math.min(endPx, buf.length - 1);
+        if (clampedEnd <= startPx) return;
         ctx.beginPath();
-        ctx.lineWidth = 2;
-        ctx.lineJoin = 'round';
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = traceColor;
-
-        let started = false;
-        for (let x = startX; x <= endX; x += stepPx) {
-          const tSample = timeOffsetSec + x / pxPerSec;
-          const mv = sampleEcgMv(rhythm.id, tSample);
-          const y = mvToY(mv);
-          if (!started) {
-            ctx.moveTo(x, y);
-            started = true;
-          } else {
-            ctx.lineTo(x, y);
-          }
+        ctx.moveTo(startPx, mvToY(buf[startPx]));
+        for (let px = startPx + 1; px <= clampedEnd; px++) {
+          ctx.lineTo(px, mvToY(buf[px]));
         }
         ctx.stroke();
       };
 
       if (currentMode === 'freeze') {
-        drawSegment(0, width, frozenStartRef.current);
+        // Exact same 4x peak-preserving sampling loop for Freeze mode
+        const freezeBuf = new Float32Array(width);
+        const startSec = frozenStartRef.current;
+        for (let px = 0; px < width; px++) {
+          freezeBuf[px] = samplePeakPreservingMv(rhythm.id, startSec + px * secPerPx, secPerPx);
+        }
+        strokeBufferRange(freezeBuf, 0, width - 1);
       } else {
-        // Live ICU monitor sweep: cursor wraps across 0..WINDOW_SEC with a moving erase gap ahead
-        const cursorSec = sweepSec % WINDOW_SEC;
-        const cursorX = cursorSec * pxPerSec;
-        const gapPx = ERASE_GAP_SEC * pxPerSec;
-        const cycleIdx = Math.floor(sweepSec / WINDOW_SEC);
-        const currentCycleBase = cycleIdx * WINDOW_SEC;
-        const prevCycleBase = Math.max(0, (cycleIdx - 1) * WINDOW_SEC);
+        const buf = bufferRef.current;
+        const headPx = headPxRef.current;
+        const gapPx = Math.max(1, Math.round(ERASE_GAP_SEC * pxPerSec));
+        const writtenLen = writtenLenRef.current;
 
-        // Fresh trace from 0 to cursorX
-        drawSegment(0, cursorX, currentCycleBase);
-
-        // Previous sweep trace after the erase bar (only once at least 1 cycle has drawn or after initial pass)
-        if (cycleIdx > 0 && cursorX + gapPx < width) {
-          drawSegment(cursorX + gapPx, width, prevCycleBase);
+        // Fresh segment from 0 up to headPx
+        if (headPx > 0) {
+          strokeBufferRange(buf, 0, headPx);
         }
 
-        // Bright leading phosphor dot at cursor
-        const cursorMv = sampleEcgMv(rhythm.id, currentCycleBase + cursorSec);
-        ctx.beginPath();
-        ctx.arc(cursorX, mvToY(cursorMv), 3.2, 0, Math.PI * 2);
-        ctx.fillStyle = dark ? '#5EEAD4' : '#0F766E';
-        ctx.fill();
+        // Previous pass segment after the erase gap (uniform trace opacity on both sides)
+        const tailStart = headPx + gapPx;
+        if (writtenLen >= width && tailStart < width - 1) {
+          strokeBufferRange(buf, tailStart, width - 1);
+        }
       }
 
-      // 6. Vertical Caliper Lines when frozen
+      // 4. Vertical Caliper Lines when frozen
       if (currentMode === 'freeze') {
         const caliperColor = dark ? '#F59E0B' : '#D97706';
         for (const [sec, label] of [
@@ -208,7 +280,7 @@ export function EcgMonitorCanvas({
           ctx.stroke();
           ctx.setLineDash([]);
 
-          // Top handle tag
+          // Bottom handle tag
           ctx.fillStyle = caliperColor;
           ctx.fillRect(cx - 11, height - 20, 22, 16);
           ctx.fillStyle = '#09090B';
@@ -241,14 +313,22 @@ export function EcgMonitorCanvas({
       canvas.style.width = `${cssW}px`;
       canvas.style.height = `${cssH}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      return { cssW, cssH };
+
+      if (bufferRef.current.length !== cssW) {
+        bufferRef.current = new Float32Array(cssW);
+        writtenLenRef.current = 0;
+        headPxRef.current = 0;
+        pxRemainderRef.current = 0;
+        simTimeRef.current = 0;
+      }
+      return { cssW, cssH, dpr };
     };
 
     let dims = syncCanvasSize();
 
     const onResize = () => {
       dims = syncCanvasSize();
-      drawFrame(ctx, dims.cssW, dims.cssH, mode, sweepTimeRef.current, caliperA, caliperB, isDark);
+      drawFrame(ctx, dims.cssW, dims.cssH, dims.dpr, mode, caliperA, caliperB, isDark);
     };
 
     const resizeObserver = new ResizeObserver(onResize);
@@ -257,17 +337,36 @@ export function EcgMonitorCanvas({
     let rafId = 0;
 
     if (mode === 'freeze') {
-      drawFrame(ctx, dims.cssW, dims.cssH, 'freeze', sweepTimeRef.current, caliperA, caliperB, isDark);
+      drawFrame(ctx, dims.cssW, dims.cssH, dims.dpr, 'freeze', caliperA, caliperB, isDark);
     } else {
       lastFrameRef.current = null;
       const tick = (now: number) => {
         if (lastFrameRef.current === null) {
           lastFrameRef.current = now;
         }
-        const dt = Math.min(0.08, (now - lastFrameRef.current) / 1000);
+        const dt = Math.min(MAX_DT_SEC, Math.max(0, (now - lastFrameRef.current) / 1000));
         lastFrameRef.current = now;
-        sweepTimeRef.current += dt;
-        drawFrame(ctx, dims.cssW, dims.cssH, 'live', sweepTimeRef.current, caliperA, caliperB, isDark);
+
+        const { cssW, cssH, dpr } = dims;
+        const pxPerSec = cssW / WINDOW_SEC;
+        const secPerPx = WINDOW_SEC / cssW;
+        const buf = bufferRef.current;
+
+        pxRemainderRef.current += dt * pxPerSec;
+        const colsToAdvance = Math.floor(pxRemainderRef.current);
+        pxRemainderRef.current -= colsToAdvance;
+
+        for (let k = 0; k < colsToAdvance; k++) {
+          const px = headPxRef.current;
+          buf[px] = samplePeakPreservingMv(rhythm.id, simTimeRef.current, secPerPx);
+          simTimeRef.current += secPerPx;
+          if (writtenLenRef.current < cssW) {
+            writtenLenRef.current = Math.min(cssW, writtenLenRef.current + 1);
+          }
+          headPxRef.current = (px + 1) % cssW;
+        }
+
+        drawFrame(ctx, cssW, cssH, dpr, 'live', caliperA, caliperB, isDark);
         rafId = window.requestAnimationFrame(tick);
       };
       rafId = window.requestAnimationFrame(tick);
