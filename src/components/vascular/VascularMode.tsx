@@ -13,6 +13,7 @@ import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
+import { WardsMobileSwitcher } from '../layout/WardsMobileSwitcher';
 import { VascularRounding } from './VascularRounding';
 import { VascularCriteriaAndCalcs } from './VascularCriteriaAndCalcs';
 
@@ -122,6 +123,8 @@ export default function VascularMode() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
+      <WardsMobileSwitcher />
+
       {/* Header */}
       <PageHeader
         eyebrow="OFFLINE VASCULAR FLOOR & OR REFERENCE"

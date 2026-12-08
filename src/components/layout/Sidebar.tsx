@@ -11,6 +11,7 @@ import {
   Info,
   Moon,
   PanelLeftClose,
+  Pill,
   Scissors,
   Sun,
   X,
@@ -66,11 +67,19 @@ function SidebarContent({
     (location.pathname === '/or' || location.pathname.startsWith('/or/'));
   const isSicu = location.pathname.startsWith('/sicu');
   const isVascular = location.pathname.startsWith('/vascular');
+  const isAntibiotics = location.pathname.startsWith('/antibiotics');
   const isAnalytics = location.pathname.startsWith('/analytics');
   const isAbout = location.pathname.startsWith('/about');
-  const isShelf = !isOr && !isOrSurvival && !isSicu && !isVascular && !isAnalytics && !isAbout;
+  const isShelf =
+    !isOr &&
+    !isOrSurvival &&
+    !isSicu &&
+    !isVascular &&
+    !isAntibiotics &&
+    !isAnalytics &&
+    !isAbout;
 
-  const navItems = [
+  const workspaceItems = [
     {
       to: '/',
       label: 'Shelf Algorithms',
@@ -93,6 +102,16 @@ function SidebarContent({
       badge: null as number | null,
     },
     {
+      to: '/analytics',
+      label: 'NBME Analytics',
+      icon: BarChart3,
+      active: isAnalytics,
+      badge: dueCount > 0 ? dueCount : null,
+    },
+  ];
+
+  const wardsItems = [
+    {
       to: '/sicu',
       label: 'SICU Cheatsheet',
       icon: HeartPulse,
@@ -107,11 +126,11 @@ function SidebarContent({
       badge: null as number | null,
     },
     {
-      to: '/analytics',
-      label: 'NBME Analytics',
-      icon: BarChart3,
-      active: isAnalytics,
-      badge: dueCount > 0 ? dueCount : null,
+      to: '/antibiotics',
+      label: 'Surgical Antibiotics',
+      icon: Pill,
+      active: isAntibiotics,
+      badge: null as number | null,
     },
   ];
 
@@ -173,7 +192,7 @@ function SidebarContent({
           <div className="px-2.5 pb-1.5 pt-2 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
             Workspace
           </div>
-          {navItems.map((item) => {
+          {workspaceItems.map((item) => {
             const Icon = item.icon;
             return (
               <Link
@@ -207,6 +226,39 @@ function SidebarContent({
                     {item.badge}
                   </span>
                 )}
+              </Link>
+            );
+          })}
+
+          <div className="px-2.5 pb-1.5 pt-4 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+            Wards &amp; ICU
+          </div>
+          {wardsItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={onNavigateItem}
+                className={cn(
+                  'flex items-center justify-between rounded-md px-2.5 py-2 text-[13px] font-medium transition-colors duration-150',
+                  item.active
+                    ? 'bg-[#F4F4F5] text-[#18181B] dark:bg-[#18181B] dark:text-[#F4F4F5]'
+                    : 'text-[#52525B] hover:bg-[#FAFAFA] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]/60 dark:hover:text-[#F4F4F5]'
+                )}
+              >
+                <span className="flex items-center gap-2.5">
+                  <Icon
+                    strokeWidth={1.5}
+                    className={cn(
+                      'h-4 w-4',
+                      item.active
+                        ? 'text-[#0F766E] dark:text-[#14B8A6]'
+                        : 'text-[#52525B] dark:text-[#A1A1AA]'
+                    )}
+                  />
+                  <span>{item.label}</span>
+                </span>
               </Link>
             );
           })}

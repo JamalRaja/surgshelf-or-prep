@@ -18,6 +18,7 @@ import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
+import { WardsMobileSwitcher } from '../layout/WardsMobileSwitcher';
 import { SicuCalculators } from './SicuCalculators';
 
 type SicuTab = 'abbrevs' | 'meds' | 'protocols' | 'calculators';
@@ -144,6 +145,8 @@ export default function SicuMode() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
+      <WardsMobileSwitcher />
+
       {/* Page Header */}
       <PageHeader
         eyebrow="OFFLINE BEDSIDE REFERENCE · PRE-ROUNDS & CROSS-COVER"

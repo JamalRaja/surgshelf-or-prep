@@ -30,6 +30,7 @@ import {
   OR_INSTRUMENTS,
   OR_SUTURES,
 } from '../../data/orSurvival';
+import { EMPIRIC_REGIMENS, SPECTRUM_MATRIX } from '../../data/antibiotics';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -151,6 +152,20 @@ export function QuickSearchModal({
         searchPrimary: `${ab.term} ${ab.expansion} ${(ab.aliases ?? []).join(' ')}`.toLowerCase(),
         searchSecondary: `${ab.category} ${ab.pearl}`.toLowerCase(),
         targetPath: `/sicu?tab=abbrevs&item=${encodeURIComponent(ab.id)}`,
+      });
+    }
+
+    // Surgical Antibiotics: 14 Spectrum Agents (prioritized for antibiotic brand/generic lookups)
+    for (const agent of SPECTRUM_MATRIX) {
+      items.push({
+        id: `search-${agent.id}`,
+        kind: 'sicu-med',
+        title: `${agent.name} (${agent.brand})`,
+        subtitle: `Surgical Antibiotics · ${agent.drugClass}`,
+        badge: 'ABX',
+        searchPrimary: `${agent.brand} ${agent.name} ${(agent.aliases ?? []).join(' ')}`.toLowerCase(),
+        searchSecondary: `${agent.drugClass} ${agent.surgicalPearl} ${agent.warningTag ?? ''}`.toLowerCase(),
+        targetPath: `/antibiotics?tab=spectrum&item=${encodeURIComponent(agent.id)}`,
       });
     }
 
@@ -440,8 +455,34 @@ export function QuickSearchModal({
         searchSecondary:
           'zero-phi local-first storage mit license github suggest case jamal raja sabiston zollinger sages',
         targetPath: '/about',
+      },
+      {
+        id: 'abx-or-prophylaxis',
+        kind: 'sicu-protocol',
+        title: 'OR Prophylaxis, SCIP Timing & Intraoperative Redosing',
+        subtitle: 'Surgical Antibiotics · <=60 min pre-incision, Cefazolin 2g/3g q4h, Cefoxitin q2h, >1.5L EBL',
+        badge: 'ABX',
+        searchPrimary:
+          'or prophylaxis redosing scip cefazolin redose ancef redose cefoxitin q2h ebl 1500 ml weight based 3g',
+        searchSecondary:
+          'pre-incision timing 60 min 120 min vancomycin colorectal biliary trauma clean hernia stop 24h drains',
+        targetPath: '/antibiotics?tab=prophylaxis&item=or-prophylaxis-scip',
       }
     );
+
+    // Surgical Antibiotics: 8 Empiric Scenarios
+    for (const reg of EMPIRIC_REGIMENS) {
+      items.push({
+        id: `search-${reg.id}`,
+        kind: 'sicu-protocol',
+        title: reg.scenario,
+        subtitle: `Empiric Surgical Abx · ${reg.category}`,
+        badge: 'ABX',
+        searchPrimary: `${reg.scenario} ${reg.category} ${reg.keywords}`.toLowerCase(),
+        searchSecondary: `${reg.firstLine} ${reg.pcnAllergy} ${reg.keyBugs} ${reg.attendingPearl}`.toLowerCase(),
+        targetPath: `/antibiotics?tab=empiric&item=${encodeURIComponent(reg.id)}`,
+      });
+    }
 
     return items;
   }, [cases, procedures]);
