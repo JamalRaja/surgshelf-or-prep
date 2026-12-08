@@ -8,13 +8,14 @@ export default defineConfig({
     react(),
     tailwindcss(),
     VitePWA({
-      registerType: 'autoUpdate',
+      registerType: 'prompt',
       includeAssets: [
         'icons/icon.svg',
         'icons/maskable-icon.svg',
         'icons/icon-192.png',
         'icons/icon-512.png',
         'icons/apple-touch-icon.png',
+        'og-preview.png',
       ],
       manifest: {
         name: 'SurgShelf & OR Prep',
@@ -60,7 +61,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,jpg,jpeg,png,webp,json,woff2}'],
+        globPatterns: ['**/*.{js,css,html,svg,jpg,jpeg,png,ico,webp,json,woff2}'],
         runtimeCaching: [
           {
             urlPattern: /\/or-photos\/.*\.(jpg|jpeg|png|webp)$/i,

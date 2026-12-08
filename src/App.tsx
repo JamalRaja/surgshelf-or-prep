@@ -20,6 +20,7 @@ import {
 } from './utils/anki';
 import { findCaseByParam, findProcedureByParam } from './utils/routes';
 import { ErrorBoundary } from './components/layout/ErrorBoundary';
+import { PwaUpdateNotifier } from './components/layout/PwaUpdateNotifier';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader, type BreadcrumbCrumb } from './components/layout/TopHeader';
 import { AnkiExportModal } from './components/anki/AnkiExportModal';
@@ -57,6 +58,7 @@ export default function App() {
   const [isOffline, setIsOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
+  const [isOfflineReady, setIsOfflineReady] = useState<boolean>(false);
 
   // Persist every state update to surgshelf_state_v1
   useEffect(() => {
@@ -379,6 +381,7 @@ export default function App() {
         onToggleTheme={handleToggleTheme}
         onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
         isOffline={isOffline}
+        isOfflineReady={isOfflineReady}
         collapsed={state.sidebarCollapsed}
         onToggleCollapse={handleToggleSidebarCollapse}
         mobileOpen={isMobileSidebarOpen}
@@ -403,7 +406,7 @@ export default function App() {
           onToggleSidebarCollapse={handleToggleSidebarCollapse}
         />
 
-        <main className="flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main className="flex-1 px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
           <ErrorBoundary>
             <Suspense fallback={<ModeLoadingFallback />}>
               <Routes>
@@ -439,6 +442,8 @@ export default function App() {
         onUpdateState={handleUpdateState}
         onClearExportQueue={handleClearExportQueue}
       />
+
+      <PwaUpdateNotifier onOfflineReadyChange={setIsOfflineReady} />
 
       <Toaster
         theme={state.theme}

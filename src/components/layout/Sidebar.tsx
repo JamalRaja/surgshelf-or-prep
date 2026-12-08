@@ -29,6 +29,7 @@ interface SidebarProps {
   onToggleTheme: () => void;
   onOpenAnkiModal: () => void;
   isOffline: boolean;
+  isOfflineReady?: boolean;
   collapsed: boolean;
   onToggleCollapse: () => void;
   mobileOpen: boolean;
@@ -42,6 +43,7 @@ function SidebarContent({
   onToggleTheme,
   onOpenAnkiModal,
   isOffline,
+  isOfflineReady,
   onToggleCollapse,
   onNavigateItem,
   isMobileDrawer,
@@ -52,6 +54,7 @@ function SidebarContent({
   onToggleTheme: () => void;
   onOpenAnkiModal: () => void;
   isOffline: boolean;
+  isOfflineReady?: boolean;
   onToggleCollapse?: () => void;
   onNavigateItem?: () => void;
   isMobileDrawer?: boolean;
@@ -280,7 +283,7 @@ function SidebarContent({
                   strokeWidth={1.5}
                   className="h-3.5 w-3.5 text-[#059669] dark:text-[#10B981]"
                 />
-                <span>Synced</span>
+                <span>{isOfflineReady ? 'Offline Ready' : 'Synced'}</span>
               </>
             )}
           </button>
@@ -337,6 +340,7 @@ export function Sidebar(props: SidebarProps) {
           onToggleTheme={props.onToggleTheme}
           onOpenAnkiModal={props.onOpenAnkiModal}
           isOffline={props.isOffline}
+          isOfflineReady={props.isOfflineReady}
           onToggleCollapse={props.onToggleCollapse}
         />
       </aside>
@@ -355,6 +359,7 @@ export function Sidebar(props: SidebarProps) {
           onToggleTheme={props.onToggleTheme}
           onOpenAnkiModal={props.onOpenAnkiModal}
           isOffline={props.isOffline}
+          isOfflineReady={props.isOfflineReady}
           isMobileDrawer
           onNavigateItem={() => props.onMobileOpenChange(false)}
         />

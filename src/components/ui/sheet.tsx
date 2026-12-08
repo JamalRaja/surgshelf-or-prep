@@ -57,8 +57,8 @@ export function Sheet({
         className={cn(
           'border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#111113]',
           isBottom
-            ? 'animate-sheet-up max-h-[80vh] w-full overflow-y-auto rounded-t-xl border-t px-4 pb-6 pt-3'
-            : 'animate-sheet-left flex h-full w-[260px] flex-col border-r',
+            ? 'animate-sheet-up max-h-[80vh] w-full overflow-y-auto rounded-t-xl border-t px-4 pt-3 pb-[calc(1.5rem+env(safe-area-inset-bottom))]'
+            : 'animate-sheet-left flex h-full w-[260px] flex-col border-r pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]',
           className
         )}
       >
