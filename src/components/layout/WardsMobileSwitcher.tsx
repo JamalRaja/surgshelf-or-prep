@@ -4,7 +4,8 @@ import { cn } from '../../lib/cn';
 const WARDS_LINKS = [
   { to: '/sicu', label: 'SICU' },
   { to: '/vascular', label: 'Vascular' },
-  { to: '/antibiotics', label: 'Antibiotics' },
+  { to: '/antibiotics', label: 'Abx' },
+  { to: '/telemetry', label: 'Telemetry' },
 ] as const;
 
 export function WardsMobileSwitcher() {

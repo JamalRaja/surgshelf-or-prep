@@ -15,6 +15,7 @@ import {
   Scissors,
   Sun,
   X,
+  Zap,
 } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { toast } from 'sonner';
@@ -68,6 +69,7 @@ function SidebarContent({
   const isSicu = location.pathname.startsWith('/sicu');
   const isVascular = location.pathname.startsWith('/vascular');
   const isAntibiotics = location.pathname.startsWith('/antibiotics');
+  const isTelemetry = location.pathname.startsWith('/telemetry');
   const isAnalytics = location.pathname.startsWith('/analytics');
   const isAbout = location.pathname.startsWith('/about');
   const isShelf =
@@ -76,6 +78,7 @@ function SidebarContent({
     !isSicu &&
     !isVascular &&
     !isAntibiotics &&
+    !isTelemetry &&
     !isAnalytics &&
     !isAbout;
 
@@ -130,6 +133,13 @@ function SidebarContent({
       label: 'Surgical Antibiotics',
       icon: Pill,
       active: isAntibiotics,
+      badge: null as number | null,
+    },
+    {
+      to: '/telemetry',
+      label: 'Telemetry',
+      icon: Zap,
+      active: isTelemetry,
       badge: null as number | null,
     },
   ];

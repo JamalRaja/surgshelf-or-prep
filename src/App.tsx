@@ -32,6 +32,7 @@ const OrSurvivalMode = lazy(() => import('./components/orSurvival/OrSurvivalMode
 const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const VascularMode = lazy(() => import('./components/vascular/VascularMode'));
 const AntibioticsPage = lazy(() => import('./pages/AntibioticsPage'));
+const TelemetryPage = lazy(() => import('./pages/TelemetryPage'));
 const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -147,6 +148,9 @@ export default function App() {
     }
     if (path.startsWith('/antibiotics')) {
       return [{ label: 'Surgical Antibiotics' }];
+    }
+    if (path.startsWith('/telemetry')) {
+      return [{ label: 'ECG & Telemetry' }];
     }
     if (path.startsWith('/analytics')) {
       return [{ label: 'NBME Analytics' }];
@@ -422,6 +426,7 @@ export default function App() {
                 <Route path="/sicu" element={<SicuMode />} />
                 <Route path="/vascular" element={<VascularMode />} />
                 <Route path="/antibiotics" element={<AntibioticsPage />} />
+                <Route path="/telemetry" element={<TelemetryPage />} />
                 <Route path="/analytics" element={analyticsElement} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="*" element={<NotFoundPage />} />

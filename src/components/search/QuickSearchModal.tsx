@@ -31,6 +31,11 @@ import {
   OR_SUTURES,
 } from '../../data/orSurvival';
 import { EMPIRIC_REGIMENS, SPECTRUM_MATRIX } from '../../data/antibiotics';
+import {
+  ACLS_PROTOCOLS,
+  STEMI_TERRITORIES,
+  TELEMETRY_RHYTHMS,
+} from '../../data/telemetryRhythms';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -483,6 +488,59 @@ export function QuickSearchModal({
         targetPath: `/antibiotics?tab=empiric&item=${encodeURIComponent(reg.id)}`,
       });
     }
+
+    // ECG & Telemetry: 12 Rhythms
+    for (const r of TELEMETRY_RHYTHMS) {
+      items.push({
+        id: `search-ecg-${r.id}`,
+        kind: 'sicu-protocol',
+        title: r.name,
+        subtitle: `ECG & Telemetry · ${r.category} · HR ${r.hrDisplay} · QRS ${r.qrsDisplay}`,
+        badge: 'ECG',
+        searchPrimary: `${r.name} ${r.shortName} ${r.category} ecg telemetry rhythm`.toLowerCase(),
+        searchSecondary: `${r.criteria.join(' ')} ${r.stableRx} ${r.unstableRx} ${r.attendingPearl}`.toLowerCase(),
+        targetPath: `/telemetry?tab=drill&item=${encodeURIComponent(r.id)}`,
+      });
+    }
+
+    // ECG & Telemetry: 6 ACLS & Post-Op Protocols
+    for (const proto of ACLS_PROTOCOLS) {
+      items.push({
+        id: `search-${proto.id}`,
+        kind: 'sicu-protocol',
+        title: proto.title,
+        subtitle: `ACLS & Post-Op Protocol · ${proto.tag}`,
+        badge: 'ACLS',
+        searchPrimary: `${proto.title} ${proto.tag} acls protocol`.toLowerCase(),
+        searchSecondary: `${proto.firstLine} ${proto.unstableAction} ${proto.keyPitfall}`.toLowerCase(),
+        targetPath: `/telemetry?tab=acls&item=${encodeURIComponent(proto.id)}`,
+      });
+    }
+
+    // ECG & Telemetry: 5 STEMI Territories + QTc Calculator
+    for (const terr of STEMI_TERRITORIES) {
+      items.push({
+        id: `search-stemi-${terr.id}`,
+        kind: 'sicu-protocol',
+        title: `STEMI Territory: ${terr.label} (${terr.leadsChip})`,
+        subtitle: `12-Lead Localization · ${terr.culpritArtery}`,
+        badge: 'STEMI',
+        searchPrimary: `stemi ${terr.label} ${terr.leadsChip} ${terr.culpritArtery} 12-lead`.toLowerCase(),
+        searchSecondary: `${terr.hemodynamicTrap} ${terr.managementPearl}`.toLowerCase(),
+        targetPath: `/telemetry?tab=stemi-qtc&item=stemi-${encodeURIComponent(terr.id)}`,
+      });
+    }
+
+    items.push({
+      id: 'search-calc-qtc',
+      kind: 'sicu-calc',
+      title: 'QTc Calculator (Bazett & Fridericia)',
+      subtitle: 'ECG & Telemetry · Torsades risk >=500 ms + QT-prolonging drugs',
+      badge: 'CALC',
+      searchPrimary: 'qtc calculator bazett fridericia qt interval torsades prolonged qt',
+      searchSecondary: 'haloperidol ondansetron zofran amiodarone fluoroquinolone methadone',
+      targetPath: '/telemetry?tab=stemi-qtc&item=calc-qtc',
+    });
 
     return items;
   }, [cases, procedures]);
