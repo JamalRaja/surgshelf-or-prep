@@ -15,7 +15,7 @@ export function WardsMobileSwitcher() {
     <nav
       aria-label="Wards & ICU Switcher"
       data-testid="wards-mobile-switcher"
-      className="mb-4 flex w-full items-center rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-0.5 dark:border-[#27272A] dark:bg-[#111113] lg:hidden"
+      className="mb-4 flex w-full items-center rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-0.5 dark:border-[#27272A] dark:bg-[#111113] lg:hidden print:hidden"
     >
       {WARDS_LINKS.map((item) => {
         const active = location.pathname.startsWith(item.to);

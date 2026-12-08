@@ -447,7 +447,7 @@ export function Sidebar(props: SidebarProps) {
         aria-hidden={props.collapsed}
         data-collapsed={props.collapsed ? 'true' : 'false'}
         className={cn(
-          'hidden shrink-0 border-r border-[#E4E4E7] transition-transform duration-150 dark:border-[#27272A] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[240px] lg:flex-col',
+          'hidden shrink-0 border-r border-[#E4E4E7] transition-transform duration-150 dark:border-[#27272A] lg:fixed lg:inset-y-0 lg:left-0 lg:z-30 lg:flex lg:w-[240px] lg:flex-col print:hidden',
           props.collapsed ? 'lg:-translate-x-full' : 'lg:translate-x-0'
         )}
       >

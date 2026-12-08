@@ -192,6 +192,7 @@ export default function AntibioticsPage() {
         eyebrow="WARDS & ICU · ANTIMICROBIAL STEWARDSHIP"
         title="Surgical Antibiotics"
         subtitle="Multi-organism coverage matrix, empiric surgical regimens, and SCIP intraoperative prophylaxis & redosing rules."
+        printable
       />
 
       <Tabs<AntibioticsTab>
@@ -205,7 +206,7 @@ export default function AntibioticsPage() {
       {activeTab === 'spectrum' && (
         <div className="space-y-4">
           {/* Bug Filter Chips + Search Bar */}
-          <div className="space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 dark:border-[#27272A] dark:bg-[#111113]">
+          <div className="space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 dark:border-[#27272A] dark:bg-[#111113] print:hidden">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
                 <span className="mr-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">

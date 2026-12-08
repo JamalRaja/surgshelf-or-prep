@@ -42,7 +42,7 @@ export function TopHeader({
   onToggleSidebarCollapse,
 }: TopHeaderProps) {
   return (
-    <header className="sticky top-0 z-20 border-b border-[#E4E4E7] bg-[#FFFFFF]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm dark:border-[#27272A] dark:bg-[#111113]/95">
+    <header className="sticky top-0 z-20 border-b border-[#E4E4E7] bg-[#FFFFFF]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm dark:border-[#27272A] dark:bg-[#111113]/95 print:hidden">
       <div className="flex h-14 items-center justify-between gap-2 px-3 sm:px-5">
       {/* Left: Mobile Drawer Trigger + Desktop Expand Trigger (when collapsed) + Breadcrumbs */}
       <div className="flex min-w-0 items-center gap-2">

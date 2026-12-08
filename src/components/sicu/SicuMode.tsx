@@ -152,6 +152,7 @@ export default function SicuMode() {
         eyebrow="OFFLINE BEDSIDE REFERENCE · PRE-ROUNDS & CROSS-COVER"
         title="SICU Cheatsheet"
         subtitle="Lines, drains, bidirectional brand/generic ICU medications, BIG 1–3 trauma protocols, and zero-latency bedside calculators."
+        printable
       />
 
       {/* 4 Sub-Tabs */}

@@ -39,6 +39,7 @@ import {
 import { ANTIARRHYTHMICS } from '../../data/antiarrhythmics';
 import { PERIOP_MEDS } from '../../data/periopMeds';
 import { INDUCTION_AND_NMB_AGENTS, OR_EMERGENCIES } from '../../data/anesthesia';
+import { CLINICAL_ITEM_SYNONYMS } from '../../data/searchSynonyms';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
 import { Kbd } from '../ui/kbd';
@@ -69,7 +70,17 @@ interface SearchItem {
   badge: string;
   searchPrimary: string;
   searchSecondary: string;
+  keywords?: string[];
   targetPath: string;
+}
+
+interface SearchResultEntry {
+  item: SearchItem;
+  matchedSynonym?: string;
+}
+
+function normalizeSearchKey(raw: string): string {
+  return raw.toLowerCase().replace(/[\s\-./+]+/g, '');
 }
 
 export function QuickSearchModal({
@@ -674,11 +685,22 @@ export function QuickSearchModal({
       targetPath: '/telemetry?tab=stemi-qtc&item=calc-qtc',
     });
 
-    return items;
+    return items.map((item) => {
+      const extraKeywords = CLINICAL_ITEM_SYNONYMS[item.id];
+      if (!extraKeywords || extraKeywords.length === 0) return item;
+      const merged = item.keywords
+        ? Array.from(new Set([...item.keywords, ...extraKeywords]))
+        : [...extraKeywords];
+      return {
+        ...item,
+        keywords: merged,
+      };
+    });
   }, [cases, procedures]);
 
-  const results = useMemo(() => {
+  const results = useMemo<SearchResultEntry[]>(() => {
     const q = query.trim().toLowerCase();
+    const qNorm = normalizeSearchKey(q);
     if (!q) {
       return allItems
         .filter(
@@ -687,40 +709,82 @@ export function QuickSearchModal({
             item.kind === 'procedure' ||
             item.kind === 'sicu-protocol'
         )
-        .slice(0, 14);
+        .slice(0, 14)
+        .map((item) => ({ item }));
     }
 
     const tokens = q.split(/\s+/).filter(Boolean);
-    const scored: Array<{ item: SearchItem; score: number }> = [];
+    const normTokens = tokens.map(normalizeSearchKey).filter(Boolean);
+    const scored: Array<{ item: SearchItem; score: number; matchedSynonym?: string }> = [];
+
+    const SPECIALTY_BADGES = new Set(['ABX', 'PERIOP', 'ANES', 'CRISIS', 'ECG', 'AP/EP', 'HOTSPOT']);
 
     for (const item of allItems) {
-      const combined = `${item.searchPrimary} ${item.searchSecondary}`;
-      if (!tokens.every((tok) => combined.includes(tok))) continue;
+      const titleLower = item.title.toLowerCase();
+      const titleNorm = normalizeSearchKey(titleLower);
+      const keywords = item.keywords ?? [];
+      const kwJoined = keywords.join(' ').toLowerCase();
+      const combined = `${titleLower} ${item.subtitle.toLowerCase()} ${item.searchPrimary} ${item.searchSecondary} ${kwJoined}`;
+      const combinedNorm = normalizeSearchKey(combined);
+
+      const matchesAllTokens =
+        tokens.every((tok) => combined.includes(tok)) ||
+        (normTokens.length > 0 && normTokens.every((nt) => combinedNorm.includes(nt)));
+
+      if (!matchesAllTokens) continue;
 
       let score = 0;
-      if (item.title.toLowerCase().includes(q)) score += 100;
-      if (item.title.toLowerCase().startsWith(q)) score += 40;
-      if (item.searchPrimary.includes(q)) score += 60;
-      for (const tok of tokens) {
-        if (item.searchPrimary.includes(tok)) score += 20;
-        else score += 5;
-      }
-      if (
-        (item.kind === 'hotspot' ||
-          item.kind === 'sicu-med' ||
-          item.kind === 'sicu-abbrev' ||
-          item.kind === 'sicu-protocol' ||
-          item.kind === 'sicu-calc') &&
-        item.searchPrimary.includes(q)
-      ) {
-        score += 25;
+
+      // 1. Exact & Prefix Title Matches always rank highest
+      if (titleLower === q || (qNorm.length >= 2 && titleNorm === qNorm)) {
+        score += 300;
+      } else if (titleLower.startsWith(q) || (qNorm.length >= 2 && titleNorm.startsWith(qNorm))) {
+        score += 220;
+      } else if (titleLower.includes(q) || (qNorm.length >= 2 && titleNorm.includes(qNorm))) {
+        score += 150;
       }
 
-      scored.push({ item, score });
+      // 2. Curated Clinical Synonym / Brand-Name Keyword Matching
+      let matchedKeyword: string | undefined;
+      for (const kw of keywords) {
+        const kwLower = kw.toLowerCase();
+        const kwNorm = normalizeSearchKey(kwLower);
+        if (kwLower === q || (qNorm.length >= 2 && kwNorm === qNorm)) {
+          score += 165;
+          matchedKeyword = kw;
+          break;
+        }
+        if (
+          kwLower.startsWith(q) ||
+          (qNorm.length >= 2 && kwNorm.startsWith(qNorm)) ||
+          (qNorm.length >= 3 && kwNorm.includes(qNorm))
+        ) {
+          if (!matchedKeyword) matchedKeyword = kw;
+          score += 95;
+        }
+      }
+
+      if (item.searchPrimary.includes(q)) score += 55;
+      for (const tok of tokens) {
+        if (item.searchPrimary.includes(tok)) score += 18;
+        else score += 5;
+      }
+
+      // Small tie-breaker for dedicated module cards over generic lists when matched via synonym
+      if (SPECIALTY_BADGES.has(item.badge) && (matchedKeyword || item.searchPrimary.includes(q))) {
+        score += 22;
+      }
+
+      // Only show `≈ synonym` hint when the query did NOT already match the visible title
+      const titleDirectlyMatched =
+        titleLower.includes(q) || (qNorm.length >= 2 && titleNorm.includes(qNorm));
+      const matchedSynonym = !titleDirectlyMatched && matchedKeyword ? matchedKeyword : undefined;
+
+      scored.push({ item, score, matchedSynonym });
     }
 
     scored.sort((a, b) => b.score - a.score);
-    return scored.slice(0, 15).map((s) => s.item);
+    return scored.slice(0, 15).map(({ item, matchedSynonym }) => ({ item, matchedSynonym }));
   }, [allItems, query]);
 
   useEffect(() => {
@@ -757,7 +821,7 @@ export function QuickSearchModal({
         );
       } else if (e.key === 'Enter' && results[activeIndex]) {
         e.preventDefault();
-        handleSelect(results[activeIndex]);
+        handleSelect(results[activeIndex].item);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -826,7 +890,7 @@ export function QuickSearchModal({
           </div>
         ) : (
           <ul role="listbox" className="space-y-0.5">
-            {results.map((item, idx) => {
+            {results.map(({ item, matchedSynonym }, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <li key={item.id} role="option" aria-selected={isActive}>
@@ -878,9 +942,19 @@ export function QuickSearchModal({
                       </div>
                     </div>
 
-                    <span className="shrink-0 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-                      {item.badge}
-                    </span>
+                    <div className="flex shrink-0 items-center gap-2">
+                      {matchedSynonym && (
+                        <span
+                          data-testid="matched-synonym-hint"
+                          className="rounded border border-[#E4E4E7] bg-[#FAFAFA] px-1.5 py-0.5 font-mono text-[10px] text-[#52525B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]"
+                        >
+                          ≈ {matchedSynonym}
+                        </span>
+                      )}
+                      <span className="font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+                        {item.badge}
+                      </span>
+                    </div>
                   </button>
                 </li>
               );

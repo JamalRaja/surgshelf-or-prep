@@ -178,3 +178,118 @@ html.dark ::-webkit-scrollbar-thumb {
 html.dark ::-webkit-scrollbar-thumb:hover {
   background: #3F3F46;
 }
+
+/* ============================================================================
+   @media print — Clean 1-Page White-Coat Pocket Cards (High-Contrast Light)
+   ============================================================================ */
+@page {
+  size: letter;
+  margin: 0.45in;
+}
+
+@media print {
+  html,
+  html.dark,
+  body {
+    color-scheme: light !important;
+    background: #FFFFFF !important;
+    background-color: #FFFFFF !important;
+    color: #09090B !important;
+    font-size: 11px !important;
+    line-height: 1.38 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Strip dark surfaces, shadows, and sticky positioning */
+  main,
+  main *,
+  article,
+  section,
+  table,
+  thead,
+  tbody,
+  tr,
+  th,
+  td,
+  div {
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  html.dark body,
+  html.dark main,
+  html.dark article,
+  html.dark section,
+  html.dark table,
+  html.dark thead,
+  html.dark tr,
+  html.dark div,
+  html.dark h1,
+  html.dark h2,
+  html.dark h3,
+  html.dark span {
+    background-color: #FFFFFF !important;
+    color: #09090B !important;
+    border-color: #D4D4D8 !important;
+  }
+
+  html.dark p,
+  html.dark dd,
+  html.dark li,
+  html.dark td {
+    color: #18181B !important;
+  }
+
+  html.dark th,
+  html.dark dt {
+    color: #52525B !important;
+  }
+
+  /* Preserve readable tinted borders & badges in print */
+  [class*="border-"] {
+    border-color: #D4D4D8 !important;
+  }
+
+  /* Remove sidebar left offset & padding on print */
+  [class*="lg:pl-"] {
+    padding-left: 0 !important;
+  }
+
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+
+  /* Hide interactive chrome, search/filter bars, and Sonner toasts */
+  [data-sonner-toaster],
+  .print-hide-bar {
+    display: none !important;
+  }
+
+  /* Unclip responsive tables so they fit Letter width cleanly */
+  .overflow-x-auto,
+  .overflow-auto {
+    overflow: visible !important;
+  }
+
+  table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: auto !important;
+    border-collapse: collapse !important;
+    font-size: 10.5px !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+    position: static !important;
+  }
+
+  tr,
+  article,
+  section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

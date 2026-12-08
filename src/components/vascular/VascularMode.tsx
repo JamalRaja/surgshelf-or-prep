@@ -130,6 +130,7 @@ export default function VascularMode() {
         eyebrow="OFFLINE VASCULAR FLOOR & OR REFERENCE"
         title="Vascular Surgery Cheatsheet & Rounding"
         subtitle="Bilateral pulse/Doppler grid, post-op checklists, conduits, drips, Rutherford ALI, EVAR endoleaks, ABI & WIfI."
+        printable
       />
 
       {/* Sub-Tabs */}

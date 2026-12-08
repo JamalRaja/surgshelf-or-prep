@@ -26,7 +26,7 @@ export function Tabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        'flex items-center gap-1 overflow-x-auto border-b border-[#E4E4E7] dark:border-[#27272A]',
+        'flex items-center gap-1 overflow-x-auto border-b border-[#E4E4E7] dark:border-[#27272A] print:hidden',
         className
       )}
     >

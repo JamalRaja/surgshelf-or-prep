@@ -191,6 +191,7 @@ export default function OrSurvivalMode() {
         eyebrow="OFFLINE PRE-SCRUB FIELD MANUAL"
         title="OR Survival"
         subtitle="Look-alike surgical instruments, suture cutting lengths, 30° laparoscope optics, and knot/sterile field mechanics."
+        printable
         actions={
           <div className="flex items-center gap-2">
             {quizMode && revealedCount > 0 && (

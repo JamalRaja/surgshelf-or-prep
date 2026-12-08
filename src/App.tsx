@@ -405,7 +405,7 @@ export default function App() {
       />
 
       <div
-        className={`flex min-h-screen flex-col transition-[padding] duration-150 ${
+        className={`flex min-h-screen flex-col transition-[padding] duration-150 print:pl-0 ${
           state.sidebarCollapsed ? 'lg:pl-0' : 'lg:pl-[240px]'
         }`}
       >

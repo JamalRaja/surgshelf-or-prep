@@ -154,6 +154,7 @@ export default function AnesthesiaPage() {
         eyebrow="OPERATING ROOM · ANESTHESIA ESSENTIALS"
         title="Anesthesia"
         subtitle="ASA NPO rules, airway classification, induction & paralytic pharmacology, local anesthetic max-dose calculator, neuraxial blocks, and OR crisis protocols."
+        printable
       />
 
       <Tabs<AnesthesiaTab>
@@ -272,7 +273,7 @@ export default function AnesthesiaPage() {
 
           {/* Induction, Paralytics, Reversal & Volatiles Table */}
           <section className="space-y-3">
-            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between print:hidden">
               <div className="flex flex-wrap items-center gap-1.5">
                 {(['All', 'Induction', 'Paralytic', 'Reversal', 'Volatile'] as const).map((g) => (
                   <button

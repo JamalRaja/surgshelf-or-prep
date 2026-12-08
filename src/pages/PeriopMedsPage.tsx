@@ -149,6 +149,7 @@ export default function PeriopMedsPage() {
         eyebrow="OPERATING ROOM · PRE-OP CLEARANCE"
         title="Perioperative Meds"
         subtitle="Pre-op countdown hold windows, 2024 AHA/ACC & Multisociety GLP-1/SGLT2i guidance, PAUSE DOAC protocol, and Warfarin/DAPT bridging rules."
+        printable
       />
 
       <Tabs<PeriopTab>
@@ -162,7 +163,7 @@ export default function PeriopMedsPage() {
       {activeTab === 'hold-continue' && (
         <div className="space-y-4">
           {/* Countdown + Action Filter Bar + Search */}
-          <div className="space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 dark:border-[#27272A] dark:bg-[#111113]">
+          <div className="space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 dark:border-[#27272A] dark:bg-[#111113] print:hidden">
             {/* Row 1: Pre-Op Countdown Filter Chips */}
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-1.5">
