@@ -24,9 +24,18 @@ import { ErrorBoundary } from './components/layout/ErrorBoundary';
 import { PwaUpdateNotifier } from './components/layout/PwaUpdateNotifier';
 import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader, type BreadcrumbCrumb } from './components/layout/TopHeader';
+import { MobileBottomDock } from './components/layout/MobileBottomDock';
 import { AnkiExportModal } from './components/anki/AnkiExportModal';
 import { QuickSearchModal } from './components/search/QuickSearchModal';
 import { PageTransition } from './components/motion/MotionPrimitives';
+import {
+  inferRotationFromPath,
+  loadActiveRotation,
+  saveActiveRotation,
+  saveLastVisitedRoute,
+  type RotationId,
+} from './utils/rotationState';
+import LaunchPage from './pages/LaunchPage';
 
 const ShelfMode = lazy(() => import('./components/shelf/ShelfMode'));
 const OrPrepMode = lazy(() => import('./components/or/OrPrepMode'));
@@ -71,10 +80,25 @@ export default function App() {
   const navigate = useNavigate();
 
   const [state, setState] = useState<PersistedState>(() => loadPersistedState());
+  const [activeRotation, setActiveRotation] = useState<RotationId>(() => loadActiveRotation());
   const [isAnkiModalOpen, setIsAnkiModalOpen] = useState(false);
   const [isQuickSearchOpen, setIsQuickSearchOpen] = useState(false);
-  const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [timerSeconds, setTimerSeconds] = useState<number>(90);
+
+  const handleSelectRotation = useCallback((rot: RotationId) => {
+    setActiveRotation(rot);
+    saveActiveRotation(rot);
+  }, []);
+
+  // Auto-sync active rotation + persist last visited clinical route
+  useEffect(() => {
+    const inferred = inferRotationFromPath(location.pathname);
+    if (inferred && inferred !== activeRotation) {
+      setActiveRotation(inferred);
+      saveActiveRotation(inferred);
+    }
+    saveLastVisitedRoute(location.pathname, location.search, inferred ?? activeRotation);
+  }, [location.pathname, location.search, activeRotation]);
   const [isOffline, setIsOffline] = useState<boolean>(
     typeof navigator !== 'undefined' ? !navigator.onLine : false
   );
@@ -156,7 +180,7 @@ export default function App() {
   const breadcrumbs = useMemo<BreadcrumbCrumb[]>(() => {
     const path = location.pathname;
     if (path.startsWith('/or-survival')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'OR Survival' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'OR Survival' }];
     }
     if (path.startsWith('/periop-meds')) {
       return [{ label: 'Tools', to: '/tools/pocket-cards' }, { label: 'Perioperative Meds' }];
@@ -168,19 +192,19 @@ export default function App() {
       return [{ label: 'Tools', to: '/tools/pocket-cards' }, { label: 'Lines, Tubes & Drains' }];
     }
     if (path.startsWith('/surgery/templates')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'Floor Templates' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'Floor Templates' }];
     }
     if (path.startsWith('/anesthesia')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'Anesthesia' }];
+      return [{ label: 'Tools', to: '/tools/pocket-cards' }, { label: 'Anesthesia' }];
     }
     if (path.startsWith('/sicu')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'SICU Cheatsheet' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'SICU Cheatsheet' }];
     }
     if (path.startsWith('/vascular')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'Vascular' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'Vascular' }];
     }
     if (path.startsWith('/antibiotics')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'Surgical Antibiotics' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'Surgical Antibiotics' }];
     }
     if (path.startsWith('/im/telemetry') || path.startsWith('/telemetry')) {
       return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'ECG & Telemetry' }];
@@ -204,7 +228,7 @@ export default function App() {
       return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'IM Calculators' }];
     }
     if (path.startsWith('/analytics')) {
-      return [{ label: 'Surgery', to: '/' }, { label: 'NBME Analytics' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'NBME Analytics' }];
     }
     if (path.startsWith('/about')) {
       return [{ label: 'About & Clinical Spec' }];
@@ -218,31 +242,35 @@ export default function App() {
       ];
     }
     if (path === '/or') {
-      return [{ label: 'Pre-Scrub OR' }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: 'Pre-Scrub OR' }];
     }
     if (path.startsWith('/case/')) {
       const slug = path.slice(6);
       const shelfCase = findCaseByParam(ALL_CASES, slug);
       if (shelfCase) {
         return [
-          { label: 'Shelf', to: '/' },
+          { label: 'Surgery', to: '/shelf' },
           {
             label: shelfCase.organSystem,
-            to: `/?system=${encodeURIComponent(shelfCase.organSystem)}`,
+            to: `/shelf?system=${encodeURIComponent(shelfCase.organSystem)}`,
           },
           { label: shelfCase.title },
         ];
       }
-      return [{ label: 'Shelf', to: '/' }, { label: slug }];
+      return [{ label: 'Surgery', to: '/shelf' }, { label: slug }];
+    }
+    if (path === '/shelf') {
+      return [{ label: 'Surgery' }, { label: 'Shelf Algorithms' }];
     }
     if (path === '/') {
-      return [{ label: 'Shelf' }, { label: 'Algorithms' }];
+      return [{ label: 'Blade & Boards' }];
     }
     return [{ label: 'Not Found' }];
   }, [location.pathname]);
 
+  const isLaunchRoute = location.pathname === '/' && !location.search;
   const isShelfRoute =
-    location.pathname === '/' || location.pathname.startsWith('/case/');
+    location.pathname === '/shelf' || location.pathname.startsWith('/case/');
 
   const directPath = `${location.pathname}${location.search}`;
 
@@ -434,47 +462,78 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-screen bg-[#FAFAFA] text-[#18181B] transition-colors duration-150 dark:bg-[#09090B] dark:text-[#F4F4F5]">
-      <Sidebar
-        dueCount={dueCount}
-        ankiQueueCount={ankiCards.length}
-        theme={state.theme}
-        onToggleTheme={handleToggleTheme}
-        onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
-        isOffline={isOffline}
-        isOfflineReady={isOfflineReady}
-        collapsed={state.sidebarCollapsed}
-        onToggleCollapse={handleToggleSidebarCollapse}
-        mobileOpen={isMobileSidebarOpen}
-        onMobileOpenChange={setIsMobileSidebarOpen}
-      />
+      {!isLaunchRoute && (
+        <Sidebar
+          activeRotation={activeRotation}
+          onSelectRotation={handleSelectRotation}
+          dueCount={dueCount}
+          ankiQueueCount={ankiCards.length}
+          theme={state.theme}
+          onToggleTheme={handleToggleTheme}
+          onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
+          isOffline={isOffline}
+          isOfflineReady={isOfflineReady}
+          collapsed={state.sidebarCollapsed}
+          onToggleCollapse={handleToggleSidebarCollapse}
+        />
+      )}
 
       <div
         className={`flex min-h-screen flex-col transition-[padding] duration-150 print:pl-0 ${
-          state.sidebarCollapsed ? 'lg:pl-0' : 'lg:pl-[240px]'
+          isLaunchRoute || state.sidebarCollapsed ? 'lg:pl-0' : 'lg:pl-[240px]'
         }`}
       >
-        <TopHeader
-          breadcrumbs={breadcrumbs}
-          directPath={directPath}
-          showTimerToggle={isShelfRoute}
-          timerEnabled={state.timerEnabled}
-          timerSeconds={timerSeconds}
-          onToggleTimer={handleToggleTimer}
-          onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
-          onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
-          ankiQueueCount={ankiCards.length}
-          onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
-          sidebarCollapsed={state.sidebarCollapsed}
-          onToggleSidebarCollapse={handleToggleSidebarCollapse}
-        />
+        {!isLaunchRoute && (
+          <TopHeader
+            breadcrumbs={breadcrumbs}
+            directPath={directPath}
+            showTimerToggle={isShelfRoute}
+            timerEnabled={state.timerEnabled}
+            timerSeconds={timerSeconds}
+            onToggleTimer={handleToggleTimer}
+            onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
+            onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
+            ankiQueueCount={ankiCards.length}
+            sidebarCollapsed={state.sidebarCollapsed}
+            onToggleSidebarCollapse={handleToggleSidebarCollapse}
+          />
+        )}
 
-        <main className="flex-1 px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
+        <main
+          className={
+            isLaunchRoute
+              ? 'flex-1'
+              : 'flex-1 px-4 pt-6 pb-[calc(5.25rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8 lg:pb-8'
+          }
+        >
           <ErrorBoundary>
             <Suspense fallback={<ModeLoadingFallback />}>
               <AnimatePresence mode="wait">
                 <PageTransition key={location.pathname}>
                   <Routes location={location}>
-                    <Route path="/" element={shelfElement} />
+                    <Route
+                      path="/"
+                      element={
+                        location.search ? (
+                          <Navigate to={{ pathname: '/shelf', search: location.search }} replace />
+                        ) : (
+                          <LaunchPage
+                            activeRotation={activeRotation}
+                            onSelectRotation={handleSelectRotation}
+                            caseCount={ALL_CASES.length}
+                            procedureCount={ALL_PROCEDURES.length}
+                            ankiQueueCount={ankiCards.length}
+                            theme={state.theme}
+                            onToggleTheme={handleToggleTheme}
+                            onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
+                            onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
+                            isOffline={isOffline}
+                            isOfflineReady={isOfflineReady}
+                          />
+                        )
+                      }
+                    />
+                    <Route path="/shelf" element={shelfElement} />
                     <Route path="/case/:caseId" element={shelfElement} />
                     <Route path="/or" element={orElement} />
                     <Route path="/or/:procedureId" element={orElement} />
@@ -493,7 +552,7 @@ export default function App() {
                     <Route path="/im/meds" element={<ImMedsPage />} />
                     <Route path="/im/calculators" element={<ImCalculatorsPage />} />
                     <Route path="/telemetry" element={<TelemetryRedirect />} />
-                    <Route path="/surgery" element={<Navigate to="/" replace />} />
+                    <Route path="/surgery" element={<Navigate to="/shelf" replace />} />
                     <Route path="/surgery/templates" element={<SurgeryTemplatesPage />} />
                     <Route path="/tools/drains" element={<DrainsGuidePage />} />
                     <Route path="/tools/pocket-cards" element={<PocketCardsPage />} />
@@ -507,6 +566,11 @@ export default function App() {
           </ErrorBoundary>
         </main>
       </div>
+
+      <MobileBottomDock
+        activeRotation={activeRotation}
+        onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
+      />
 
       <QuickSearchModal
         isOpen={isQuickSearchOpen}

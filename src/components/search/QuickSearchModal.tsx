@@ -1164,7 +1164,15 @@ export function QuickSearchModal({
             {results.map(({ item, matchedSynonym }, idx) => {
               const isActive = idx === activeIndex;
               return (
-                <li key={item.id} role="option" aria-selected={isActive} className="relative">
+                <motion.li
+                  key={item.id}
+                  role="option"
+                  aria-selected={isActive}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.16, delay: Math.min(idx * 0.018, 0.18) }}
+                  className="relative"
+                >
                   <button
                     ref={(el) => {
                       itemRefs.current[idx] = el;
@@ -1234,7 +1242,7 @@ export function QuickSearchModal({
                       </span>
                     </div>
                   </button>
-                </li>
+                </motion.li>
               );
             })}
           </ul>

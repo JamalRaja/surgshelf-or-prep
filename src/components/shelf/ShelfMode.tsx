@@ -398,7 +398,7 @@ export default function ShelfMode({
         </p>
         <button
           type="button"
-          onClick={() => navigate('/')}
+          onClick={() => navigate('/shelf')}
           className="mt-4 inline-flex items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3 py-1.5 text-xs font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6]"
         >
           <ArrowLeft strokeWidth={1.5} className="h-4 w-4" />
@@ -469,7 +469,7 @@ export default function ShelfMode({
                 </button>
                 <button
                   type="button"
-                  onClick={() => navigate('/')}
+                  onClick={() => navigate('/shelf')}
                   className="inline-flex items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-2.5 py-1 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
                 >
                   <ArrowLeft strokeWidth={1.5} className="h-3.5 w-3.5" />
@@ -1053,7 +1053,7 @@ export default function ShelfMode({
                   </button>
                   <button
                     type="button"
-                    onClick={() => navigate('/')}
+                    onClick={() => navigate('/shelf')}
                     className="inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#0D665F] dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
                   >
                     <span>Back to Shelf Algorithms</span>

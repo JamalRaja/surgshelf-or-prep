@@ -185,7 +185,7 @@ export default function AnalyticsMode({ cases, state }: AnalyticsModeProps) {
             type="button"
             onClick={() =>
               navigate(
-                firstHighYieldCase ? `/case/${getCaseSlug(firstHighYieldCase)}` : '/?yield=high'
+                firstHighYieldCase ? `/case/${getCaseSlug(firstHighYieldCase)}` : '/shelf?yield=high'
               )
             }
             className="mt-5 inline-flex items-center gap-1.5 rounded-md bg-[#0F766E] px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#0D665F] dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
@@ -216,7 +216,7 @@ export default function AnalyticsMode({ cases, state }: AnalyticsModeProps) {
               <button
                 type="button"
                 onClick={() =>
-                  navigate(`/?system=${encodeURIComponent(topRoi.organSystem)}`)
+                  navigate(`/shelf?system=${encodeURIComponent(topRoi.organSystem)}`)
                 }
                 className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-[#14B8A6] px-4 py-2 text-xs font-semibold text-[#09090B] transition-colors duration-150 hover:bg-[#0D9488]"
               >
@@ -249,7 +249,7 @@ export default function AnalyticsMode({ cases, state }: AnalyticsModeProps) {
                         <button
                           type="button"
                           onClick={() =>
-                            navigate(`/?system=${encodeURIComponent(row.organSystem)}`)
+                            navigate(`/shelf?system=${encodeURIComponent(row.organSystem)}`)
                           }
                           className="text-left text-sm font-medium text-[#18181B] transition-colors duration-150 hover:text-[#0F766E] dark:text-[#F4F4F5] dark:hover:text-[#14B8A6]"
                         >

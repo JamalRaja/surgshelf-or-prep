@@ -120,6 +120,74 @@ html.dark {
   }
 }
 
+/* Subtle text-shimmer highlight ONLY for the tiny "Active Rotation" eyebrow badge */
+@keyframes clinicalShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.active-rotation-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #0F766E 0%,
+    #0F766E 38%,
+    #5EEAD4 50%,
+    #0F766E 62%,
+    #0F766E 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: clinicalShimmer 4.5s linear infinite;
+}
+
+html.dark .active-rotation-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #14B8A6 0%,
+    #14B8A6 38%,
+    #CCFBF1 50%,
+    #14B8A6 62%,
+    #14B8A6 100%
+  );
+}
+
+/* Razor-thin Border Beam traveling along the 1px active card perimeter */
+@keyframes borderBeamSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.border-beam-runner {
+  animation: borderBeamSpin 7s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .active-rotation-shimmer {
+    animation: none;
+    background-image: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: #0F766E;
+  }
+  html.dark .active-rotation-shimmer {
+    color: #14B8A6;
+  }
+  .border-beam-runner {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 @keyframes sheetSlideInLeft {
   from {
     transform: translateX(-100%);

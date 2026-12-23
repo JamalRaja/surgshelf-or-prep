@@ -1,4 +1,4 @@
-import { Clock, Download, Menu, PanelLeftOpen, Search } from 'lucide-react';
+import { Clock, Download, PanelLeftOpen, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CopyLinkButton } from '../common/CopyLinkButton';
 import { Kbd } from '../ui/kbd';
@@ -20,7 +20,6 @@ interface TopHeaderProps {
   onOpenQuickSearch: () => void;
   onOpenAnkiModal: () => void;
   ankiQueueCount: number;
-  onOpenMobileMenu: () => void;
   sidebarCollapsed: boolean;
   onToggleSidebarCollapse: () => void;
 }
@@ -42,23 +41,21 @@ export function TopHeader({
   onOpenQuickSearch,
   onOpenAnkiModal,
   ankiQueueCount,
-  onOpenMobileMenu,
   sidebarCollapsed,
   onToggleSidebarCollapse,
 }: TopHeaderProps) {
   return (
     <header className="sticky top-0 z-20 border-b border-[#E4E4E7] bg-[#FFFFFF]/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm dark:border-[#27272A] dark:bg-[#111113]/95 print:hidden">
       <div className="flex h-14 items-center justify-between gap-2 px-3 sm:px-5">
-      {/* Left: Mobile Drawer Trigger + Desktop Expand Trigger (when collapsed) + Breadcrumbs */}
+      {/* Left: Desktop Expand Trigger (when collapsed) + Mobile Wordmark + Breadcrumbs */}
       <div className="flex min-w-0 items-center gap-2">
-        <button
-          type="button"
-          onClick={onOpenMobileMenu}
-          aria-label="Open navigation menu"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[#E4E4E7] bg-[#FAFAFA] text-[#18181B] transition-colors duration-150 hover:bg-[#F4F4F5] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:bg-[#18181B] lg:hidden"
+        <Link
+          to="/"
+          className="shrink-0 font-sans text-xs font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5] lg:hidden"
         >
-          <Menu strokeWidth={1.5} className="h-4 w-4" />
-        </button>
+          B&amp;B
+        </Link>
+        <span className="text-[#D4D4D8] dark:text-[#3F3F46] lg:hidden">/</span>
 
         {sidebarCollapsed && (
           <button
