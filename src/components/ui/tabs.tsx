@@ -1,3 +1,5 @@
+import { useId } from 'react';
+import { motion } from 'framer-motion';
 import { cn } from '../../lib/cn';
 
 export interface TabOption<T extends string> {
@@ -21,6 +23,8 @@ export function Tabs<T extends string>({
   ariaLabel,
   className,
 }: TabsProps<T>) {
+  const layoutGroupId = useId();
+
   return (
     <div
       role="tablist"
@@ -33,17 +37,18 @@ export function Tabs<T extends string>({
       {options.map((opt) => {
         const isActive = opt.value === value;
         return (
-          <button
+          <motion.button
             key={opt.value}
             type="button"
             role="tab"
             aria-selected={isActive}
+            whileTap={{ scale: 0.97 }}
             onClick={() => onValueChange(opt.value)}
             className={cn(
-              '-mb-px shrink-0 border-b-2 px-3 py-2 text-xs font-medium transition-colors duration-150',
+              'relative -mb-px shrink-0 px-3 py-2 text-xs font-medium transition-colors duration-150',
               isActive
-                ? 'border-[#0F766E] text-[#18181B] dark:border-[#14B8A6] dark:text-[#F4F4F5]'
-                : 'border-transparent text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
+                ? 'text-[#18181B] dark:text-[#F4F4F5]'
+                : 'text-[#52525B] hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]'
             )}
           >
             <span>{opt.label}</span>
@@ -52,7 +57,14 @@ export function Tabs<T extends string>({
                 {opt.count}
               </span>
             )}
-          </button>
+            {isActive && (
+              <motion.span
+                layoutId={`tab-underline-${layoutGroupId}`}
+                transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                className="absolute inset-x-0 bottom-0 h-[2px] bg-[#0F766E] dark:bg-[#14B8A6]"
+              />
+            )}
+          </motion.button>
         );
       })}
     </div>

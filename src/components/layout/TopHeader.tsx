@@ -2,6 +2,7 @@ import { Clock, Download, Menu, PanelLeftOpen, Search } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { CopyLinkButton } from '../common/CopyLinkButton';
 import { Kbd } from '../ui/kbd';
+import { MagneticButton } from '../motion/MotionPrimitives';
 import { cn } from '../../lib/cn';
 
 export interface BreadcrumbCrumb {
@@ -109,31 +110,35 @@ export function TopHeader({
 
       {/* Right: Quick Search (Cmd+K), 90s Pace Timer (tabular-nums), Copy Direct Link */}
       <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-        <button
-          type="button"
-          onClick={onOpenQuickSearch}
-          aria-label="Open Quick Search (Cmd+K)"
-          className="inline-flex h-8 items-center gap-2 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
-        >
-          <Search strokeWidth={1.5} className="h-4 w-4" />
-          <span className="hidden sm:inline">Search</span>
-          <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
-        </button>
+        <MagneticButton strength={3}>
+          <button
+            type="button"
+            onClick={onOpenQuickSearch}
+            aria-label="Open Quick Search (Cmd+K)"
+            className="inline-flex h-8 items-center gap-2 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
+          >
+            <Search strokeWidth={1.5} className="h-4 w-4" />
+            <span className="hidden sm:inline">Search</span>
+            <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
+          </button>
+        </MagneticButton>
 
-        <button
-          type="button"
-          onClick={onOpenAnkiModal}
-          data-testid="header-anki-btn"
-          aria-label={`Export ${ankiQueueCount} cards to Anki`}
-          title="Export to Anki (AnkiConnect / CSV)"
-          className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
-        >
-          <Download strokeWidth={1.5} className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
-          <span className="hidden sm:inline">Anki</span>
-          <span className="rounded bg-[#E4E4E7]/80 px-1 py-0.5 font-mono text-[10px] font-semibold leading-none tabular-nums text-[#18181B] dark:bg-[#27272A] dark:text-[#F4F4F5]">
-            {ankiQueueCount}
-          </span>
-        </button>
+        <MagneticButton strength={3}>
+          <button
+            type="button"
+            onClick={onOpenAnkiModal}
+            data-testid="header-anki-btn"
+            aria-label={`Export ${ankiQueueCount} cards to Anki`}
+            title="Export to Anki (AnkiConnect / CSV)"
+            className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
+          >
+            <Download strokeWidth={1.5} className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
+            <span className="hidden sm:inline">Anki</span>
+            <span className="rounded bg-[#E4E4E7]/80 px-1 py-0.5 font-mono text-[10px] font-semibold leading-none tabular-nums text-[#18181B] dark:bg-[#27272A] dark:text-[#F4F4F5]">
+              {ankiQueueCount}
+            </span>
+          </button>
+        </MagneticButton>
 
         {showTimerToggle && (
           <button

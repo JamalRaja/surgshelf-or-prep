@@ -18,6 +18,7 @@ import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
 import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { OrMobileSwitcher } from '../layout/OrMobileSwitcher';
+import { ScrollProgressRail } from '../motion/MotionPrimitives';
 import { InstrumentSilhouette } from './InstrumentSilhouettes';
 import { LaparoscopyTab } from './LaparoscopyTab';
 import { KnotsAndSterileTab } from './KnotsAndSterileTab';
@@ -185,6 +186,7 @@ export default function OrSurvivalMode() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
+      <ScrollProgressRail />
       <OrMobileSwitcher />
 
       {/* Header + Quiz Mode Toggle */}

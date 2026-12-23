@@ -188,6 +188,18 @@ html.dark ::-webkit-scrollbar-thumb:hover {
 }
 
 @media print {
+  /* Disable all animations and transitions in print */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    animation-duration: 0s !important;
+    transition: none !important;
+    transition-duration: 0s !important;
+    filter: none !important;
+    transform: none !important;
+  }
+
   html,
   html.dark,
   body {

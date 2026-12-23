@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Printer } from 'lucide-react';
 import { PageHeader } from '../components/layout/PageHeader';
 import { ClinicalFooter } from '../components/layout/ClinicalFooter';
+import { HeroSheen, StaggerGroup, StaggerItem } from '../components/motion/MotionPrimitives';
 
 interface PocketCardEntry {
   id: string;
@@ -129,7 +130,8 @@ export default function PocketCardsPage() {
         printable
       />
 
-      <div className="flex items-center gap-2.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#52525B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] print:hidden">
+      <div className="relative flex items-center gap-2.5 overflow-hidden rounded-md border border-[#E4E4E7] bg-[#FFFFFF] px-3.5 py-2.5 text-xs text-[#52525B] dark:border-[#27272A] dark:bg-[#111113] dark:text-[#A1A1AA] print:hidden">
+        <HeroSheen />
         <Printer strokeWidth={1.5} className="h-4 w-4 shrink-0 text-[#0F766E] dark:text-[#14B8A6]" />
         <span>
           Open any module below and press{' '}
@@ -139,13 +141,13 @@ export default function PocketCardsPage() {
         </span>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2">
+      <StaggerGroup className="grid gap-3 sm:grid-cols-2">
         {POCKET_CARDS.map((card) => (
+          <StaggerItem key={card.id}>
           <Link
-            key={card.id}
             to={card.to}
             data-testid={`pocket-card-${card.id}`}
-            className="flex flex-col justify-between rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-4 transition-colors duration-150 hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113] dark:hover:border-[#14B8A6]"
+            className="flex h-full flex-col justify-between rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-4 transition-all duration-150 hover:border-[#0F766E] active:scale-[0.98] dark:border-[#27272A] dark:bg-[#111113] dark:hover:border-[#14B8A6]"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
@@ -169,8 +171,9 @@ export default function PocketCardsPage() {
               <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
             </div>
           </Link>
+          </StaggerItem>
         ))}
-      </div>
+      </StaggerGroup>
 
       <ClinicalFooter />
     </div>

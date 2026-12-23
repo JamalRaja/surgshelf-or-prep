@@ -1,5 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { AnimatePresence, MotionConfig } from 'framer-motion';
 import { Toaster, toast } from 'sonner';
 import { DEFAULT_ANKI_DECK } from './config';
 import { ALL_CASES, ORGAN_SYSTEMS } from './data/cases';
@@ -25,6 +26,7 @@ import { Sidebar } from './components/layout/Sidebar';
 import { TopHeader, type BreadcrumbCrumb } from './components/layout/TopHeader';
 import { AnkiExportModal } from './components/anki/AnkiExportModal';
 import { QuickSearchModal } from './components/search/QuickSearchModal';
+import { PageTransition } from './components/motion/MotionPrimitives';
 
 const ShelfMode = lazy(() => import('./components/shelf/ShelfMode'));
 const OrPrepMode = lazy(() => import('./components/or/OrPrepMode'));
@@ -430,7 +432,8 @@ export default function App() {
   const analyticsElement = <AnalyticsMode cases={ALL_CASES} state={state} />;
 
   return (
-    <div className="min-h-screen bg-[#FAFAFA] text-[#18181B] transition-colors duration-150 dark:bg-[#09090B] dark:text-[#F4F4F5]">
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-[#FAFAFA] text-[#18181B] transition-colors duration-150 dark:bg-[#09090B] dark:text-[#F4F4F5]">
       <Sidebar
         dueCount={dueCount}
         ankiQueueCount={ankiCards.length}
@@ -468,34 +471,38 @@ export default function App() {
         <main className="flex-1 px-4 pt-6 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
           <ErrorBoundary>
             <Suspense fallback={<ModeLoadingFallback />}>
-              <Routes>
-                <Route path="/" element={shelfElement} />
-                <Route path="/case/:caseId" element={shelfElement} />
-                <Route path="/or" element={orElement} />
-                <Route path="/or/:procedureId" element={orElement} />
-                <Route path="/or-survival" element={<OrSurvivalMode />} />
-                <Route path="/periop-meds" element={<PeriopMedsPage />} />
-                <Route path="/anesthesia" element={<AnesthesiaPage />} />
-                <Route path="/sicu" element={<SicuMode />} />
-                <Route path="/vascular" element={<VascularMode />} />
-                <Route path="/antibiotics" element={<AntibioticsPage />} />
-                <Route path="/im" element={<Navigate to="/im/telemetry" replace />} />
-                <Route path="/im/telemetry" element={<TelemetryPage />} />
-                <Route path="/im/arrhythmias" element={<ImArrhythmiasPage />} />
-                <Route path="/im/templates" element={<ImTemplatesPage />} />
-                <Route path="/im/fluids-lytes" element={<ImFluidsLytesPage />} />
-                <Route path="/im/antibiotics" element={<ImAntibioticsPage />} />
-                <Route path="/im/meds" element={<ImMedsPage />} />
-                <Route path="/im/calculators" element={<ImCalculatorsPage />} />
-                <Route path="/telemetry" element={<TelemetryRedirect />} />
-                <Route path="/surgery" element={<Navigate to="/" replace />} />
-                <Route path="/surgery/templates" element={<SurgeryTemplatesPage />} />
-                <Route path="/tools/drains" element={<DrainsGuidePage />} />
-                <Route path="/tools/pocket-cards" element={<PocketCardsPage />} />
-                <Route path="/analytics" element={analyticsElement} />
-                <Route path="/about" element={<AboutPage />} />
-                <Route path="*" element={<NotFoundPage />} />
-              </Routes>
+              <AnimatePresence mode="wait">
+                <PageTransition key={location.pathname}>
+                  <Routes location={location}>
+                    <Route path="/" element={shelfElement} />
+                    <Route path="/case/:caseId" element={shelfElement} />
+                    <Route path="/or" element={orElement} />
+                    <Route path="/or/:procedureId" element={orElement} />
+                    <Route path="/or-survival" element={<OrSurvivalMode />} />
+                    <Route path="/periop-meds" element={<PeriopMedsPage />} />
+                    <Route path="/anesthesia" element={<AnesthesiaPage />} />
+                    <Route path="/sicu" element={<SicuMode />} />
+                    <Route path="/vascular" element={<VascularMode />} />
+                    <Route path="/antibiotics" element={<AntibioticsPage />} />
+                    <Route path="/im" element={<Navigate to="/im/telemetry" replace />} />
+                    <Route path="/im/telemetry" element={<TelemetryPage />} />
+                    <Route path="/im/arrhythmias" element={<ImArrhythmiasPage />} />
+                    <Route path="/im/templates" element={<ImTemplatesPage />} />
+                    <Route path="/im/fluids-lytes" element={<ImFluidsLytesPage />} />
+                    <Route path="/im/antibiotics" element={<ImAntibioticsPage />} />
+                    <Route path="/im/meds" element={<ImMedsPage />} />
+                    <Route path="/im/calculators" element={<ImCalculatorsPage />} />
+                    <Route path="/telemetry" element={<TelemetryRedirect />} />
+                    <Route path="/surgery" element={<Navigate to="/" replace />} />
+                    <Route path="/surgery/templates" element={<SurgeryTemplatesPage />} />
+                    <Route path="/tools/drains" element={<DrainsGuidePage />} />
+                    <Route path="/tools/pocket-cards" element={<PocketCardsPage />} />
+                    <Route path="/analytics" element={analyticsElement} />
+                    <Route path="/about" element={<AboutPage />} />
+                    <Route path="*" element={<NotFoundPage />} />
+                  </Routes>
+                </PageTransition>
+              </AnimatePresence>
             </Suspense>
           </ErrorBoundary>
         </main>
@@ -531,6 +538,7 @@ export default function App() {
           },
         }}
       />
-    </div>
+      </div>
+    </MotionConfig>
   );
 }

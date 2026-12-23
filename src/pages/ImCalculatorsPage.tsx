@@ -6,6 +6,7 @@ import { PageHeader } from '../components/layout/PageHeader';
 import { ClinicalFooter } from '../components/layout/ClinicalFooter';
 import { ImMobileSwitcher } from '../components/layout/ImMobileSwitcher';
 import { AnkiClozeButton } from '../components/anki/AnkiClozeButton';
+import { AnimatedNumber } from '../components/motion/MotionPrimitives';
 
 function parseNum(raw: string): number | null {
   if (!raw.trim()) return null;
@@ -626,7 +627,7 @@ export default function ImCalculatorsPage() {
             <div className="flex items-baseline justify-between font-mono tabular-nums">
               <span>Wells Score</span>
               <strong data-testid="wells-output" className="text-base text-[#0F766E] dark:text-[#14B8A6]">
-                {wellsScore} pts
+                <AnimatedNumber value={wellsScore} decimals={wellsScore % 1 === 0 ? 0 : 1} /> pts
               </strong>
             </div>
             <p className="mt-1 text-[#18181B] dark:text-[#F4F4F5]">
@@ -730,7 +731,7 @@ export default function ImCalculatorsPage() {
             <div className="flex items-baseline justify-between font-mono tabular-nums">
               <span>Total Score</span>
               <strong data-testid="chads-output" className="text-base text-[#0F766E] dark:text-[#14B8A6]">
-                {chadsScore}
+                <AnimatedNumber value={chadsScore} />
               </strong>
             </div>
             <p className="mt-1 leading-relaxed text-[#18181B] dark:text-[#F4F4F5]">

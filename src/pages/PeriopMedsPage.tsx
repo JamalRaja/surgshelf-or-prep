@@ -20,6 +20,7 @@ import { PageHeader } from '../components/layout/PageHeader';
 import { ClinicalFooter } from '../components/layout/ClinicalFooter';
 import { OrMobileSwitcher } from '../components/layout/OrMobileSwitcher';
 import { HoldOrContinueQuiz } from '../components/periop/HoldOrContinueQuiz';
+import { ScrollProgressRail } from '../components/motion/MotionPrimitives';
 import { Kbd } from '../components/ui/kbd';
 import { Tabs, type TabOption } from '../components/ui/tabs';
 
@@ -145,6 +146,7 @@ export default function PeriopMedsPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
+      <ScrollProgressRail />
       <OrMobileSwitcher />
 
       <PageHeader

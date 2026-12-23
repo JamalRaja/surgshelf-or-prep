@@ -15,6 +15,7 @@ import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
 import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { WardsMobileSwitcher } from '../layout/WardsMobileSwitcher';
+import { ScrollProgressRail } from '../motion/MotionPrimitives';
 import { VascularRounding } from './VascularRounding';
 import { VascularCriteriaAndCalcs } from './VascularCriteriaAndCalcs';
 
@@ -124,6 +125,7 @@ export default function VascularMode() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6">
+      <ScrollProgressRail />
       <WardsMobileSwitcher />
 
       {/* Header */}

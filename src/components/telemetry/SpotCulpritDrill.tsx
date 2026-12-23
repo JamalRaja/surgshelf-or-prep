@@ -1,5 +1,7 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { Check, RotateCcw, X } from 'lucide-react';
+import { CLINICAL_EASE } from '../motion/MotionPrimitives';
 import { cn } from '../../lib/cn';
 
 interface CulpritDrillCase {
@@ -94,13 +96,17 @@ function MiniLeadSvg({ lead, status }: { lead: string; status: 'up' | 'down' | '
         className="mt-0.5 h-8 w-full text-[#71717A] dark:text-[#71717A]"
         aria-label={`${lead} waveform ${status}`}
       >
-        <path
+        <motion.path
+          key={pathD}
           d={pathD}
           fill="none"
           stroke={strokeColor}
           strokeWidth={status === 'flat' ? 1.4 : 2}
           strokeLinecap="round"
           strokeLinejoin="round"
+          initial={{ pathLength: 0 }}
+          animate={{ pathLength: 1 }}
+          transition={{ duration: 0.42, ease: CLINICAL_EASE }}
         />
       </svg>
     </div>

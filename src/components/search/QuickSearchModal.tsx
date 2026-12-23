@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Activity,
   BookOpen,
@@ -1128,7 +1129,11 @@ export function QuickSearchModal({
       </div>
 
       {/* Results OR Designed Empty State */}
-      <div className="max-h-[56vh] overflow-y-auto p-1.5">
+      <motion.div
+        layout
+        transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+        className="max-h-[56vh] overflow-y-auto p-1.5"
+      >
         {results.length === 0 ? (
           <div className="flex flex-col items-center justify-center px-6 py-10 text-center">
             <Search
@@ -1159,7 +1164,7 @@ export function QuickSearchModal({
             {results.map(({ item, matchedSynonym }, idx) => {
               const isActive = idx === activeIndex;
               return (
-                <li key={item.id} role="option" aria-selected={isActive}>
+                <li key={item.id} role="option" aria-selected={isActive} className="relative">
                   <button
                     ref={(el) => {
                       itemRefs.current[idx] = el;
@@ -1168,15 +1173,22 @@ export function QuickSearchModal({
                     onMouseEnter={() => setActiveIndex(idx)}
                     onClick={() => handleSelect(item)}
                     className={cn(
-                      'flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150',
+                      'relative flex w-full items-center gap-3 rounded-md px-3 py-2 text-left transition-colors duration-150',
                       isActive
-                        ? 'bg-[#F4F4F5] text-[#18181B] dark:bg-[#18181B] dark:text-[#F4F4F5]'
+                        ? 'text-[#18181B] dark:text-[#F4F4F5]'
                         : 'text-[#52525B] hover:bg-[#FAFAFA] dark:text-[#A1A1AA] dark:hover:bg-[#18181B]/60'
                     )}
                   >
+                    {isActive && (
+                      <motion.span
+                        layoutId="quick-search-active-row"
+                        transition={{ type: 'spring', stiffness: 460, damping: 36 }}
+                        className="absolute inset-0 -z-0 rounded-md bg-[#F4F4F5] dark:bg-[#18181B]"
+                      />
+                    )}
                     <span
                       className={cn(
-                        'flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#09090B]',
+                        'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#E4E4E7] bg-[#FFFFFF] dark:border-[#27272A] dark:bg-[#09090B]',
                         isActive
                           ? 'border-[#0F766E] text-[#0F766E] dark:border-[#14B8A6] dark:text-[#14B8A6]'
                           : 'text-[#52525B] dark:text-[#A1A1AA]'
@@ -1227,7 +1239,7 @@ export function QuickSearchModal({
             })}
           </ul>
         )}
-      </div>
+      </motion.div>
 
       {/* Footer legend */}
       <div className="flex items-center justify-between border-t border-[#E4E4E7] bg-[#FAFAFA] px-4 py-2 text-[11px] text-[#52525B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#A1A1AA]">

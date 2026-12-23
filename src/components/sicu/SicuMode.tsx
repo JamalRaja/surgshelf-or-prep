@@ -20,6 +20,7 @@ import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
 import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { WardsMobileSwitcher } from '../layout/WardsMobileSwitcher';
+import { ScrollProgressRail } from '../motion/MotionPrimitives';
 import { SicuCalculators } from './SicuCalculators';
 
 type SicuTab = 'abbrevs' | 'meds' | 'protocols' | 'calculators';
@@ -146,6 +147,7 @@ export default function SicuMode() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
+      <ScrollProgressRail />
       <WardsMobileSwitcher />
 
       {/* Page Header */}

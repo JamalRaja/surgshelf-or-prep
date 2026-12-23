@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { Check, Download } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { DEFAULT_ANKI_DECK } from '../../config';
 import {
@@ -8,6 +9,7 @@ import {
   pushCardsToAnkiConnect,
   type AnkiCard,
 } from '../../utils/anki';
+import { AnimatedCheckmark } from '../motion/MotionPrimitives';
 import { cn } from '../../lib/cn';
 
 interface AnkiClozeButtonProps {
@@ -68,10 +70,13 @@ export function AnkiClozeButton({
   };
 
   return (
-    <button
+    <motion.button
       type="button"
       data-testid={`anki-cloze-${id}`}
       disabled={status === 'sending'}
+      whileTap={{ scale: 0.96 }}
+      animate={status === 'sent' ? { scale: [1, 1.06, 1] } : { scale: 1 }}
+      transition={{ duration: 0.22 }}
       onClick={(e) => {
         e.stopPropagation();
         void handleExport();
@@ -87,7 +92,7 @@ export function AnkiClozeButton({
     >
       {status === 'sent' ? (
         <>
-          <Check strokeWidth={1.75} className="h-3 w-3" />
+          <AnimatedCheckmark className="h-3 w-3" />
           <span>Sent</span>
         </>
       ) : (
@@ -96,6 +101,6 @@ export function AnkiClozeButton({
           <span>{status === 'sending' ? '...' : label}</span>
         </>
       )}
-    </button>
+    </motion.button>
   );
 }

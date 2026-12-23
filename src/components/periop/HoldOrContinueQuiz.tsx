@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Check, RotateCcw, X } from 'lucide-react';
+import { AnimatedNumber } from '../motion/MotionPrimitives';
 import { cn } from '../../lib/cn';
 
 interface PeriopQuizItem {
@@ -107,7 +108,7 @@ export function HoldOrContinueQuiz() {
             data-testid="periop-quiz-score"
             className="rounded border border-[#E4E4E7] bg-[#FAFAFA] px-2 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-[#18181B] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5]"
           >
-            {score.correct}/{QUIZ_ITEMS.length}
+            <AnimatedNumber value={score.correct} />/{QUIZ_ITEMS.length}
           </span>
           <button
             type="button"
