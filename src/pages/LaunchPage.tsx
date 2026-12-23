@@ -10,15 +10,11 @@ import {
 import {
   ArrowDown,
   ArrowRight,
-  CalendarClock,
   Moon,
-  Printer,
   Scissors,
   Search,
   Stethoscope,
   Sun,
-  Syringe,
-  Zap,
 } from 'lucide-react';
 import type { ThemeMode } from '../types/clinical';
 import {
@@ -229,7 +225,6 @@ function ImAmbientArtwork({ reduced }: { reduced: boolean }) {
 interface RotationHeroCardProps {
   id: RotationId;
   title: string;
-  subtitle: string;
   isActive: boolean;
   interactive: boolean;
   reduced: boolean;
@@ -242,7 +237,6 @@ interface RotationHeroCardProps {
 function RotationHeroCard({
   id,
   title,
-  subtitle,
   isActive,
   interactive,
   reduced,
@@ -386,15 +380,12 @@ function RotationHeroCard({
             </span>
           </div>
 
-          <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+          <h3 className="mt-5 text-2xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
             {title}
           </h3>
-          <p className="mt-1.5 max-w-md text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
-            {subtitle}
-          </p>
         </div>
 
-        <div className="relative z-10 mt-7 grid grid-cols-3 gap-2 border-t border-black/[0.06] pt-4 dark:border-white/[0.06]">
+        <div className="relative z-10 mt-8 grid grid-cols-3 gap-2 border-t border-black/[0.06] pt-4 dark:border-white/[0.06]">
           {metrics.map((m) => (
             <div key={m.label}>
               <div className="font-mono text-lg font-semibold tabular-nums text-[#18181B] dark:text-[#F4F4F5]">
@@ -434,37 +425,6 @@ export default function LaunchPage({
 
   const openAppTarget = activeRotation === 'im' ? '/im/telemetry' : '/shelf';
 
-  const sharedTools = [
-    {
-      id: 'tool-telemetry',
-      label: 'ECG & Telemetry',
-      meta: '12 strips · Synced AP',
-      icon: Zap,
-      onClick: () => handleEnterRotation('im', '/im/telemetry'),
-    },
-    {
-      id: 'tool-periop',
-      label: 'Periop Meds',
-      meta: 'PAUSE · Hold/Continue quiz',
-      icon: CalendarClock,
-      onClick: () => navigate('/periop-meds'),
-    },
-    {
-      id: 'tool-anesthesia',
-      label: 'Anesthesia',
-      meta: 'NPO 2–4–6–8 · LA max dose',
-      icon: Syringe,
-      onClick: () => navigate('/anesthesia'),
-    },
-    {
-      id: 'tool-pocket',
-      label: 'Pocket Cards',
-      meta: '15 US-Letter print sheets',
-      icon: Printer,
-      onClick: () => navigate('/tools/pocket-cards'),
-    },
-  ];
-
   return (
     <div
       data-testid="launch-page"
@@ -492,9 +452,6 @@ export default function LaunchPage({
               </a>
               <a href="#rotations" className="transition-colors duration-150 hover:text-[#18181B] dark:hover:text-[#F4F4F5]">
                 Rotations
-              </a>
-              <a href="#tools" className="transition-colors duration-150 hover:text-[#18181B] dark:hover:text-[#F4F4F5]">
-                Tools
               </a>
             </nav>
           </div>
@@ -583,8 +540,8 @@ export default function LaunchPage({
             Offline-first Surgery and Internal Medicine decision trees, calibrated telemetry, and zero-PHI ward references.
           </p>
 
-          {/* Clean Primary CTA + Subtle Borderless Ghost Link */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-5">
+          {/* Clean Solo Primary CTA */}
+          <div className="mt-7 flex items-center justify-center">
             <MagneticButton strength={4}>
               <a
                 href="#rotations"
@@ -595,14 +552,6 @@ export default function LaunchPage({
                 <ArrowDown strokeWidth={1.5} className="h-3.5 w-3.5" />
               </a>
             </MagneticButton>
-
-            <a
-              href="#tools"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:text-[#18181B] dark:text-[#A1A1AA] dark:hover:text-[#F4F4F5]"
-            >
-              <span>Shared Tools</span>
-              <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
-            </a>
           </div>
 
           {/* De-Boxed Scroll-Linked 3D App Preview */}
@@ -622,16 +571,13 @@ export default function LaunchPage({
 
         {/* 4. Rotation Hub */}
         <section id="rotations" className="scroll-mt-20 py-16 sm:py-20">
-          <div className="max-w-xl">
+          <div className="mx-auto max-w-xl text-center">
             <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-teal-400">
               ROTATION HUBS · SCOPED SIDEBAR
             </div>
             <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#18181B] sm:text-3xl dark:text-[#F4F4F5]">
               Pick your clerkship to enter.
             </h2>
-            <p className="mt-1.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-              Selecting a hub scopes your workspace sidebar to the exact references you need on service.
-            </p>
           </div>
 
           <StaggerGroup className="mt-8 grid gap-4 md:grid-cols-2">
@@ -639,7 +585,6 @@ export default function LaunchPage({
               <RotationHeroCard
                 id="surgery"
                 title="Surgery"
-                subtitle="NBME Shelf decision trees, Pre-Scrub OR anatomy & video chapters, OR Survival tray spotters, SICU trauma, vascular, and floor SOAP templates."
                 isActive={activeRotation === 'surgery'}
                 interactive={interactive}
                 reduced={prefersReduced}
@@ -658,7 +603,6 @@ export default function LaunchPage({
               <RotationHeroCard
                 id="im"
                 title="Internal Medicine"
-                subtitle="Calibrated 25 mm/s ECG simulator, bedside arrhythmia flowcharts, one-tap A&P floor templates, electrolyte repletion, and acid-base calculators."
                 isActive={activeRotation === 'im'}
                 interactive={interactive}
                 reduced={prefersReduced}
@@ -673,51 +617,6 @@ export default function LaunchPage({
               />
             </StaggerItem>
           </StaggerGroup>
-        </section>
-
-        <SectionHairline />
-
-        {/* 5. Shared Tools Strip (Muted monochrome icons at rest -> teal on hover) */}
-        <section id="tools" className="scroll-mt-20 py-14">
-          <div className="mb-4 flex items-center justify-between">
-            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-              Shared Tools · Cross-Rotation Access
-            </span>
-            <Link
-              to="/tools/drains"
-              className="font-mono text-[10px] font-medium text-[#52525B] transition-colors duration-150 hover:text-[#0F766E] dark:text-[#A1A1AA] dark:hover:text-teal-400"
-            >
-              Lines, Tubes &amp; Drains →
-            </Link>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            {sharedTools.map((tool) => {
-              const Icon = tool.icon;
-              return (
-                <MagneticButton key={tool.id} strength={3} className="w-full">
-                  <button
-                    type="button"
-                    data-testid={tool.id}
-                    onClick={tool.onClick}
-                    className="group flex w-full items-center gap-3 rounded-md border border-black/[0.08] bg-[#FFFFFF]/90 px-3.5 py-3 text-left backdrop-blur-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-black/20 dark:border-white/[0.08] dark:bg-[#111113]/90 dark:hover:border-white/20"
-                  >
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-black/[0.06] bg-[#FAFAFA] text-zinc-500 transition-colors duration-150 group-hover:text-[#0F766E] dark:border-white/[0.06] dark:bg-[#09090B] dark:text-zinc-400 dark:group-hover:text-teal-400">
-                      <Icon strokeWidth={1.5} className="h-4 w-4" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="truncate text-xs font-semibold text-[#18181B] dark:text-[#F4F4F5]">
-                        {tool.label}
-                      </div>
-                      <div className="truncate font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
-                        {tool.meta}
-                      </div>
-                    </div>
-                  </button>
-                </MagneticButton>
-              );
-            })}
-          </div>
         </section>
 
         <SectionHairline />
