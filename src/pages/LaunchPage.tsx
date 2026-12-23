@@ -8,12 +8,9 @@ import {
   useSpring,
 } from 'framer-motion';
 import {
+  ArrowDown,
   ArrowRight,
   CalendarClock,
-  Cloud,
-  CloudOff,
-  Download,
-  Info,
   Moon,
   Printer,
   Scissors,
@@ -38,6 +35,8 @@ import {
   StaggerItem,
   useFinePointer,
 } from '../components/motion/MotionPrimitives';
+import { ShowcasePreview } from '../components/landing/ShowcasePreview';
+import { BentoShowcaseGrid } from '../components/landing/BentoShowcaseGrid';
 import { Kbd } from '../components/ui/kbd';
 import { ClinicalFooter } from '../components/layout/ClinicalFooter';
 import { cn } from '../lib/cn';
@@ -57,9 +56,8 @@ interface LaunchPageProps {
 }
 
 /**
- * Interactive dot-grid backdrop:
- * Subtle zinc dots with a cursor-tracking radial teal highlight mask on fine-pointer desktop.
- * Static on touch devices / reduced-motion and hidden in @media print.
+ * Interactive dot-grid backdrop + 2% SVG film grain + razor-thin top ambient teal radial wash.
+ * Static on touch / reduced-motion; hidden in @media print.
  */
 function DotGridBackdrop({ interactive }: { interactive: boolean }) {
   const mouseX = useMotionValue(-400);
@@ -84,6 +82,15 @@ function DotGridBackdrop({ interactive }: { interactive: boolean }) {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden print:hidden"
     >
+      {/* Single razor-thin top ambient teal radial wash */}
+      <div
+        className="absolute inset-x-0 top-0 h-[420px]"
+        style={{
+          background:
+            'radial-gradient(60% 100% at 50% 0%, rgba(20,184,166,0.09) 0%, transparent 78%)',
+        }}
+      />
+
       {/* Base subtle zinc dot grid */}
       <div
         className="absolute inset-0 opacity-[0.42] dark:opacity-[0.26]"
@@ -108,7 +115,7 @@ function DotGridBackdrop({ interactive }: { interactive: boolean }) {
         />
       )}
 
-      {/* Faint 2% opacity SVG film-grain overlay for tactile depth */}
+      {/* Faint 2% opacity SVG film-grain overlay */}
       <svg
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.022]"
@@ -127,9 +134,6 @@ function DotGridBackdrop({ interactive }: { interactive: boolean }) {
   );
 }
 
-/**
- * Ambient low-opacity architectural crosshair ticks for Surgery card.
- */
 function SurgeryAmbientArtwork() {
   return (
     <svg
@@ -137,31 +141,21 @@ function SurgeryAmbientArtwork() {
       viewBox="0 0 320 180"
       className="pointer-events-none absolute right-2 bottom-2 h-36 w-56 text-[#18181B] opacity-[0.065] dark:text-[#F4F4F5] dark:opacity-[0.08] print:hidden"
     >
-      {/* Architectural crosshair grid */}
       <line x1="40" y1="90" x2="290" y2="90" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 5" />
       <line x1="180" y1="18" x2="180" y2="162" stroke="currentColor" strokeWidth="0.75" strokeDasharray="3 5" />
       <circle cx="180" cy="90" r="34" fill="none" stroke="currentColor" strokeWidth="0.9" />
       <circle cx="180" cy="90" r="64" fill="none" stroke="currentColor" strokeWidth="0.6" strokeDasharray="2 4" />
-      {/* Corner calibration ticks */}
       <path d="M172 90 H188 M180 82 V98" stroke="#14B8A6" strokeWidth="1.2" />
-      <path d="M58 28 H68 M58 28 V38" fill="none" stroke="currentColor" strokeWidth="0.9" />
-      <path d="M292 152 H282 M292 152 V142" fill="none" stroke="currentColor" strokeWidth="0.9" />
       <text x="64" y="42" fontSize="8" fontFamily="monospace" fill="currentColor">
         X:240 · Y:160
       </text>
       <text x="192" y="84" fontSize="8" fontFamily="monospace" fill="currentColor">
         CALOT · CVS
       </text>
-      <text x="228" y="146" fontSize="8" fontFamily="monospace" fill="currentColor">
-        POD 01–03
-      </text>
     </svg>
   );
 }
 
-/**
- * Ambient low-opacity continuously drawing SVG ECG waveform trace for Internal Medicine card.
- */
 function ImAmbientArtwork({ reduced }: { reduced: boolean }) {
   const ecgPath =
     'M 0 64 L 34 64 Q 42 54 50 64 L 62 64 L 68 74 L 78 16 L 87 82 L 95 64 L 112 64 Q 124 44 138 64 L 188 64 Q 196 54 204 64 L 216 64 L 222 74 L 232 16 L 241 82 L 249 64 L 266 64 Q 278 44 292 64 L 330 64';
@@ -200,7 +194,6 @@ interface RotationHeroCardProps {
   id: RotationId;
   title: string;
   subtitle: string;
-  to: string;
   isActive: boolean;
   interactive: boolean;
   reduced: boolean;
@@ -240,7 +233,6 @@ function RotationHeroCard({
     const y = e.clientY - rect.top;
     spotX.set(x);
     spotY.set(y);
-    // Subtle 3D tilt capped at +/- 2.4 degrees
     const normX = (x / rect.width) * 2 - 1;
     const normY = (y / rect.height) * 2 - 1;
     rawRotY.set(normX * 2.4);
@@ -289,7 +281,6 @@ function RotationHeroCard({
             : 'bg-[#E4E4E7] dark:bg-[#27272A]'
         )}
       >
-        {/* Border Beam (active rotation card only, hidden in print & reduced motion) */}
         {isActive && !reduced && (
           <div
             aria-hidden="true"
@@ -305,7 +296,6 @@ function RotationHeroCard({
           </div>
         )}
 
-        {/* Pointer-tracking spotlight clipped strictly to the 1px border */}
         {interactive && (
           <motion.div
             aria-hidden="true"
@@ -314,12 +304,8 @@ function RotationHeroCard({
           />
         )}
 
-        {/* Inner Card Surface */}
         <div className="relative z-10 flex h-full flex-col justify-between overflow-hidden rounded-[7px] bg-[#FFFFFF] p-5 sm:p-6 dark:bg-[#111113]">
-          {/* Subtle one-time sheen on active rotation card */}
           {isActive && <HeroSheen />}
-
-          {/* Pointer-tracking inner surface tint */}
           {interactive && (
             <motion.div
               aria-hidden="true"
@@ -327,8 +313,6 @@ function RotationHeroCard({
               className="pointer-events-none absolute inset-0 transition-opacity duration-200 print:hidden"
             />
           )}
-
-          {/* Domain-specific low-opacity ambient artwork */}
           {artwork}
 
           <div className="relative z-10">
@@ -365,14 +349,13 @@ function RotationHeroCard({
               </span>
             </div>
 
-            <h2 className="mt-4 text-xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+            <h3 className="mt-4 text-xl font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
               {title}
-            </h2>
+            </h3>
             <p className="mt-1 max-w-md text-xs leading-relaxed text-[#52525B] dark:text-[#A1A1AA]">
               {subtitle}
             </p>
 
-            {/* Module highlights */}
             <div className="mt-4 flex flex-wrap gap-1.5">
               {highlights.map((item) => (
                 <span
@@ -385,7 +368,6 @@ function RotationHeroCard({
             </div>
           </div>
 
-          {/* Rolling Number Ticker Metrics */}
           <div className="relative z-10 mt-6 grid grid-cols-3 gap-2 border-t border-[#E4E4E7] pt-4 dark:border-[#27272A]">
             {metrics.map((m) => (
               <div key={m.label}>
@@ -409,13 +391,9 @@ export default function LaunchPage({
   onSelectRotation,
   caseCount,
   procedureCount,
-  ankiQueueCount,
   theme,
   onToggleTheme,
   onOpenQuickSearch,
-  onOpenAnkiModal,
-  isOffline,
-  isOfflineReady,
 }: LaunchPageProps) {
   const navigate = useNavigate();
   const isFine = useFinePointer();
@@ -429,193 +407,227 @@ export default function LaunchPage({
     navigate(destination);
   };
 
+  const openAppTarget = activeRotation === 'im' ? '/im/telemetry' : '/shelf';
+
   const sharedTools = [
     {
       id: 'tool-telemetry',
       label: 'ECG & Telemetry',
-      meta: '12 strips · AP',
+      meta: '12 strips · Synced AP',
       icon: Zap,
       onClick: () => handleEnterRotation('im', '/im/telemetry'),
     },
     {
       id: 'tool-periop',
       label: 'Periop Meds',
-      meta: 'PAUSE · 5-drug quiz',
+      meta: 'PAUSE · Hold/Continue quiz',
       icon: CalendarClock,
       onClick: () => navigate('/periop-meds'),
     },
     {
       id: 'tool-anesthesia',
       label: 'Anesthesia',
-      meta: 'NPO · LA max dose',
+      meta: 'NPO 2–4–6–8 · LA max dose',
       icon: Syringe,
       onClick: () => navigate('/anesthesia'),
     },
     {
       id: 'tool-pocket',
       label: 'Pocket Cards',
-      meta: '15 print sheets',
+      meta: '15 US-Letter print sheets',
       icon: Printer,
       onClick: () => navigate('/tools/pocket-cards'),
-    },
-    {
-      id: 'tool-search',
-      label: '⌘K Search',
-      meta: 'Instant lookup',
-      icon: Search,
-      onClick: onOpenQuickSearch,
     },
   ];
 
   return (
     <div
       data-testid="launch-page"
-      className="relative min-h-screen overflow-x-hidden bg-[#FAFAFA] text-[#18181B] dark:bg-[#09090B] dark:text-[#F4F4F5]"
+      className="relative min-h-screen bg-[#FAFAFA] text-[#18181B] dark:bg-[#09090B] dark:text-[#F4F4F5]"
     >
       <DotGridBackdrop interactive={interactive} />
 
-      <div className="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-between px-4 pt-5 pb-24 sm:px-6 lg:px-8 lg:pb-10">
-        {/* Top Utility Strip */}
-        <header className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5">
-            <span className="text-[15px] font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
+      {/* 1. Floating Translucent Frosted-Glass Sticky Navbar */}
+      <header
+        data-testid="landing-sticky-nav"
+        className="sticky top-0 z-30 border-b border-[#E4E4E7]/85 bg-[#FAFAFA]/80 backdrop-blur-md dark:border-[#27272A]/85 dark:bg-[#09090B]/80 print:hidden"
+      >
+        <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center gap-6">
+            <Link
+              to="/"
+              className="text-[15px] font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]"
+            >
               Blade &amp; Boards
-            </span>
-            <span className="hidden items-center gap-1 rounded border border-[#E4E4E7] bg-[#FFFFFF]/80 px-2 py-0.5 font-mono text-[10px] font-medium text-[#52525B] backdrop-blur-xs sm:inline-flex dark:border-[#27272A] dark:bg-[#111113]/80 dark:text-[#A1A1AA]">
-              {isOffline ? (
-                <>
-                  <CloudOff strokeWidth={1.5} className="h-3 w-3 text-[#D97706] dark:text-[#F59E0B]" />
-                  <span>Offline</span>
-                </>
-              ) : (
-                <>
-                  <Cloud strokeWidth={1.5} className="h-3 w-3 text-[#059669] dark:text-[#10B981]" />
-                  <span>{isOfflineReady ? 'Offline Ready' : 'PWA Ready'}</span>
-                </>
-              )}
-            </span>
+            </Link>
+
+            <nav aria-label="Landing Sections" className="hidden items-center gap-5 text-xs font-medium text-[#52525B] md:flex dark:text-[#A1A1AA]">
+              <a href="#features" className="transition-colors duration-150 hover:text-[#18181B] dark:hover:text-[#F4F4F5]">
+                Features
+              </a>
+              <a href="#rotations" className="transition-colors duration-150 hover:text-[#18181B] dark:hover:text-[#F4F4F5]">
+                Rotations
+              </a>
+              <a href="#tools" className="transition-colors duration-150 hover:text-[#18181B] dark:hover:text-[#F4F4F5]">
+                Tools
+              </a>
+            </nav>
           </div>
 
-          <div className="flex items-center gap-1.5">
-            <MagneticButton strength={3}>
-              <button
-                type="button"
-                onClick={onOpenAnkiModal}
-                data-testid="header-anki-btn"
-                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 px-2.5 text-xs font-medium text-[#52525B] backdrop-blur-xs transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
-              >
-                <Download strokeWidth={1.5} className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
-                <span className="hidden sm:inline">Anki</span>
-                <span className="rounded bg-[#E4E4E7]/80 px-1 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-[#18181B] dark:bg-[#27272A] dark:text-[#F4F4F5]">
-                  {ankiQueueCount}
-                </span>
-              </button>
-            </MagneticButton>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={onOpenQuickSearch}
+              aria-label="Open Quick Search (Cmd+K)"
+              className="inline-flex h-8 items-center gap-2 rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 px-2.5 text-xs font-medium text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
+            >
+              <Search strokeWidth={1.5} className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Search</span>
+              <Kbd className="hidden sm:inline-flex">⌘K</Kbd>
+            </button>
 
             <button
               type="button"
               onClick={onToggleTheme}
               aria-label={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 text-[#52525B] backdrop-blur-xs transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 text-[#52525B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
             >
               {theme === 'dark' ? (
-                <Sun strokeWidth={1.5} className="h-4 w-4" />
+                <Sun strokeWidth={1.5} className="h-3.5 w-3.5" />
               ) : (
-                <Moon strokeWidth={1.5} className="h-4 w-4" />
+                <Moon strokeWidth={1.5} className="h-3.5 w-3.5" />
               )}
             </button>
 
-            <Link
-              to="/about"
-              aria-label="About Blade & Boards"
-              className="inline-flex h-8 items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 px-2.5 text-xs font-medium text-[#52525B] backdrop-blur-xs transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
-            >
-              <Info strokeWidth={1.5} className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">About</span>
-            </Link>
-          </div>
-        </header>
-
-        {/* Centered Hero + Bento Stage */}
-        <main className="my-auto py-8 sm:py-12">
-          <div className="mx-auto max-w-2xl text-center">
-            {/* Floating "Continue where you left off" Glass Pill */}
-            {lastVisited && (
-              <motion.div
-                initial={{ opacity: 0, y: -6 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.28, ease: CLINICAL_EASE }}
-                className="mb-4 flex justify-center"
+            <MagneticButton strength={3}>
+              <Link
+                to={openAppTarget}
+                data-testid="nav-open-app-cta"
+                className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[#0F766E] bg-[#0F766E] px-3 text-xs font-medium text-white transition-colors duration-150 hover:bg-[#0D665F] dark:border-[#14B8A6] dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
               >
-                <Link
-                  to={lastVisited.path}
-                  data-testid="continue-last-route-pill"
-                  onClick={() => onSelectRotation(lastVisited.rotation)}
-                  className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7]/90 bg-[#FFFFFF]/80 px-3.5 py-1 text-xs text-[#52525B] backdrop-blur-md transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A]/90 dark:bg-[#111113]/80 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
-                >
-                  <span className="relative flex h-2 w-2">
-                    {!prefersReduced && (
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#14B8A6] opacity-75" />
-                    )}
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0F766E] dark:bg-[#14B8A6]" />
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-                    Continue
-                  </span>
-                  <span className="font-medium text-[#18181B] dark:text-[#F4F4F5]">
-                    {lastVisited.label}
-                  </span>
-                  <ArrowRight strokeWidth={1.5} className="h-3 w-3 text-[#0F766E] dark:text-[#14B8A6]" />
-                </Link>
-              </motion.div>
-            )}
+                <span>Open App</span>
+                <ArrowRight strokeWidth={1.5} className="h-3.5 w-3.5" />
+              </Link>
+            </MagneticButton>
+          </div>
+        </div>
+      </header>
 
-            <div className="font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#0F766E] dark:text-[#14B8A6]">
-              OFFLINE CLINICAL &amp; SHELF WORKSPACE
-            </div>
-            <h1 className="mt-2 text-3xl font-semibold tracking-tight [text-wrap:balance] text-[#18181B] sm:text-4xl dark:text-[#F4F4F5]">
-              Select your active rotation
-            </h1>
-            <p className="mt-2 text-sm text-[#52525B] dark:text-[#A1A1AA]">
-              Scoped clinical decision trees, bedside calculators, operative references, and zero-PHI ward templates — built for hospital dead zones.
-            </p>
+      <div className="relative z-10 mx-auto max-w-5xl px-4 pb-24 sm:px-6 lg:px-8 lg:pb-12">
+        {/* 2. Editorial Hero + Scroll-Linked App Showcase */}
+        <section className="pt-12 pb-8 text-center sm:pt-20 sm:pb-12">
+          {/* Returning-User Fast Path Pill */}
+          {lastVisited && (
+            <motion.div
+              initial={{ opacity: 0, y: -6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.25, ease: CLINICAL_EASE }}
+              className="mb-5 flex justify-center"
+            >
+              <Link
+                to={lastVisited.path}
+                data-testid="continue-last-route-pill"
+                onClick={() => onSelectRotation(lastVisited.rotation)}
+                className="inline-flex items-center gap-2 rounded-full border border-[#E4E4E7]/90 bg-[#FFFFFF]/85 px-3.5 py-1 text-xs text-[#52525B] backdrop-blur-md transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A]/90 dark:bg-[#111113]/85 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
+              >
+                <span className="relative flex h-2 w-2">
+                  {!prefersReduced && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#14B8A6] opacity-75" />
+                  )}
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0F766E] dark:bg-[#14B8A6]" />
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+                  Resume:
+                </span>
+                <span className="font-medium text-[#18181B] dark:text-[#F4F4F5]">
+                  {lastVisited.label}
+                </span>
+                <ArrowRight strokeWidth={1.5} className="h-3 w-3 text-[#0F766E] dark:text-[#14B8A6]" />
+              </Link>
+            </motion.div>
+          )}
 
-            {/* Centered Tactile ⌘K Command Bar Trigger */}
-            <div className="mt-6 flex justify-center">
-              <MagneticButton strength={4} className="w-full max-w-md">
-                <button
-                  type="button"
-                  data-testid="launch-cmdk-trigger"
-                  onClick={onOpenQuickSearch}
-                  className="flex h-11 w-full items-center justify-between rounded-lg border border-[#E4E4E7] bg-[#FFFFFF]/90 px-3.5 text-left text-xs text-[#52525B] backdrop-blur-md transition-colors duration-150 hover:border-[#0F766E] hover:text-[#18181B] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#A1A1AA] dark:hover:border-[#14B8A6] dark:hover:text-[#F4F4F5]"
-                >
-                  <span className="flex items-center gap-2.5 truncate">
-                    <Search strokeWidth={1.5} className="h-4 w-4 shrink-0 text-[#0F766E] dark:text-[#14B8A6]" />
-                    <span className="truncate">
-                      Jump to any drug, rhythm, calculator, or procedure...
-                    </span>
-                  </span>
-                  <span className="ml-2 flex shrink-0 items-center gap-1">
-                    <Kbd className="shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] dark:shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]">
-                      ⌘
-                    </Kbd>
-                    <Kbd className="shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] dark:shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]">
-                      K
-                    </Kbd>
-                  </span>
-                </button>
-              </MagneticButton>
-            </div>
+          {/* Tiny Eyebrow Badge with Subtle Text Shimmer */}
+          <div className="inline-flex items-center rounded-full border border-[#E4E4E7] bg-[#FFFFFF]/85 px-3 py-1 backdrop-blur-xs dark:border-[#27272A] dark:bg-[#111113]/85">
+            <span className="active-rotation-shimmer font-mono text-[10px] font-semibold uppercase tracking-[0.12em]">
+              Clinical Rotations &amp; Shelf Prep · Built for Rounds
+            </span>
           </div>
 
-          {/* Two Hero Bento Cards: Surgery & Internal Medicine */}
-          <StaggerGroup className="mt-8 grid gap-4 md:grid-cols-2">
+          {/* Oversized Tight-Tracked Inter Headline */}
+          <h1 className="mx-auto mt-5 max-w-3xl text-4xl font-semibold tracking-[-0.03em] leading-[1.06] [text-wrap:balance] text-[#18181B] sm:text-5xl lg:text-[56px] dark:text-[#F4F4F5]">
+            Clinical precision, from pre-rounds to the shelf.
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#52525B] sm:text-base dark:text-[#A1A1AA]">
+            An offline-first clinical workspace uniting Surgery and Internal Medicine decision trees, calibrated telemetry, bedside calculators, and zero-PHI floor templates.
+          </p>
+
+          {/* Dual MagneticButton CTAs */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <MagneticButton strength={4}>
+              <a
+                href="#rotations"
+                data-testid="hero-choose-rotation-cta"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-[#0F766E] bg-[#0F766E] px-4 text-xs font-semibold text-white transition-colors duration-150 hover:bg-[#0D665F] dark:border-[#14B8A6] dark:bg-[#14B8A6] dark:text-[#09090B] dark:hover:bg-[#0D9488]"
+              >
+                <span>Choose Rotation</span>
+                <ArrowDown strokeWidth={1.5} className="h-3.5 w-3.5" />
+              </a>
+            </MagneticButton>
+
+            <MagneticButton strength={4}>
+              <button
+                type="button"
+                data-testid="launch-cmdk-trigger"
+                onClick={onOpenQuickSearch}
+                className="inline-flex h-10 items-center gap-2.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 px-4 text-xs font-medium text-[#18181B] backdrop-blur-sm transition-colors duration-150 hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113]/90 dark:text-[#F4F4F5] dark:hover:border-[#14B8A6]"
+              >
+                <Search strokeWidth={1.5} className="h-3.5 w-3.5 text-[#0F766E] dark:text-[#14B8A6]" />
+                <span>Try ⌘K Search</span>
+                <span className="flex items-center gap-0.5">
+                  <Kbd className="shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] dark:shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]">
+                    ⌘
+                  </Kbd>
+                  <Kbd className="shadow-[inset_0_-1px_0_rgba(0,0,0,0.08)] dark:shadow-[inset_0_-1px_0_rgba(255,255,255,0.08)]">
+                    K
+                  </Kbd>
+                </span>
+              </button>
+            </MagneticButton>
+          </div>
+
+          {/* Scroll-Linked 3D App Preview Mockup */}
+          <ShowcasePreview />
+        </section>
+
+        {/* 3. Interactive Bento Feature Grid (Scroll-Triggered) */}
+        <BentoShowcaseGrid
+          caseCount={caseCount}
+          procedureCount={procedureCount}
+          onOpenQuickSearch={onOpenQuickSearch}
+        />
+
+        {/* 4. Rotation Picker Band */}
+        <section id="rotations" className="scroll-mt-20 border-t border-[#E4E4E7] py-14 dark:border-[#27272A]">
+          <div className="max-w-xl">
+            <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#0F766E] dark:text-[#14B8A6]">
+              ROTATION HUBS · SCOPED SIDEBAR
+            </div>
+            <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#18181B] sm:text-3xl dark:text-[#F4F4F5]">
+              Pick your clerkship to enter.
+            </h2>
+            <p className="mt-1.5 text-sm text-[#52525B] dark:text-[#A1A1AA]">
+              Selecting a hub scopes your workspace sidebar to the exact references you need on service.
+            </p>
+          </div>
+
+          <StaggerGroup className="mt-7 grid gap-4 md:grid-cols-2">
             <StaggerItem className="h-full">
               <RotationHeroCard
                 id="surgery"
                 title="Surgery"
                 subtitle="NBME Surgery Shelf decision trees, Pre-Scrub OR anatomy & video chapters, OR Survival tray manual, SICU trauma, vascular, and floor SOAP templates."
-                to="/shelf"
                 isActive={activeRotation === 'surgery'}
                 interactive={interactive}
                 reduced={prefersReduced}
@@ -636,7 +648,6 @@ export default function LaunchPage({
                 id="im"
                 title="Internal Medicine"
                 subtitle="Calibrated 25 mm/s ECG simulator, bedside arrhythmia flowcharts, one-tap A&P floor templates, electrolyte repletion, empiric antibiotics, and acid-base calculators."
-                to="/im/telemetry"
                 isActive={activeRotation === 'im'}
                 interactive={interactive}
                 reduced={prefersReduced}
@@ -652,58 +663,82 @@ export default function LaunchPage({
               />
             </StaggerItem>
           </StaggerGroup>
+        </section>
 
-          {/* Shared Tools Horizontal Bento Row */}
-          <section className="mt-6">
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-                Shared Tools · Cross-Rotation Access
-              </span>
-              <Link
-                to="/tools/drains"
-                className="font-mono text-[10px] font-medium text-[#0F766E] hover:underline dark:text-[#14B8A6]"
-              >
-                Lines &amp; Drains →
+        {/* Compact Shared Tools Strip */}
+        <section id="tools" className="scroll-mt-20 border-t border-[#E4E4E7] py-12 dark:border-[#27272A]">
+          <div className="mb-4 flex items-center justify-between">
+            <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+              Shared Tools · Cross-Rotation Access
+            </span>
+            <Link
+              to="/tools/drains"
+              className="font-mono text-[10px] font-medium text-[#0F766E] hover:underline dark:text-[#14B8A6]"
+            >
+              Lines, Tubes &amp; Drains →
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {sharedTools.map((tool) => {
+              const Icon = tool.icon;
+              return (
+                <MagneticButton key={tool.id} strength={3} className="w-full">
+                  <button
+                    type="button"
+                    data-testid={tool.id}
+                    onClick={tool.onClick}
+                    className="group flex w-full items-center gap-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 px-3.5 py-3 text-left backdrop-blur-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113]/90 dark:hover:border-[#14B8A6]"
+                  >
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded border border-[#E4E4E7] bg-[#FAFAFA] text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#14B8A6]">
+                      <Icon strokeWidth={1.5} className="h-4 w-4" />
+                    </span>
+                    <div className="min-w-0">
+                      <div className="truncate text-xs font-semibold text-[#18181B] dark:text-[#F4F4F5]">
+                        {tool.label}
+                      </div>
+                      <div className="truncate font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
+                        {tool.meta}
+                      </div>
+                    </div>
+                  </button>
+                </MagneticButton>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Minimal Zinc Footer with Quick Nav Links */}
+        <div className="border-t border-[#E4E4E7] pt-6 dark:border-[#27272A]">
+          <div className="flex flex-wrap items-center justify-between gap-3 text-xs text-[#52525B] dark:text-[#A1A1AA]">
+            <span className="font-semibold text-[#18181B] dark:text-[#F4F4F5]">
+              Blade &amp; Boards
+            </span>
+            <nav aria-label="Footer Quick Links" className="flex flex-wrap items-center gap-4 font-mono text-[11px]">
+              <Link to="/shelf" className="hover:text-[#0F766E] dark:hover:text-[#14B8A6]">
+                Surgery Shelf
               </Link>
-            </div>
+              <Link to="/im/telemetry" className="hover:text-[#0F766E] dark:hover:text-[#14B8A6]">
+                ECG &amp; Telemetry
+              </Link>
+              <Link to="/tools/drains" className="hover:text-[#0F766E] dark:hover:text-[#14B8A6]">
+                Drains Guide
+              </Link>
+              <Link to="/tools/pocket-cards" className="hover:text-[#0F766E] dark:hover:text-[#14B8A6]">
+                Pocket Cards
+              </Link>
+              <Link to="/about" className="hover:text-[#0F766E] dark:hover:text-[#14B8A6]">
+                About
+              </Link>
+            </nav>
+          </div>
 
-            <StaggerGroup className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-              {sharedTools.map((tool) => {
-                const Icon = tool.icon;
-                return (
-                  <StaggerItem key={tool.id}>
-                    <MagneticButton strength={3} className="w-full">
-                      <button
-                        type="button"
-                        data-testid={tool.id}
-                        onClick={tool.onClick}
-                        className="group flex w-full items-center gap-2.5 rounded-md border border-[#E4E4E7] bg-[#FFFFFF]/90 px-3 py-2.5 text-left backdrop-blur-xs transition-all duration-150 hover:-translate-y-0.5 hover:border-[#0F766E] dark:border-[#27272A] dark:bg-[#111113]/90 dark:hover:border-[#14B8A6]"
-                      >
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#E4E4E7] bg-[#FAFAFA] text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#14B8A6]">
-                          <Icon strokeWidth={1.5} className="h-3.5 w-3.5" />
-                        </span>
-                        <div className="min-w-0">
-                          <div className="truncate text-xs font-semibold text-[#18181B] dark:text-[#F4F4F5]">
-                            {tool.label}
-                          </div>
-                          <div className="truncate font-mono text-[10px] text-[#52525B] dark:text-[#A1A1AA]">
-                            {tool.meta}
-                          </div>
-                        </div>
-                      </button>
-                    </MagneticButton>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerGroup>
-          </section>
-        </main>
-
-        <ClinicalFooter
-          guidelineSource="NBME · AHA/ACC · ATS/IDSA · ASA · SAGES"
-          lastReviewed="Dec 2026"
-          className="mt-4"
-        />
+          <ClinicalFooter
+            note="Educational reference only, not medical advice. Verify dosing and protocols against institutional guidelines."
+            lastReviewed="Dec 2026"
+            className="mt-4"
+          />
+        </div>
       </div>
     </div>
   );
