@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { Route, Routes, useLocation, useNavigate } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster, toast } from 'sonner';
 import { DEFAULT_ANKI_DECK } from './config';
 import { ALL_CASES, ORGAN_SYSTEMS } from './data/cases';
@@ -35,6 +35,15 @@ const SicuMode = lazy(() => import('./components/sicu/SicuMode'));
 const VascularMode = lazy(() => import('./components/vascular/VascularMode'));
 const AntibioticsPage = lazy(() => import('./pages/AntibioticsPage'));
 const TelemetryPage = lazy(() => import('./pages/TelemetryPage'));
+const ImArrhythmiasPage = lazy(() => import('./pages/ImArrhythmiasPage'));
+const ImTemplatesPage = lazy(() => import('./pages/ImTemplatesPage'));
+const ImFluidsLytesPage = lazy(() => import('./pages/ImFluidsLytesPage'));
+const ImAntibioticsPage = lazy(() => import('./pages/ImAntibioticsPage'));
+const ImMedsPage = lazy(() => import('./pages/ImMedsPage'));
+const ImCalculatorsPage = lazy(() => import('./pages/ImCalculatorsPage'));
+const DrainsGuidePage = lazy(() => import('./pages/DrainsGuidePage'));
+const SurgeryTemplatesPage = lazy(() => import('./pages/SurgeryTemplatesPage'));
+const PocketCardsPage = lazy(() => import('./pages/PocketCardsPage'));
 const AnalyticsMode = lazy(() => import('./components/analytics/AnalyticsMode'));
 const AboutPage = lazy(() => import('./pages/AboutPage'));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
@@ -48,6 +57,11 @@ function ModeLoadingFallback() {
       </div>
     </div>
   );
+}
+
+function TelemetryRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: '/im/telemetry', search, hash }} replace />;
 }
 
 export default function App() {
@@ -64,7 +78,7 @@ export default function App() {
   );
   const [isOfflineReady, setIsOfflineReady] = useState<boolean>(false);
 
-  // Persist every state update to surgshelf_state_v1
+  // Persist every state update to blade_boards_state_v1
   useEffect(() => {
     savePersistedState(state);
   }, [state]);
@@ -140,28 +154,55 @@ export default function App() {
   const breadcrumbs = useMemo<BreadcrumbCrumb[]>(() => {
     const path = location.pathname;
     if (path.startsWith('/or-survival')) {
-      return [{ label: 'OR Survival' }];
+      return [{ label: 'Surgery', to: '/' }, { label: 'OR Survival' }];
     }
     if (path.startsWith('/periop-meds')) {
-      return [{ label: 'Perioperative Meds' }];
+      return [{ label: 'Tools', to: '/tools/pocket-cards' }, { label: 'Perioperative Meds' }];
+    }
+    if (path.startsWith('/tools/pocket-cards')) {
+      return [{ label: 'Tools' }, { label: 'Pocket Cards' }];
+    }
+    if (path.startsWith('/tools/drains')) {
+      return [{ label: 'Tools', to: '/tools/pocket-cards' }, { label: 'Lines, Tubes & Drains' }];
+    }
+    if (path.startsWith('/surgery/templates')) {
+      return [{ label: 'Surgery', to: '/' }, { label: 'Floor Templates' }];
     }
     if (path.startsWith('/anesthesia')) {
-      return [{ label: 'Anesthesia' }];
+      return [{ label: 'Surgery', to: '/' }, { label: 'Anesthesia' }];
     }
     if (path.startsWith('/sicu')) {
-      return [{ label: 'SICU Cheatsheet' }];
+      return [{ label: 'Surgery', to: '/' }, { label: 'SICU Cheatsheet' }];
     }
     if (path.startsWith('/vascular')) {
-      return [{ label: 'Vascular' }];
+      return [{ label: 'Surgery', to: '/' }, { label: 'Vascular' }];
     }
     if (path.startsWith('/antibiotics')) {
-      return [{ label: 'Surgical Antibiotics' }];
+      return [{ label: 'Surgery', to: '/' }, { label: 'Surgical Antibiotics' }];
     }
-    if (path.startsWith('/telemetry')) {
-      return [{ label: 'ECG & Telemetry' }];
+    if (path.startsWith('/im/telemetry') || path.startsWith('/telemetry')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'ECG & Telemetry' }];
+    }
+    if (path.startsWith('/im/arrhythmias')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'Arrhythmia Flowcharts' }];
+    }
+    if (path.startsWith('/im/templates')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'A&P Templates' }];
+    }
+    if (path.startsWith('/im/fluids-lytes')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'Fluids & Lytes' }];
+    }
+    if (path.startsWith('/im/antibiotics')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'Empiric Antibiotics' }];
+    }
+    if (path.startsWith('/im/meds')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'IM Meds & Holds' }];
+    }
+    if (path.startsWith('/im/calculators')) {
+      return [{ label: 'Internal Medicine', to: '/im/telemetry' }, { label: 'IM Calculators' }];
     }
     if (path.startsWith('/analytics')) {
-      return [{ label: 'NBME Analytics' }];
+      return [{ label: 'Surgery', to: '/' }, { label: 'NBME Analytics' }];
     }
     if (path.startsWith('/about')) {
       return [{ label: 'About & Clinical Spec' }];
@@ -417,6 +458,8 @@ export default function App() {
           timerSeconds={timerSeconds}
           onToggleTimer={handleToggleTimer}
           onOpenQuickSearch={() => setIsQuickSearchOpen(true)}
+          onOpenAnkiModal={() => setIsAnkiModalOpen(true)}
+          ankiQueueCount={ankiCards.length}
           onOpenMobileMenu={() => setIsMobileSidebarOpen(true)}
           sidebarCollapsed={state.sidebarCollapsed}
           onToggleSidebarCollapse={handleToggleSidebarCollapse}
@@ -436,7 +479,19 @@ export default function App() {
                 <Route path="/sicu" element={<SicuMode />} />
                 <Route path="/vascular" element={<VascularMode />} />
                 <Route path="/antibiotics" element={<AntibioticsPage />} />
-                <Route path="/telemetry" element={<TelemetryPage />} />
+                <Route path="/im" element={<Navigate to="/im/telemetry" replace />} />
+                <Route path="/im/telemetry" element={<TelemetryPage />} />
+                <Route path="/im/arrhythmias" element={<ImArrhythmiasPage />} />
+                <Route path="/im/templates" element={<ImTemplatesPage />} />
+                <Route path="/im/fluids-lytes" element={<ImFluidsLytesPage />} />
+                <Route path="/im/antibiotics" element={<ImAntibioticsPage />} />
+                <Route path="/im/meds" element={<ImMedsPage />} />
+                <Route path="/im/calculators" element={<ImCalculatorsPage />} />
+                <Route path="/telemetry" element={<TelemetryRedirect />} />
+                <Route path="/surgery" element={<Navigate to="/" replace />} />
+                <Route path="/surgery/templates" element={<SurgeryTemplatesPage />} />
+                <Route path="/tools/drains" element={<DrainsGuidePage />} />
+                <Route path="/tools/pocket-cards" element={<PocketCardsPage />} />
                 <Route path="/analytics" element={analyticsElement} />
                 <Route path="/about" element={<AboutPage />} />
                 <Route path="*" element={<NotFoundPage />} />

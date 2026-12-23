@@ -46,7 +46,7 @@ export function generateAnkiCards(
     const yieldSegment = sanitizeTagSegment(shelfCase.yieldTier);
     const systemSegment = sanitizeTagSegment(shelfCase.organSystem);
     const topicSegment = sanitizeTagSegment(shelfCase.ankiTopicTag);
-    const baseTag = `SurgShelf::${yieldSegment}::${systemSegment}::${topicSegment}`;
+    const baseTag = `BladeAndBoards::${yieldSegment}::${systemSegment}::${topicSegment}`;
 
     const trapLine = node.ankiTrapNote
       ? `<br><b>NBME Trap:</b> {{c2::${escapeHtml(node.ankiTrapNote)}}}`
@@ -77,7 +77,7 @@ export function generateAnkiCards(
 
     const tags = [baseTag];
     if (record.errorTag) {
-      tags.push(`SurgShelf::Error::${sanitizeTagSegment(record.errorTag)}`);
+      tags.push(`BladeAndBoards::Error::${sanitizeTagSegment(record.errorTag)}`);
     }
 
     cards.push({
@@ -117,7 +117,7 @@ export function generateAnkiCards(
           text,
           extra: extraParts.join('<br><br>'),
           tags: [
-            `SurgShelf::${yieldSegment}::${systemSegment}::${topicSegment}`,
+            `BladeAndBoards::${yieldSegment}::${systemSegment}::${topicSegment}`,
             `SurgOR::Pimping::${sanitizeTagSegment(pearl.topicTag)}`,
           ],
           category: 'or-pimping',
@@ -177,7 +177,7 @@ export function buildAnkiCsv(cards: AnkiCard[]): string {
   return [header, ...rows].join('\r\n');
 }
 
-export function triggerCsvDownload(csvContent: string, filename = 'surgshelf-anki-export.csv'): void {
+export function triggerCsvDownload(csvContent: string, filename = 'blade-and-boards-anki-export.csv'): void {
   const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');

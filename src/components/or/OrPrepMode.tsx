@@ -13,6 +13,7 @@ import { findProcedureByParam, getProcedureSlug } from '../../utils/routes';
 import { cn } from '../../lib/cn';
 import { Sheet } from '../ui/sheet';
 import { PageHeader } from '../layout/PageHeader';
+import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { OrMobileSwitcher } from '../layout/OrMobileSwitcher';
 import { SurgicalViewport } from './SurgicalViewport';
 
@@ -456,6 +457,8 @@ export default function OrPrepMode({
             })}
           </div>
         </section>
+
+        <ClinicalFooter />
       </div>
     );
   }
@@ -543,6 +546,8 @@ export default function OrPrepMode({
           })}
         </div>
       )}
+
+      <ClinicalFooter />
     </div>
   );
 }

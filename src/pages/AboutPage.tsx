@@ -47,7 +47,7 @@ export default function AboutPage() {
       {/* 1. Header & Clinical Scope */}
       <PageHeader
         eyebrow="CLINICAL SPECIFICATION · OFFLINE-FIRST PWA"
-        title="SurgShelf & OR Prep"
+        title="Blade & Boards"
         subtitle="A free, open-source, offline-capable study and ward reference built to unify NBME Surgery Shelf decision algorithms, pre-scrub operative briefings, and bedside ICU and vascular references in a single fast interface—without paywalls, clutter, or hospital dead-zone lag."
       />
 
@@ -126,7 +126,7 @@ export default function AboutPage() {
 
         <div className="mt-3 rounded-md border border-[#E4E4E7] bg-zinc-100/60 p-4 text-[13px] leading-relaxed text-[#18181B] dark:border-[#27272A] dark:bg-zinc-900/60 dark:text-[#F4F4F5]">
           <p className="italic">
-            SurgShelf &amp; OR Prep is an educational tool designed for medical student exam
+            Blade &amp; Boards is an educational tool designed for medical student exam
             preparation and self-study. It is not a medical device and does not replace clinical
             judgment, institutional protocols, or attending physician supervision.
           </p>

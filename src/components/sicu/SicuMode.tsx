@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { ChevronDown, ChevronRight, Search, X } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowRight, ChevronDown, ChevronRight, Search, X, Zap } from 'lucide-react';
 import {
   ARDSNET_RULES,
   ATLS_SHOCK_CLASSES,
@@ -18,6 +18,7 @@ import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
+import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { WardsMobileSwitcher } from '../layout/WardsMobileSwitcher';
 import { SicuCalculators } from './SicuCalculators';
 
@@ -648,6 +649,59 @@ export default function SicuMode() {
 
       {/* ==================== TAB 4: BEDSIDE CALCULATORS ==================== */}
       {activeTab === 'calculators' && <SicuCalculators highlightedId={highlightedItemId} />}
+
+      {/* Cross-Rotation Link: Internal Medicine ECG & Telemetry */}
+      <section className="rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-4 dark:border-[#27272A] dark:bg-[#111113] print:hidden">
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <Zap
+              strokeWidth={1.5}
+              className="mt-0.5 h-4 w-4 shrink-0 text-[#0F766E] dark:text-[#14B8A6]"
+            />
+            <div>
+              <div className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
+                Internal Medicine · Cross-Rotation Link
+              </div>
+              <p className="mt-0.5 text-xs text-[#18181B] dark:text-[#F4F4F5]">
+                Managing post-op A-fib, RVR, or suspected ACS? Open the ECG &amp; Telemetry suite.
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Link
+              to="/im/telemetry?tab=acls&item=acls-postop-afib"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:text-[#14B8A6]"
+            >
+              <span>Post-Op A-Fib</span>
+              <ArrowRight strokeWidth={1.5} className="h-3 w-3" />
+            </Link>
+            <Link
+              to="/im/telemetry?tab=stemi-qtc"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:text-[#14B8A6]"
+            >
+              <span>ACS / 12-Lead</span>
+              <ArrowRight strokeWidth={1.5} className="h-3 w-3" />
+            </Link>
+            <Link
+              to="/tools/drains"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:text-[#14B8A6]"
+            >
+              <span>Lines &amp; Drains</span>
+              <ArrowRight strokeWidth={1.5} className="h-3 w-3" />
+            </Link>
+            <Link
+              to="/surgery/templates"
+              className="inline-flex items-center gap-1 rounded-md border border-[#E4E4E7] bg-[#FAFAFA] px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#18181B] transition-colors duration-150 hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#27272A] dark:bg-[#09090B] dark:text-[#F4F4F5] dark:hover:border-[#14B8A6] dark:hover:text-[#14B8A6]"
+            >
+              <span>Floor Templates</span>
+              <ArrowRight strokeWidth={1.5} className="h-3 w-3" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <ClinicalFooter />
     </div>
   );
 }

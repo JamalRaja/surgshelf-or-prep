@@ -27,10 +27,12 @@ import {
 } from '../data/antiarrhythmics';
 import { cn } from '../lib/cn';
 import { PageHeader } from '../components/layout/PageHeader';
-import { WardsMobileSwitcher } from '../components/layout/WardsMobileSwitcher';
+import { ClinicalFooter } from '../components/layout/ClinicalFooter';
+import { ImMobileSwitcher } from '../components/layout/ImMobileSwitcher';
 import { Tabs, type TabOption } from '../components/ui/tabs';
 import { EcgMonitorCanvas } from '../components/telemetry/EcgMonitorCanvas';
 import { SyncedApEcgVisualizer } from '../components/telemetry/SyncedApEcgVisualizer';
+import { SpotCulpritDrill } from '../components/telemetry/SpotCulpritDrill';
 
 type TelemetryTab = 'drill' | 'acls' | 'stemi-qtc' | 'antiarrhythmics';
 
@@ -261,10 +263,10 @@ export default function TelemetryPage() {
 
   return (
     <div className="mx-auto max-w-5xl space-y-6 pb-16">
-      <WardsMobileSwitcher />
+      <ImMobileSwitcher />
 
       <PageHeader
-        eyebrow="WARDS & ICU · TELEMETRY & ARRHYTHMIA"
+        eyebrow="INTERNAL MEDICINE · TELEMETRY & ARRHYTHMIA"
         title="ECG & Telemetry"
         subtitle="Calibrated 25 mm/s Lead II rhythm simulator with calipers, blind arrhythmia drill, ACLS protocols, 12-lead STEMI territories, and QTc calculator."
         actions={
@@ -771,6 +773,9 @@ export default function TelemetryPage() {
             </div>
           </section>
 
+          {/* 30-Second Active-Recall Micro-Drill */}
+          <SpotCulpritDrill />
+
           {/* QTc Calculator (Bazett + Fridericia) */}
           <section
             id="calc-qtc"
@@ -1102,6 +1107,8 @@ export default function TelemetryPage() {
           </section>
         </div>
       )}
+
+      <ClinicalFooter />
     </div>
   );
 }

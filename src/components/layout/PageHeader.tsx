@@ -27,7 +27,7 @@ export function PageHeader({
           className="hidden items-baseline justify-between border-b border-[#D4D4D8] pb-2 mb-3 print:flex"
         >
           <span className="text-xs font-semibold tracking-tight text-[#09090B]">
-            SurgShelf &amp; OR Prep · {title}
+            Blade &amp; Boards · {title}
           </span>
           <span className="font-mono text-[10px] uppercase tracking-wider text-[#52525B]">
             Offline Reference · Zero-PHI

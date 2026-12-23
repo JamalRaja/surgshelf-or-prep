@@ -1,4 +1,4 @@
-# SurgShelf & OR Prep
+# Blade & Boards
 
 Offline-first clinical reference, NBME Surgery Shelf algorithm trainer, Pre-Scrub OR interactive anatomy briefing app, OR Survival manual, SICU Cheatsheet, and Vascular Surgery Rounding companion built with React, TypeScript, Tailwind CSS v4, and Vite PWA.
 
@@ -21,7 +21,7 @@ npm run build
 
 ## License & Media Attributions
 
-The **SurgShelf & OR Prep** application source code is licensed under the **MIT License**.
+The **Blade & Boards** application source code is licensed under the **MIT License**.
 
 Third-party intraoperative photography and embedded media retain their respective open licenses:
 

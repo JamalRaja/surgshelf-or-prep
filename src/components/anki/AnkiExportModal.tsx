@@ -147,7 +147,7 @@ export function AnkiExportModal({
   const handleDownloadCsv = () => {
     if (cards.length === 0) return;
     const csv = buildAnkiCsv(cards);
-    triggerCsvDownload(csv, `surgshelf-anki-${new Date().toISOString().slice(0, 10)}.csv`);
+    triggerCsvDownload(csv, `blade-and-boards-anki-${new Date().toISOString().slice(0, 10)}.csv`);
     toast.success(`Exported ${cards.length} cloze card${cards.length === 1 ? '' : 's'} to CSV`, {
       description: 'Import in Anki with Note Type: Cloze and Allow HTML enabled.',
     });
@@ -171,7 +171,7 @@ export function AnkiExportModal({
             Anki Export
           </h2>
           <p className="mt-0.5 font-mono text-[11px] text-[#52525B] dark:text-[#A1A1AA]">
-            {cards.length} CLOZE CARD{cards.length === 1 ? '' : 'S'} QUEUED · surgshelf_state_v1
+            {cards.length} CLOZE CARD{cards.length === 1 ? '' : 'S'} QUEUED · blade_boards_state_v1
           </p>
         </div>
         <button

@@ -1,6 +1,7 @@
-export const APP_NAME = 'SurgShelf & OR Prep';
-export const STORAGE_KEY = 'surgshelf_state_v1';
-export const DEFAULT_ANKI_DECK = 'SurgShelf::Missed';
+export const APP_NAME = 'Blade & Boards';
+export const STORAGE_KEY = 'blade_boards_state_v1';
+export const LEGACY_STORAGE_KEY = 'surgshelf_state_v1';
+export const DEFAULT_ANKI_DECK = 'BladeAndBoards::Missed';
 export const ANKICONNECT_URL = 'http://127.0.0.1:8765';
 
 /**

@@ -19,6 +19,7 @@ import {
 } from '../data/antibiotics';
 import { cn } from '../lib/cn';
 import { PageHeader } from '../components/layout/PageHeader';
+import { ClinicalFooter } from '../components/layout/ClinicalFooter';
 import { WardsMobileSwitcher } from '../components/layout/WardsMobileSwitcher';
 import { Kbd } from '../components/ui/kbd';
 import { Tabs, type TabOption } from '../components/ui/tabs';
@@ -696,6 +697,8 @@ export default function AntibioticsPage() {
           </section>
         </div>
       )}
+
+      <ClinicalFooter />
     </div>
   );
 }

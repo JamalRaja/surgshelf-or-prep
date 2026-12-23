@@ -2,18 +2,24 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  Calculator,
   CalendarClock,
   ClipboardCheck,
   Cloud,
   CloudOff,
   Download,
+  Droplets,
   ExternalLink,
+  FileText,
+  GitBranch,
   HeartPulse,
   Info,
   Moon,
   PanelLeftClose,
   Pill,
+  Printer,
   Scissors,
+  Stethoscope,
   Sun,
   Syringe,
   X,
@@ -66,29 +72,51 @@ function SidebarContent({
   const location = useLocation();
   const isOrSurvival = location.pathname.startsWith('/or-survival');
   const isPeriopMeds = location.pathname.startsWith('/periop-meds');
+  const isPocketCards = location.pathname.startsWith('/tools/pocket-cards');
+  const isDrains = location.pathname.startsWith('/tools/drains');
+  const isSurgeryTemplates = location.pathname.startsWith('/surgery/templates');
   const isAnesthesia = location.pathname.startsWith('/anesthesia');
   const isOr =
     !isOrSurvival &&
     (location.pathname === '/or' || location.pathname.startsWith('/or/'));
   const isSicu = location.pathname.startsWith('/sicu');
+  const isLinesDrains =
+    isSicu && new URLSearchParams(location.search).get('tab') === 'abbrevs';
   const isVascular = location.pathname.startsWith('/vascular');
   const isAntibiotics = location.pathname.startsWith('/antibiotics');
-  const isTelemetry = location.pathname.startsWith('/telemetry');
+  const isTelemetry =
+    location.pathname.startsWith('/im/telemetry') ||
+    location.pathname.startsWith('/telemetry');
+  const isImArrhythmias = location.pathname.startsWith('/im/arrhythmias');
+  const isImTemplates = location.pathname.startsWith('/im/templates');
+  const isImFluids = location.pathname.startsWith('/im/fluids-lytes');
+  const isImAntibiotics = location.pathname.startsWith('/im/antibiotics');
+  const isImMeds = location.pathname.startsWith('/im/meds');
+  const isImCalculators = location.pathname.startsWith('/im/calculators');
   const isAnalytics = location.pathname.startsWith('/analytics');
   const isAbout = location.pathname.startsWith('/about');
   const isShelf =
     !isOr &&
     !isOrSurvival &&
     !isPeriopMeds &&
+    !isPocketCards &&
+    !isDrains &&
+    !isSurgeryTemplates &&
     !isAnesthesia &&
     !isSicu &&
     !isVascular &&
     !isAntibiotics &&
     !isTelemetry &&
+    !isImArrhythmias &&
+    !isImTemplates &&
+    !isImFluids &&
+    !isImAntibiotics &&
+    !isImMeds &&
+    !isImCalculators &&
     !isAnalytics &&
     !isAbout;
 
-  const shelfItems = [
+  const surgeryItems = [
     {
       to: '/',
       label: 'Shelf Algorithms',
@@ -103,9 +131,6 @@ function SidebarContent({
       active: isAnalytics,
       badge: dueCount > 0 ? dueCount : null,
     },
-  ];
-
-  const orItems = [
     {
       to: '/or',
       label: 'Pre-Scrub OR',
@@ -121,27 +146,17 @@ function SidebarContent({
       badge: null as number | null,
     },
     {
-      to: '/periop-meds',
-      label: 'Periop Meds',
-      icon: CalendarClock,
-      active: isPeriopMeds,
-      badge: null as number | null,
-    },
-    {
       to: '/anesthesia',
       label: 'Anesthesia',
       icon: Syringe,
       active: isAnesthesia,
       badge: null as number | null,
     },
-  ];
-
-  const wardsItems = [
     {
       to: '/sicu',
       label: 'SICU Cheatsheet',
       icon: HeartPulse,
-      active: isSicu,
+      active: isSicu && !isLinesDrains,
       badge: null as number | null,
     },
     {
@@ -159,10 +174,86 @@ function SidebarContent({
       badge: null as number | null,
     },
     {
-      to: '/telemetry',
-      label: 'Telemetry',
+      to: '/surgery/templates',
+      label: 'Floor Templates',
+      icon: FileText,
+      active: isSurgeryTemplates,
+      badge: null as number | null,
+    },
+  ];
+
+  const internalMedItems = [
+    {
+      to: '/im/telemetry',
+      label: 'ECG & Telemetry',
       icon: Zap,
       active: isTelemetry,
+      badge: null as number | null,
+    },
+    {
+      to: '/im/arrhythmias',
+      label: 'Arrhythmia Flowcharts',
+      icon: GitBranch,
+      active: isImArrhythmias,
+      badge: null as number | null,
+    },
+    {
+      to: '/im/templates',
+      label: 'A&P Templates',
+      icon: FileText,
+      active: isImTemplates,
+      badge: null as number | null,
+    },
+    {
+      to: '/im/fluids-lytes',
+      label: 'Fluids & Lytes',
+      icon: Droplets,
+      active: isImFluids,
+      badge: null as number | null,
+    },
+    {
+      to: '/im/antibiotics',
+      label: 'Empiric Antibiotics',
+      icon: Pill,
+      active: isImAntibiotics,
+      badge: null as number | null,
+    },
+    {
+      to: '/im/meds',
+      label: 'IM Meds & Holds',
+      icon: HeartPulse,
+      active: isImMeds,
+      badge: null as number | null,
+    },
+    {
+      to: '/im/calculators',
+      label: 'IM Calculators',
+      icon: Calculator,
+      active: isImCalculators,
+      badge: null as number | null,
+    },
+  ];
+
+  const toolsItems = [
+    {
+      to: '/periop-meds',
+      label: 'Periop Meds',
+      icon: CalendarClock,
+      active: isPeriopMeds,
+      badge: null as number | null,
+    },
+    {
+      to: '/tools/drains',
+      label: 'Lines & Drains',
+      icon: Stethoscope,
+      active: isDrains || isLinesDrains,
+      badge: null as number | null,
+    },
+    {
+      to: '/tools/pocket-cards',
+      label: 'Pocket Cards',
+      icon: Printer,
+      active: isPocketCards,
       badge: null as number | null,
     },
   ];
@@ -170,7 +261,7 @@ function SidebarContent({
   const handleSyncClick = () => {
     if (isOffline) {
       toast('Offline mode active', {
-        description: 'All progress is stored locally in surgshelf_state_v1 and ready offline.',
+        description: 'All progress is stored locally in blade_boards_state_v1 and ready offline.',
       });
     } else {
       toast('Local workspace synced', {
@@ -182,18 +273,15 @@ function SidebarContent({
   return (
     <div className="flex h-full flex-col justify-between bg-[#FFFFFF] dark:bg-[#111113]">
       {/* Top Wordmark + Collapse Button + Primary Navigation */}
-      <div>
-        <div className="flex h-14 items-center justify-between border-b border-[#E4E4E7] px-4 dark:border-[#27272A]">
+      <div className="flex min-h-0 flex-1 flex-col">
+        <div className="flex h-14 shrink-0 items-center justify-between border-b border-[#E4E4E7] px-4 dark:border-[#27272A]">
           <Link
             to="/"
             onClick={onNavigateItem}
             className="flex items-baseline gap-2 focus:outline-none"
           >
             <span className="text-[15px] font-semibold tracking-tight text-[#18181B] dark:text-[#F4F4F5]">
-              SurgShelf
-            </span>
-            <span className="font-mono text-[10px] font-medium uppercase tracking-widest text-[#52525B] dark:text-[#A1A1AA]">
-              OR PREP
+              Blade &amp; Boards
             </span>
           </Link>
 
@@ -221,11 +309,11 @@ function SidebarContent({
           )}
         </div>
 
-        <nav aria-label="Primary Navigation" className="space-y-0.5 p-2.5">
+        <nav aria-label="Primary Navigation" className="min-h-0 flex-1 space-y-0.5 overflow-y-auto p-2.5">
           <div className="px-2.5 pb-1.5 pt-2 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-            Shelf
+            Surgery
           </div>
-          {shelfItems.map((item) => {
+          {surgeryItems.map((item) => {
             const Icon = item.icon;
             return (
               <Link
@@ -264,9 +352,9 @@ function SidebarContent({
           })}
 
           <div className="px-2.5 pb-1.5 pt-3.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-            Operating Room
+            Internal Medicine
           </div>
-          {orItems.map((item) => {
+          {internalMedItems.map((item) => {
             const Icon = item.icon;
             return (
               <Link
@@ -297,9 +385,9 @@ function SidebarContent({
           })}
 
           <div className="px-2.5 pb-1.5 pt-3.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
-            Wards &amp; ICU
+            Tools
           </div>
-          {wardsItems.map((item) => {
+          {toolsItems.map((item) => {
             const Icon = item.icon;
             return (
               <Link
@@ -331,7 +419,7 @@ function SidebarContent({
         </nav>
 
         {/* Anki Export Action */}
-        <div className="border-t border-[#E4E4E7] p-2.5 dark:border-[#27272A]">
+        <div className="shrink-0 border-t border-[#E4E4E7] p-2.5 dark:border-[#27272A]">
           <div className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#52525B] dark:text-[#A1A1AA]">
             Spaced Repetition
           </div>

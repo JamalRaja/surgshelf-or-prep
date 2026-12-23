@@ -17,7 +17,9 @@ import {
 } from '../data/periopMeds';
 import { cn } from '../lib/cn';
 import { PageHeader } from '../components/layout/PageHeader';
+import { ClinicalFooter } from '../components/layout/ClinicalFooter';
 import { OrMobileSwitcher } from '../components/layout/OrMobileSwitcher';
+import { HoldOrContinueQuiz } from '../components/periop/HoldOrContinueQuiz';
 import { Kbd } from '../components/ui/kbd';
 import { Tabs, type TabOption } from '../components/ui/tabs';
 
@@ -162,6 +164,8 @@ export default function PeriopMedsPage() {
       {/* ==================== TAB 1: HOLD VS. CONTINUE ==================== */}
       {activeTab === 'hold-continue' && (
         <div className="space-y-4">
+          <HoldOrContinueQuiz />
+
           {/* Countdown + Action Filter Bar + Search */}
           <div className="space-y-3 rounded-md border border-[#E4E4E7] bg-[#FFFFFF] p-3.5 dark:border-[#27272A] dark:bg-[#111113] print:hidden">
             {/* Row 1: Pre-Op Countdown Filter Chips */}
@@ -512,6 +516,8 @@ export default function PeriopMedsPage() {
           </section>
         </div>
       )}
+
+      <ClinicalFooter guidelineSource="ACC/AHA 2024 · PAUSE · ASA/Multisociety GLP-1" lastReviewed="Dec 2026" />
     </div>
   );
 }

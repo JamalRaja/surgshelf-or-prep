@@ -13,6 +13,7 @@ import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
+import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { WardsMobileSwitcher } from '../layout/WardsMobileSwitcher';
 import { VascularRounding } from './VascularRounding';
 import { VascularCriteriaAndCalcs } from './VascularCriteriaAndCalcs';
@@ -379,6 +380,8 @@ export default function VascularMode() {
       {activeTab === 'criteria' && (
         <VascularCriteriaAndCalcs highlightedId={highlightedItemId} />
       )}
+
+      <ClinicalFooter />
     </div>
   );
 }

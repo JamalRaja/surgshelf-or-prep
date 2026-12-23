@@ -18,8 +18,8 @@ export default defineConfig({
         'og-preview.png',
       ],
       manifest: {
-        name: 'SurgShelf & OR Prep',
-        short_name: 'SurgShelf',
+        name: 'Blade & Boards',
+        short_name: 'Blade & Boards',
         description:
           'Offline-capable NBME Surgery Shelf algorithm trainer, Pre-Scrub OR Prep briefings, SICU & Vascular rounding companion.',
         theme_color: '#09090B',

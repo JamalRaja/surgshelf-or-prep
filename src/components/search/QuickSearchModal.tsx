@@ -39,6 +39,13 @@ import {
 import { ANTIARRHYTHMICS } from '../../data/antiarrhythmics';
 import { PERIOP_MEDS } from '../../data/periopMeds';
 import { INDUCTION_AND_NMB_AGENTS, OR_EMERGENCIES } from '../../data/anesthesia';
+import { ARRHYTHMIA_FLOWCHARTS } from '../../data/imArrhythmias';
+import { IM_AP_TEMPLATES, MS3_HP_SKELETON } from '../../data/imTemplates';
+import { ELECTROLYTE_RULES } from '../../data/imFluidsLytes';
+import { IM_ANTIBIOTICS_MATRIX } from '../../data/imAntibiotics';
+import { IM_MEDS_REFERENCE } from '../../data/imMeds';
+import { DRAINS_GUIDE } from '../../data/drainsGuide';
+import { SURGERY_TEMPLATES } from '../../data/surgeryTemplates';
 import { CLINICAL_ITEM_SYNONYMS } from '../../data/searchSynonyms';
 import { getCaseSlug, getProcedureSlug } from '../../utils/routes';
 import { CommandDialog } from '../ui/command';
@@ -513,7 +520,7 @@ export function QuickSearchModal({
         badge: 'ECG',
         searchPrimary: `${r.name} ${r.shortName} ${r.category} ecg telemetry rhythm`.toLowerCase(),
         searchSecondary: `${r.criteria.join(' ')} ${r.stableRx} ${r.unstableRx} ${r.attendingPearl}`.toLowerCase(),
-        targetPath: `/telemetry?tab=drill&item=${encodeURIComponent(r.id)}`,
+        targetPath: `/im/telemetry?tab=drill&item=${encodeURIComponent(r.id)}`,
       });
     }
 
@@ -527,7 +534,7 @@ export function QuickSearchModal({
         badge: 'ACLS',
         searchPrimary: `${proto.title} ${proto.tag} acls protocol`.toLowerCase(),
         searchSecondary: `${proto.firstLine} ${proto.unstableAction} ${proto.keyPitfall}`.toLowerCase(),
-        targetPath: `/telemetry?tab=acls&item=${encodeURIComponent(proto.id)}`,
+        targetPath: `/im/telemetry?tab=acls&item=${encodeURIComponent(proto.id)}`,
       });
     }
 
@@ -541,7 +548,7 @@ export function QuickSearchModal({
         badge: 'STEMI',
         searchPrimary: `stemi ${terr.label} ${terr.leadsChip} ${terr.culpritArtery} 12-lead`.toLowerCase(),
         searchSecondary: `${terr.hemodynamicTrap} ${terr.managementPearl}`.toLowerCase(),
-        targetPath: `/telemetry?tab=stemi-qtc&item=stemi-${encodeURIComponent(terr.id)}`,
+        targetPath: `/im/telemetry?tab=stemi-qtc&item=stemi-${encodeURIComponent(terr.id)}`,
       });
     }
 
@@ -555,7 +562,7 @@ export function QuickSearchModal({
         badge: 'AP/EP',
         searchPrimary: `${vw.shortPill} ${vw.agents.join(' ')} ${vw.searchKeywords} action potential`.toLowerCase(),
         searchSecondary: `${vw.classLabel} ${vw.primaryChannel} ${vw.mechanismSummary} ${vw.indications} ${vw.epPearl}`.toLowerCase(),
-        targetPath: `/telemetry?tab=antiarrhythmics&item=vw-${encodeURIComponent(vw.id)}`,
+        targetPath: `/im/telemetry?tab=antiarrhythmics&item=vw-${encodeURIComponent(vw.id)}`,
       });
     }
 
@@ -682,8 +689,267 @@ export function QuickSearchModal({
       badge: 'CALC',
       searchPrimary: 'qtc calculator bazett fridericia qt interval torsades prolonged qt',
       searchSecondary: 'haloperidol ondansetron zofran amiodarone fluoroquinolone methadone',
-      targetPath: '/telemetry?tab=stemi-qtc&item=calc-qtc',
+      targetPath: '/im/telemetry?tab=stemi-qtc&item=calc-qtc',
+    },
+    {
+      id: 'search-tools-pocket-cards',
+      kind: 'sicu-protocol',
+      title: 'Printable Pocket Cards (White-Coat Reference Hub)',
+      subtitle: 'Tools · 1-page print-optimized clinical cards across Surgery, IM, and shared tools',
+      badge: 'TOOLS',
+      searchPrimary: 'pocket cards print printable white coat reference pdf offline',
+      searchSecondary: 'sicu vascular antibiotics periop meds anesthesia telemetry or survival arrhythmias templates fluids',
+      targetPath: '/tools/pocket-cards',
     });
+
+    // Internal Medicine: Arrhythmia Bedside Flowcharts
+    for (const fc of ARRHYTHMIA_FLOWCHARTS) {
+      items.push({
+        id: `search-im-fc-${fc.id}`,
+        kind: 'sicu-protocol',
+        title: `Flowchart: ${fc.title}`,
+        subtitle: `IM Bedside Decision Tree · ${fc.subtitle}`,
+        badge: 'IM',
+        searchPrimary: `${fc.title} ${fc.shortTitle} ${fc.searchKeywords} ${fc.keyDrugs.join(' ')} flowchart`.toLowerCase(),
+        searchSecondary: fc.subtitle.toLowerCase(),
+        targetPath: `/im/arrhythmias?tree=${encodeURIComponent(fc.id)}`,
+      });
+    }
+
+    // Internal Medicine: Problem-Based A&P Templates
+    for (const tpl of IM_AP_TEMPLATES) {
+      items.push({
+        id: `search-im-tpl-${tpl.id}`,
+        kind: 'sicu-protocol',
+        title: `A&P Template: ${tpl.title}`,
+        subtitle: `IM Floor Orders · ${tpl.oneLiner}`,
+        badge: 'IM',
+        searchPrimary: `${tpl.title} ${tpl.shortTitle} ${tpl.keywords} ${tpl.keyMedications.join(' ')} template`.toLowerCase(),
+        searchSecondary: `${tpl.oneLiner} ${tpl.floorOrderHighlights.join(' ')}`.toLowerCase(),
+        targetPath: `/im/templates?tab=ap&item=${encodeURIComponent(tpl.id)}`,
+      });
+    }
+
+    items.push({
+      id: 'search-im-hp-skeleton',
+      kind: 'sicu-protocol',
+      title: 'MS3 Admission H&P Skeleton & Hidden Curriculum',
+      subtitle: 'IM Documentation · 5–6 minute oral presentation structure & attending tips',
+      badge: 'IM',
+      searchPrimary: 'ms3 admission h&p skeleton hp oral presentation hidden curriculum oneliner',
+      searchSecondary: MS3_HP_SKELETON.map((s) => s.section).join(' ').toLowerCase(),
+      targetPath: '/im/templates?tab=hp',
+    });
+
+    // Internal Medicine: Fluids & Electrolyte Repletion
+    for (const rule of ELECTROLYTE_RULES) {
+      items.push({
+        id: `search-im-${rule.id}`,
+        kind: 'sicu-protocol',
+        title: `${rule.ion} Repletion & Telemetry Thresholds`,
+        subtitle: `IM Fluids & Lytes · Target ${rule.targetInpatient} · Tele: ${rule.telemetryThreshold}`,
+        badge: 'IM',
+        searchPrimary: `${rule.ion} repletion potassium magnesium phosphate kcl mgso4 k-phos na-phos`.toLowerCase(),
+        searchSecondary: `${rule.oralOption} ${rule.ivOption} ${rule.clinicalTrap}`.toLowerCase(),
+        targetPath: `/im/fluids-lytes?item=${encodeURIComponent(rule.id)}`,
+      });
+    }
+
+    items.push(
+      {
+        id: 'search-im-calc-421',
+        kind: 'sicu-calc',
+        title: '4–2–1 Maintenance IV Fluids Calculator',
+        subtitle: 'IM Fluids & Lytes · Hourly & 24h maintenance rate (wt + 40 shortcut)',
+        badge: 'CALC',
+        searchPrimary: '4-2-1 421 maintenance fluids ivf holiday segar hourly rate',
+        searchSecondary: 'weight kg ml/hr ml/day',
+        targetPath: '/im/fluids-lytes?item=calc-421',
+      },
+      {
+        id: 'search-im-calc-fwd',
+        kind: 'sicu-calc',
+        title: 'Free Water Deficit Calculator (Hypernatremia)',
+        subtitle: 'IM Fluids & Lytes · TBW * (Na/Target - 1) & 48h correction rate',
+        badge: 'CALC',
+        searchPrimary: 'free water deficit fwd hypernatremia tbw sodium correction',
+        searchSecondary: 'd5w free water cerebral edema 8-10 meq',
+        targetPath: '/im/fluids-lytes?item=calc-fwd',
+      },
+      {
+        id: 'search-im-calc-k',
+        kind: 'sicu-calc',
+        title: 'K+ Repletion Quick Estimator (Rule of Thumb)',
+        subtitle: 'IM Fluids & Lytes · ~10 mEq KCl raises serum K+ by ~0.1 mEq/L',
+        badge: 'CALC',
+        searchPrimary: 'k+ repletion hypokalemia kcl estimator potassium calculator',
+        searchSecondary: 'romk magnesium aki ckd',
+        targetPath: '/im/fluids-lytes?item=calc-k-replete',
+      }
+    );
+
+    // Internal Medicine: Empiric Antibiotics Matrix
+    for (const row of IM_ANTIBIOTICS_MATRIX) {
+      items.push({
+        id: `search-${row.id}`,
+        kind: 'sicu-protocol',
+        title: `IM Abx: ${row.syndrome}`,
+        subtitle: `Empiric Antibiotics · ${row.firstLine}`,
+        badge: 'IM ABX',
+        searchPrimary: `${row.syndrome} ${row.settingTag ?? ''} ${row.keywords} ${row.firstLine}`.toLowerCase(),
+        searchSecondary: `${row.likelyPathogens} ${row.pcnAllergyAlt} ${row.pearls}`.toLowerCase(),
+        targetPath: `/im/antibiotics?item=${encodeURIComponent(row.id)}`,
+      });
+    }
+
+    // Internal Medicine: High-Yield Brand <-> Generic & Hold Triggers
+    for (const med of IM_MEDS_REFERENCE) {
+      items.push({
+        id: `search-${med.id}`,
+        kind: 'sicu-med',
+        title: `${med.brand} ↔ ${med.generic}`,
+        subtitle: `IM Meds & Holds · ${med.drugClass}`,
+        badge: 'IM MED',
+        searchPrimary: `${med.brand} ${med.generic} ${med.drugClass} ${med.keywords}`.toLowerCase(),
+        searchSecondary: `${med.holdTriggers} ${med.bedsidePearl}`.toLowerCase(),
+        targetPath: `/im/meds?item=${encodeURIComponent(med.id)}`,
+      });
+    }
+
+    // Internal Medicine: Bedside Acid-Base & Clinical Calculators
+    items.push(
+      {
+        id: 'search-im-calc-ag',
+        kind: 'sicu-calc',
+        title: 'Anion Gap & Delta-Delta Calculator',
+        subtitle: 'IM Calculators · Albumin-corrected AG & mixed acid-base ratio',
+        badge: 'CALC',
+        searchPrimary: 'anion gap delta delta delta-delta mudpiles metabolic acidosis albumin corrected ag',
+        searchSecondary: 'concurrent metabolic alkalosis non-ag rta diarrhea',
+        targetPath: '/im/calculators?item=calc-ag',
+      },
+      {
+        id: 'search-im-calc-winters',
+        kind: 'sicu-calc',
+        title: "Winter's Formula Calculator",
+        subtitle: 'IM Calculators · Expected PaCO2 = 1.5 × HCO3 + 8 ± 2',
+        badge: 'CALC',
+        searchPrimary: 'winters formula winter paco2 respiratory compensation metabolic acidosis',
+        searchSecondary: 'salicylate sepsis fatigue airway',
+        targetPath: '/im/calculators?item=calc-winters',
+      },
+      {
+        id: 'search-im-calc-cna',
+        kind: 'sicu-calc',
+        title: 'Corrected Sodium (Glucose) Calculator',
+        subtitle: 'IM Calculators · Katz (1.6) & Hillier (2.4) hyperglycemia correction',
+        badge: 'CALC',
+        searchPrimary: 'corrected sodium na glucose dka hhs katz hillier pseudohyponatremia',
+        searchSecondary: 'hyperglycemia 0.9 ns 0.45 ns',
+        targetPath: '/im/calculators?item=calc-cna',
+      },
+      {
+        id: 'search-im-calc-cca',
+        kind: 'sicu-calc',
+        title: 'Corrected Calcium (Albumin) Calculator',
+        subtitle: 'IM Calculators · Ca + 0.8 × (4.0 − Albumin)',
+        badge: 'CALC',
+        searchPrimary: 'corrected calcium ca albumin hypocalcemia hypercalcemia ionized',
+        searchSecondary: 'pth qtc malignancy',
+        targetPath: '/im/calculators?item=calc-cca',
+      },
+      {
+        id: 'search-im-calc-fena',
+        kind: 'sicu-calc',
+        title: 'FENa & FEUrea Calculator (AKI)',
+        subtitle: 'IM Calculators · Prerenal vs. intrinsic ATN (+ loop diuretic rule)',
+        badge: 'CALC',
+        searchPrimary: 'fena feurea aki prerenal atn urine na urea fractional excretion',
+        searchSecondary: 'lasix diuretics microscopy casts',
+        targetPath: '/im/calculators?item=calc-fena',
+      },
+      {
+        id: 'search-im-calc-lights',
+        kind: 'sicu-calc',
+        title: "Light's Criteria Calculator (Pleural Effusion)",
+        subtitle: 'IM Calculators · Exudate vs. transudate protein/LDH ratios',
+        badge: 'CALC',
+        searchPrimary: 'lights criteria pleural effusion exudate transudate ldh protein',
+        searchSecondary: 'empyema malignancy heart failure albumin gradient',
+        targetPath: '/im/calculators?item=calc-lights',
+      },
+      {
+        id: 'search-im-calc-wells',
+        kind: 'sicu-calc',
+        title: 'Wells PE & PERC Rule Calculator',
+        subtitle: 'IM Calculators · Pre-test probability, D-dimer, and CTPA pathway',
+        badge: 'CALC',
+        searchPrimary: 'wells pe perc rule pulmonary embolism d-dimer ctpa dvt',
+        searchSecondary: 'hemoptysis immobilization malignancy',
+        targetPath: '/im/calculators?item=calc-wells-perc',
+      },
+      {
+        id: 'search-im-calc-chads',
+        kind: 'sicu-calc',
+        title: 'CHA2DS2-VASc Score Calculator (AFib)',
+        subtitle: 'IM Calculators · Stroke risk & DOAC anticoagulation threshold',
+        badge: 'CALC',
+        searchPrimary: 'cha2ds2-vasc chads2vasc chadsvasc afib stroke anticoagulation doac',
+        searchSecondary: 'apixaban rivaroxaban warfarin chf htn diabetes',
+        targetPath: '/im/calculators?item=calc-chads',
+      }
+    );
+
+    // Shared Tool: Lines, Tubes & Drains Guide
+    for (const d of DRAINS_GUIDE) {
+      items.push({
+        id: `search-${d.id}`,
+        kind: 'sicu-protocol',
+        title: `Drain / Line: ${d.name}`,
+        subtitle: `Lines, Tubes & Drains · ${d.mechanism} · 5 AM check & removal criteria`,
+        badge: 'TOOLS',
+        searchPrimary: `${d.name} ${d.shortTag} ${d.keywords} drain line tube`.toLowerCase(),
+        searchSecondary: `${d.redFlagOutput} ${d.removalCriteria} ${d.pearl}`.toLowerCase(),
+        targetPath: `/tools/drains?item=${encodeURIComponent(d.id)}`,
+      });
+    }
+
+    // Surgery Floor Rounding Templates
+    for (const tpl of SURGERY_TEMPLATES) {
+      items.push({
+        id: `search-${tpl.id}`,
+        kind: 'sicu-protocol',
+        title: `Surgery Template: ${tpl.title}`,
+        subtitle: `Floor Documentation · ${tpl.oneLiner}`,
+        badge: 'SURG',
+        searchPrimary: `${tpl.title} ${tpl.shortTitle} ${tpl.keywords} surgery template`.toLowerCase(),
+        searchSecondary: tpl.oneLiner.toLowerCase(),
+        targetPath: `/surgery/templates?item=${encodeURIComponent(tpl.id)}`,
+      });
+    }
+
+    items.push(
+      {
+        id: 'search-drill-culprit',
+        kind: 'sicu-protocol',
+        title: 'Spot the Culprit Vessel (30s Micro-Drill)',
+        subtitle: 'ECG & Telemetry · Rapid-fire 12-lead ST-elevation vessel quiz',
+        badge: 'DRILL',
+        searchPrimary: 'spot culprit vessel drill quiz stemi rca lad lcx posterior micro-drill',
+        searchSecondary: 'st elevation depression telemetry',
+        targetPath: '/im/telemetry?tab=stemi-qtc&item=spot-culprit-drill',
+      },
+      {
+        id: 'search-drill-periop',
+        kind: 'sicu-protocol',
+        title: 'Hold or Continue? (5-Drug Pre-OR Quiz)',
+        subtitle: 'Perioperative Meds · 30s rapid-fire clearance drill with citations',
+        badge: 'DRILL',
+        searchPrimary: 'hold or continue quiz drill periop pre-op clearance micro-drill',
+        searchSecondary: 'metoprolol jardiance lisinopril atorvastatin metformin',
+        targetPath: '/periop-meds?tab=hold-continue&item=periop-quiz',
+      }
+    );
 
     return items.map((item) => {
       const extraKeywords = CLINICAL_ITEM_SYNONYMS[item.id];

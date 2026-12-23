@@ -23,6 +23,7 @@ import {
 } from '../data/anesthesia';
 import { cn } from '../lib/cn';
 import { PageHeader } from '../components/layout/PageHeader';
+import { ClinicalFooter } from '../components/layout/ClinicalFooter';
 import { OrMobileSwitcher } from '../components/layout/OrMobileSwitcher';
 import { Kbd } from '../components/ui/kbd';
 import { Tabs, type TabOption } from '../components/ui/tabs';
@@ -795,6 +796,8 @@ export default function AnesthesiaPage() {
           </article>
         </div>
       )}
+
+      <ClinicalFooter guidelineSource="ASA 2023 · SCIP · ERAS Society" lastReviewed="Dec 2026" />
     </div>
   );
 }

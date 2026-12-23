@@ -16,6 +16,7 @@ import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Tabs, type TabOption } from '../ui/tabs';
 import { PageHeader } from '../layout/PageHeader';
+import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { OrMobileSwitcher } from '../layout/OrMobileSwitcher';
 import { InstrumentSilhouette } from './InstrumentSilhouettes';
 import { LaparoscopyTab } from './LaparoscopyTab';
@@ -809,6 +810,8 @@ export default function OrSurvivalMode() {
           onToggleReveal={toggleReveal}
         />
       )}
+
+      <ClinicalFooter />
     </div>
   );
 }

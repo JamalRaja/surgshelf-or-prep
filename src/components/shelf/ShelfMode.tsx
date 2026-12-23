@@ -28,6 +28,7 @@ import { parseVitalsWithFlags } from '../../utils/vitalFlags';
 import { cn } from '../../lib/cn';
 import { Kbd } from '../ui/kbd';
 import { Progress } from '../ui/progress';
+import { ClinicalFooter } from '../layout/ClinicalFooter';
 import { PageHeader } from '../layout/PageHeader';
 
 interface ShelfModeProps {
@@ -1335,6 +1336,8 @@ export default function ShelfMode({
           })}
         </div>
       )}
+
+      <ClinicalFooter guidelineSource="NBME Surgery · Sabiston · ATLS · ERAS" lastReviewed="Dec 2026" />
     </div>
   );
 }

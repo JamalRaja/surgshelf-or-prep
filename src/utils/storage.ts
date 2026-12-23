@@ -1,4 +1,4 @@
-import { STORAGE_KEY } from '../config';
+import { LEGACY_STORAGE_KEY, STORAGE_KEY } from '../config';
 import {
   ERROR_TAGS,
   type AnsweredNodeRecord,
@@ -84,7 +84,9 @@ export function loadPersistedState(): PersistedState {
     if (typeof window === 'undefined' || !window.localStorage) {
       return defaults;
     }
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    const raw =
+      window.localStorage.getItem(STORAGE_KEY) ??
+      window.localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return defaults;
 
     const parsed: unknown = JSON.parse(raw);
